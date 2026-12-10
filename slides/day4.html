@@ -1,0 +1,604 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Three days of exact answers. Today nothing is certain and everything can still be computed. Open with yesterday's teaser: an alarm that catches 95% of faults goes off. How likely is a fault? Take guesses, write them on the board, and leave them there until lab 4.1.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>One fault alarm, one failure model and one idea all day: when a calculation is hard or doubtful, simulate it with a seed and compare. The last session shows where probability sits inside a model. The capstone is introduced at the end.</p></aside>
+</section>
+
+<section class="slide" id="review-day3" data-lo="LO4" data-label="Review">
+  <div class="kicker">Review of Day 3</div>
+  <h2>What does the loss curve say?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 1.2 million. What do you change first?</p>
+    <div class="opts">
+      <div class="opt" data-ok>The learning rate: make it smaller</div>
+      <div class="opt" data-why="Treats divergence as slowness: more steps of an overshooting run go farther away">The number of steps: run longer</div>
+      <div class="opt" data-why="Reaches for the penalty to fix a step-size problem: the penalty changes the loss, not the step">The penalty: add one</div>
+      <div class="opt" data-why="Blames the starting point on a one-valley loss, where any start works with a sensible rate">The starting point: begin elsewhere</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A loss that rises from step to step means every step jumps over the valley and lands higher: the step size is too large.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. The first two numbers are yesterday's run at rate 1.05.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="the-alarm" data-lo="LO5" data-label="The alarm">
+  <div class="kicker">The supplier's data sheet</div>
+  <h2>A vibration alarm, described by three rates</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">95%</div><div class="lbl">detection rate: on a day with a fault, the alarm goes off</div></div>
+    <div class="stat"><div class="big">4%</div><div class="lbl">false-alarm rate: on a healthy day, it goes off anyway</div></div>
+    <div class="stat"><div class="big">1%</div><div class="lbl">fault rate: a pump has a fault on one day in a hundred</div></div>
+  </div>
+  <p class="lead mt">The alarm on pump P22 has just gone off. How likely is a real fault?</p>
+  <aside class="notes"><p>Rates per pump per day, stated by the supplier, synthetic. Point at the guesses on the board. Most rooms say 95%, some say 91% (95 minus 4). Do not correct them: the next three slides do.</p></aside>
+</section>
+
+<section class="slide" id="two-questions" data-lo="LO5" data-label="Two questions">
+  <div class="kicker">Which way round</div>
+  <h2>The data sheet answers one question; the manager asks the other</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>P(alarm | fault) = 95%</h4><p class="small mb0">Given a fault, how often is there an alarm? The supplier measured this on pumps known to be faulty.</p></div>
+    <div class="card c-coral"><h4>P(fault | alarm) = ?</h4><p class="small mb0">Given an alarm, how often is there a fault? This is what the plant manager needs before she sends a crew.</p></div>
+  </div>
+  <ul class="bullets mt">
+    <li>The bar reads "given": a <b>conditional probability</b> is a share within a group.</li>
+    <li>The two groups differ: all faulty pump-days, or all pump-days with an alarm.</li>
+  </ul>
+  <aside class="notes"><p>An everyday version if the room needs one: nearly everyone in a hospital bed is ill, but most ill people are not in a hospital bed. Swapping the two sides of the bar is the single most common error with probabilities.</p></aside>
+</section>
+
+<section class="slide" id="count-ten-thousand" data-lo="LO5" data-label="Counting">
+  <div class="kicker">By hand</div>
+  <h2>Count 10,000 pump-days into four boxes</h2>
+  <table class="t">
+    <tr><th></th><th class="num">alarm</th><th class="num">no alarm</th><th class="num">total</th></tr>
+    <tr><td>fault</td><td class="num">95</td><td class="num">5</td><td class="num">100</td></tr>
+    <tr><td>healthy</td><td class="num">396</td><td class="num">9,504</td><td class="num">9,900</td></tr>
+    <tr class="hl"><td>total</td><td class="num">491</td><td class="num">9,509</td><td class="num">10,000</td></tr>
+  </table>
+  <div class="cols cols-2 mt">
+    <div class="stat"><div class="big">95 of 491</div><div class="lbl">alarms that come with a fault</div></div>
+    <div class="stat"><div class="big">19.3%</div><div class="lbl">P(fault | alarm)</div></div>
+  </div>
+  <aside class="notes"><p>The hand answer of lab 4.1: hide during step 1. Build the table live: 1% of 10,000 is 100 faults; 95% of them alarm; 4% of 9,900 healthy days is 396 false alarms. The false alarms outnumber the real ones four to one because healthy days outnumber faulty ones ninety-nine to one.</p></aside>
+</section>
+
+<section class="slide" id="bayes-rule" data-lo="LO5" data-label="Bayes rule">
+  <div class="kicker">The count as a formula</div>
+  <h2>Bayes rule divides the true alarms by all alarms</h2>
+  <pre class="code l"><code class="language-python">def bayes(detection, false_alarm, fault_rate):
+    hit = detection * fault_rate                        # 0.0095
+    return hit / (hit + false_alarm * (1 - fault_rate)) # 0.0095 / 0.0491</code></pre>
+  <ul class="bullets mt">
+    <li>Top: the share of pump-days with a fault <b>and</b> an alarm.</li>
+    <li>Bottom: the share with an alarm at all, real or false.</li>
+    <li>Result: <b>0.1935</b>. The same division as 95 by 491.</li>
+  </ul>
+  <aside class="notes"><p>Nothing beyond the table: rates in place of counts. Participants who find the formula hard should always go back to 10,000 cases; the count is the method, the formula its shorthand.</p></aside>
+</section>
+
+<section class="slide" id="base-rate" data-lo="LO5" data-label="The base rate">
+  <div class="kicker">What moves the answer</div>
+  <h2>The same alarm means more where faults are more common</h2>
+  <div class="bars">
+    <div class="row"><span>fault rate 1%</span><div class="bar c-coral" style="--w:19.3%"></div><span class="val">19.3%</span></div>
+    <div class="row"><span>fault rate 2%</span><div class="bar c-amber" style="--w:32.6%"></div><span class="val">32.6%</span></div>
+    <div class="row"><span>fault rate 10%</span><div class="bar c-teal" style="--w:72.5%"></div><span class="val">72.5%</span></div>
+  </div>
+  <p class="small mt">P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before any alarm is the <b>base rate</b>. Leaving it out of the reasoning is called base-rate neglect.</p>
+  <aside class="notes"><p>Computed with the lab's function. Practical reading: on an old pump with many running hours the alarm deserves more belief than on a new one. The stretch asks what false-alarm rate would make the alarm right half the time at a 1% base rate: 0.96%, a fourfold better sensor.</p></aside>
+</section>
+
+<section class="slide" id="simulate-with-seed" data-lo="LO5" data-label="Simulation">
+  <div class="kicker">Lab 4.1, steps 3 and 4</div>
+  <h2>A seeded simulation agrees with the hand calculation, within its error</h2>
+  <table class="t">
+    <tr><th>Source</th><th class="num">alarms</th><th class="num">with a fault</th><th class="num">P(fault | alarm)</th><th class="num">standard error</th></tr>
+    <tr><td>Bayes rule</td><td class="num"></td><td class="num"></td><td class="num">0.1935</td><td class="num">exact</td></tr>
+    <tr><td>simulation, one million pump-days</td><td class="num">48,965</td><td class="num">9,547</td><td class="num">0.1950</td><td class="num">0.0018</td></tr>
+    <tr><td>the plant's log, one year</td><td class="num">749</td><td class="num">154</td><td class="num">0.2056</td><td class="num">0.0148</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>A <b>seed</b> fixes the random numbers: the run can be repeated exactly.</li>
+    <li>The simulation is 0.8 standard errors from the exact value: agreement.</li>
+  </ul>
+  <aside class="notes"><p>Solution run, full mode, seed 103. The plant's year had 749 call-outs and 154 real faults: the crew's experience that "the alarm is usually nothing" is the mathematics, not bad luck. The standard error is the subject of session 3; here it is only the yardstick for "agree". Sources: the NumPy page on random generators, on the course page.</p></aside>
+</section>
+
+<section class="slide" id="what-alarm-supports" data-lo="LO5" data-label="What the alarm supports">
+  <div class="kicker">Responsible use</div>
+  <h2>Say what the alarm can support, and what it cannot</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>It can support</h4><p class="small mb0">Sending someone to inspect: one alarm in five is real. Trusting silence: with no alarm, a fault is about 1 in 1,900.</p></div>
+    <div class="card c-coral"><h4>It cannot support</h4><p class="small mb0">Stopping a pump automatically, recording a fault, or judging a crew by alarms on their shift: four in five are false.</p></div>
+  </div>
+  <div class="callout tip mt"><b>In the lab.</b> You write two sentences for the plant manager, with numbers she can repeat.</div>
+  <aside class="notes"><p>This is the reliability and safety principle of SDAIA's AI Ethics Principles applied to a sensor: a system's stated accuracy does not say how far its output can be relied on in use; the base rate does. Any classifier in the two badge tracks, a fraud flag or a diagnostic aid, has the same arithmetic. Sources: AI Ethics Principles (SDAIA), cited by name on the course page.</p></aside>
+</section>
+
+<section class="slide" id="check-base-rate" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>How much is this flag worth?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A screening model flags water samples as contaminated. It catches 90% of contaminated samples and wrongly flags 10% of clean ones. One sample in a hundred is contaminated. A sample is flagged. Roughly how likely is it contaminated?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads the detection rate as the answer: that is P(flag | contaminated), the other way round">About 90%</div>
+      <div class="opt" data-why="Subtracts the false-flag rate from the detection rate, which is not how the two combine">About 80%</div>
+      <div class="opt" data-ok>About 8%</div>
+      <div class="opt" data-why="Reads the base rate as the answer and ignores what the flag adds">About 1%</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Of 1,000 samples, 10 are contaminated and 9 are flagged; of the 990 clean ones, 99 are flagged. So 9 of 108 flags are real.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Have the room count 1,000 samples aloud. The flag raised the chance from 1% to 8%: useful for deciding what to retest, useless as a verdict.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
+  <aside class="notes"><p>Step 1 on paper, assistants off; hide the counting slide. Typical problems: taking 4% of 10,000 in place of 4% of the 9,900 healthy days; dividing by all pump-days and not by the alarms. Step 5 is written text, read aloud to a neighbour: listen for "95%" used as the chance of a fault and correct it. The lab loads the rates file and the alarm log and needs no earlier lab.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="four-distributions" data-lo="LO6" data-label="Four distributions">
+  <div class="kicker">A model of what can happen</div>
+  <h2>A distribution lists the outcomes and how likely each is</h2>
+  <div class="cols cols-4">
+    <div class="card c-teal"><h4>Binomial</h4><p class="small mb0">How many of n tries succeed, each with probability p. Pumps failing among 40.</p></div>
+    <div class="card c-cyan"><h4>Poisson</h4><p class="small mb0">A count of rare events in a period, with average λ. Failures in a day.</p></div>
+    <div class="card c-purple"><h4>Normal</h4><p class="small mb0">A measurement that is the sum of many small effects. Sensor noise.</p></div>
+    <div class="card c-coral"><h4>Categorical</h4><p class="small mb0">One of several named outcomes. The type of a fault; the next token.</p></div>
+  </div>
+  <p class="small mt">To simulate the plant you need one of these for each uncertain quantity. Choosing it is modelling; checking it is this session.</p>
+  <aside class="notes"><p>Four is enough for this course and for most of the first courses of both tracks. Each has one or two numbers that fix it completely: n and p; λ; mean and standard deviation; the list of probabilities.</p></aside>
+</section>
+
+<section class="slide" id="binomial-poisson-hand" data-lo="LO6" data-label="By hand">
+  <div class="kicker">By hand</div>
+  <h2>Counting failures: three pumps, then a day at the plant</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Binomial: 3 pumps, each fails with probability 0.1</h4><p class="small mb0">None fails: 0.9 × 0.9 × 0.9 = <b>0.729</b><br>At least one fails: 1 - 0.729 = <b>0.271</b></p></div>
+    <div class="card c-cyan"><h4>Poisson: 0.8 failures a day on average</h4><p class="small mb0">P(k) = e^(-0.8) × 0.8^k / k!<br>P(0) = <b>0.449</b>, P(1) = <b>0.359</b>, P(2) = <b>0.144</b></p></div>
+  </div>
+  <div class="callout note mt"><b>Independence.</b> Multiplying 0.9 three times assumes one pump's failure tells nothing about the next. A shared power cut breaks that assumption, and the model with it.</div>
+  <aside class="notes"><p>Hand answers of lab 4.2: hide during step 1. "At least one" by the complement, one minus "none", is a trick worth naming. The independence remark is the honest footnote of every probability model in this course.</p></aside>
+</section>
+
+<section class="slide" id="fingerprint" data-lo="LO6" data-label="A fingerprint">
+  <div class="kicker">Lab 4.2, step 2</div>
+  <h2>A count of rare events has its variance equal to its mean</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">0.822</div><div class="lbl">mean failures a day, 365 days</div></div>
+    <div class="stat"><div class="big">0.842</div><div class="lbl">variance</div></div>
+    <div class="stat"><div class="big">44.4%</div><div class="lbl">days with no failure</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>Mean and variance nearly equal: the fingerprint of a Poisson count.</li>
+    <li>A variance far above the mean would mean failures come in bursts; far below, that they are rationed.</li>
+  </ul>
+  <aside class="notes"><p>From the plant's year in failures_daily.csv. Two numbers before any plot: mean and variance. It takes ten seconds and rules distributions in or out.</p></aside>
+</section>
+
+<section class="slide" id="counts-table" data-lo="LO6" data-label="Three candidates">
+  <div class="kicker">Lab 4.2, step 3</div>
+  <h2>Poisson and binomial fit the counts; the normal curve does not</h2>
+  <table class="t">
+    <tr><th class="num">failures in a day</th><th class="num">observed</th><th class="num">Poisson</th><th class="num">binomial, 40 pumps</th><th class="num">normal</th></tr>
+    <tr><td class="num">0</td><td class="num">0.444</td><td class="num">0.440</td><td class="num">0.436</td><td class="num">0.288</td></tr>
+    <tr><td class="num">1</td><td class="num">0.353</td><td class="num">0.361</td><td class="num">0.366</td><td class="num">0.407</td></tr>
+    <tr><td class="num">2</td><td class="num">0.156</td><td class="num">0.148</td><td class="num">0.150</td><td class="num">0.196</td></tr>
+    <tr><td class="num">3</td><td class="num">0.033</td><td class="num">0.041</td><td class="num">0.040</td><td class="num">0.032</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>Forty pumps that each fail rarely <b>is</b> a count of rare events: the two models agree to two decimals.</li>
+    <li>The normal curve has the right mean and spread, the wrong shape, and puts 7.5% of days below zero failures.</li>
+  </ul>
+  <aside class="notes"><p>Solution run. Total gap to the observed shares: 0.032 for Poisson, 0.039 for binomial, 0.262 for normal. The lesson about the normal curve matters: matching a mean and a standard deviation is not fitting a distribution.</p></aside>
+</section>
+
+<section class="slide" id="normal-noise" data-lo="LO6" data-label="Normal noise">
+  <div class="kicker">Lab 4.2, step 4</div>
+  <h2>Measurement noise is normal: most errors small, a few large</h2>
+  <table class="t">
+    <tr><th>2,000 errors of a pressure transmitter</th><th class="num">within 1 standard deviation</th><th class="num">within 2</th></tr>
+    <tr class="hl"><td>observed</td><td class="num">69.1%</td><td class="num">95.2%</td></tr>
+    <tr><td>normal curve</td><td class="num">68.3%</td><td class="num">95.4%</td></tr>
+    <tr><td>uniform band</td><td class="num">57.7%</td><td class="num">100%</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>Standard deviation 0.12 bar, mean error -0.002: no offset.</li>
+    <li>The two shares, 68% and 95%, are worth knowing by heart.</li>
+  </ul>
+  <aside class="notes"><p>The transmitter is compared with a reference gauge. A mean error near zero says there is no bias; the noise tells how far a single reading can be trusted, about a quarter of a bar either way 95 times in 100.</p></aside>
+</section>
+
+<section class="slide" id="check-by-simulation" data-lo="LO6" data-label="Check by simulation">
+  <div class="kicker">Lab 4.2, step 5</div>
+  <h2>A model fits when the real data look like a typical simulated set</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Simulate a year from Poisson(0.822): 365 draws.</li>
+      <li>One simulated year never equals the real one. Two simulated years differ too.</li>
+      <li>So simulate 1,000 years and ask where the real one falls among them.</li>
+    </ul>
+    <div class="card c-teal"><h4>Days with no failure</h4><p class="small mb0">In 95% of 1,000 simulated years: between <b>39.5%</b> and <b>49.3%</b>.<br>The plant's year: <b>44.4%</b>. Inside.</p></div>
+  </div>
+  <aside class="notes"><p>This is the idea the rest of the day runs on: use the model to produce many worlds and see whether ours is an ordinary one. If the plant had 60% of days without failure, the Poisson model with this mean would be wrong, however good the mean looked.</p></aside>
+</section>
+
+<section class="slide" id="check-distribution" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which model first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">The instrumentation engineer counts membrane leaks per week over two years: mean 1.3, variance 1.4, and 29% of weeks with none. Which model does the junior analyst try first, and how does she check it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Matches the mean and spread only: a count this small is skewed and cannot be negative">Normal with mean 1.3; compare the means</div>
+      <div class="opt" data-ok>Poisson with mean 1.3; compare simulated weeks with the real ones</div>
+      <div class="opt" data-why="Picks the model for named outcomes: a count is a number, not a category">Categorical; compare the most common value</div>
+      <div class="opt" data-why="Assumes every count is equally likely, which the 29% of zero weeks already contradicts">Uniform from 0 to 3; compare the ranges</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A count of rare events with variance close to its mean points to a Poisson. It predicts 27% of weeks with none, and a simulation shows whether 29% is within its ordinary range.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. e to the power -1.3 is 0.273: participants can check with the formula of the lab.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
+  <aside class="notes"><p>Step 1 on paper, with the value of e to the -0.8 given. Typical problems: forgetting that 0! is 1; comparing a simulated year with the real one day by day. Quick mode simulates 200 years in place of 1,000. The lab loads its two files and needs no earlier lab.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="expectation" data-lo="LO6" data-label="Expectation">
+  <div class="kicker">The long-run average</div>
+  <h2>The expectation is a dot product: values times probabilities</h2>
+  <div class="cols cols-2">
+    <table class="t">
+      <tr><th class="num">repair hours</th><th class="num">probability</th><th class="num">product</th></tr>
+      <tr><td class="num">2</td><td class="num">0.5</td><td class="num">1.0</td></tr>
+      <tr><td class="num">6</td><td class="num">0.3</td><td class="num">1.8</td></tr>
+      <tr><td class="num">12</td><td class="num">0.2</td><td class="num">2.4</td></tr>
+      <tr class="hl"><td></td><td>E[X]</td><td class="num">5.2</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Over many failures, the average repair takes 5.2 hours.</li>
+      <li>No single repair takes 5.2 hours: the expectation need not be a possible value.</li>
+      <li>In code: <code>HOURS @ PROBS</code>. Day 1 again.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Hand answer of lab 4.3; hide this and the next slide during step 1. The repair-time model is a categorical distribution with numbers attached.</p></aside>
+</section>
+
+<section class="slide" id="variance" data-lo="LO6" data-label="Variance">
+  <div class="kicker">How far from the average</div>
+  <h2>The variance is the expected squared distance from the expectation</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">41.6</div><div class="lbl">E[X²] = 4 × 0.5 + 36 × 0.3 + 144 × 0.2</div></div>
+    <div class="stat"><div class="big">14.56</div><div class="lbl">variance = 41.6 - 5.2²</div></div>
+    <div class="stat"><div class="big">3.8</div><div class="lbl">standard deviation, hours: its square root</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>The standard deviation is in the units of the quantity; the variance in their square.</li>
+    <li>Two quantities at once have a <b>covariance</b>: Day 2's table of how channels move together.</li>
+  </ul>
+  <aside class="notes"><p>The shortcut E[X²] minus the square of E[X] is the one to compute by hand. The covariance bullet ties the vocabulary of Day 2 to today: the covariance matrix of the pump table is an estimate of exactly this expectation.</p></aside>
+</section>
+
+<section class="slide" id="monthly-downtime" data-lo="LO6" data-label="Monthly downtime">
+  <div class="kicker">From one repair to a month</div>
+  <h2>Expected monthly downtime is 124.8 hours; no month is obliged to deliver it</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">30 days × 0.8 failures × 5.2 hours
+= 124.8 hours</code></pre>
+    <div class="card c-coral"><h4>Five simulated months</h4><p class="mb0">108, 94, 134, 100, 118 hours</p><p class="small mb0">Lab 4.3, step 2, seed 103.</p></div>
+  </div>
+  <ul class="bullets mt">
+    <li>The hand calculation gives the average over many months and nothing about one month.</li>
+    <li>One month's standard deviation is about 32 hours.</li>
+  </ul>
+  <aside class="notes"><p>The plant manager's budget needs both numbers: the average to plan the year, the spread to know how bad a single month can be. A month of 190 hours is two standard deviations up and will happen.</p></aside>
+</section>
+
+<section class="slide" id="monte-carlo" data-lo="LO6" data-label="Monte Carlo">
+  <div class="kicker">Estimating by simulation</div>
+  <h2>A Monte Carlo estimate is the mean of many simulated cases</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">def simulate_month(rng):
+    failures = rng.poisson(RATE * DAYS)
+    return rng.choice(HOURS, size=failures,
+                      p=PROBS).sum()
+
+months = [simulate_month(rng) for _ in range(n)]
+estimate = np.mean(months)</code></pre>
+    <ul class="bullets">
+      <li><b>Law of large numbers</b>: the mean of more and more simulated months settles on the expectation.</li>
+      <li>It works where no formula exists: any model you can simulate, you can average.</li>
+      <li>Here a formula exists, so the simulation can be checked against it.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The method is named after the casino town. Its strength is generality: add a rule such as "two failures on one day take one crew twice as long" and the hand calculation becomes hard while the simulation gains one line.</p></aside>
+</section>
+
+<section class="slide" id="standard-error" data-lo="LO6" data-label="Standard error">
+  <div class="kicker">Lab 4.3, steps 3 and 4</div>
+  <h2>Every estimate comes with a standard error: the spread divided by √N</h2>
+  <div class="cols cols-32">
+    <div class="figure">
+<!--FIG:mc_error-->
+<svg viewBox="0 0 720 400" role="img" aria-label="Three Monte Carlo estimates of expected monthly downtime with error bars that shrink as the sample grows, beside the analytic value 124.8">
+<rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
+<line x1="180.0" x2="180.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="180.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">100 months</text>
+<line x1="380.0" x2="380.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="380.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1,000 months</text>
+<line x1="580.0" x2="580.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="580.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">10,000 months</text>
+<line x1="60" x2="700" y1="360.0" y2="360.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="365.0" text-anchor="end" font-size="14" fill="var(--muted)">115</text>
+<line x1="60" x2="700" y1="274.0" y2="274.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="279.0" text-anchor="end" font-size="14" fill="var(--muted)">120</text>
+<line x1="60" x2="700" y1="188.0" y2="188.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="193.0" text-anchor="end" font-size="14" fill="var(--muted)">125</text>
+<line x1="60" x2="700" y1="102.0" y2="102.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="107.0" text-anchor="end" font-size="14" fill="var(--muted)">130</text>
+<line x1="60" x2="700" y1="16.0" y2="16.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="21.0" text-anchor="end" font-size="14" fill="var(--muted)">135</text>
+<polyline points="60.0,191.4 700.0,191.4" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="180.0,229.6 180.0,39.8" fill="none" stroke="var(--teal)" stroke-width="4"/>
+<circle cx="180.0" cy="134.7" r="7" fill="var(--coral)" fill-opacity="0.8"/>
+<polyline points="380.0,222.8 380.0,158.0" fill="none" stroke="var(--teal)" stroke-width="4"/>
+<circle cx="380.0" cy="190.4" r="7" fill="var(--coral)" fill-opacity="0.8"/>
+<polyline points="580.0,207.4 580.0,186.1" fill="none" stroke="var(--teal)" stroke-width="4"/>
+<circle cx="580.0" cy="196.8" r="7" fill="var(--coral)" fill-opacity="0.8"/>
+<text x="690.0" y="183.4" text-anchor="end" font-size="15" fill="var(--muted)">124.8</text>
+</svg>
+<!--/FIG:mc_error-->
+      <div class="caption">Estimate of expected monthly downtime, hours, with bars of ±1.96 standard errors. Dashed: the analytic value.</div>
+    </div>
+    <table class="t small">
+      <tr><th class="num">months N</th><th class="num">estimate</th><th class="num">standard error</th></tr>
+      <tr><td class="num">100</td><td class="num">128.10</td><td class="num">2.82</td></tr>
+      <tr><td class="num">1,000</td><td class="num">124.86</td><td class="num">0.96</td></tr>
+      <tr><td class="num">10,000</td><td class="num">124.49</td><td class="num">0.32</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Solution run. This is the sixth outcome as a picture: estimates with error bars at three sample sizes beside the analytic value. All three bars contain 124.8 with this seed; a bar of ±1.96 standard errors does so about 95 times in 100, so with another seed one of three can miss, and that is not a bug.</p></aside>
+</section>
+
+<section class="slide" id="sqrt-law" data-lo="LO6" data-label="The square-root law">
+  <div class="kicker">Lab 4.3, step 5</div>
+  <h2>A hundred times the sample buys one more digit</h2>
+  <div class="cols cols-2">
+    <table class="t">
+      <tr><th class="num">months N</th><th class="num">standard error</th><th class="num">× √N</th></tr>
+      <tr><td class="num">100</td><td class="num">2.816</td><td class="num">28.2</td></tr>
+      <tr><td class="num">1,000</td><td class="num">0.962</td><td class="num">30.4</td></tr>
+      <tr><td class="num">10,000</td><td class="num">0.316</td><td class="num">31.6</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>The last column is nearly constant: the spread of one month, 31.6 hours analytically.</li>
+      <li>From 100 to 10,000 months the error fell 8.9 times, close to √100 = 10.</li>
+      <li><b>Half the error costs four times the sample.</b></li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The square-root law explains why "run it longer" has diminishing returns everywhere: simulations, surveys, the evaluation sets of the AI Engineering track. The first row's 28.2 is itself an estimate from only 100 months, which is why it is a little off.</p></aside>
+</section>
+
+<section class="slide" id="central-limit" data-lo="LO6" data-label="Central limit theorem">
+  <div class="kicker">Why the bar is ±1.96</div>
+  <h2>Averages are bell-shaped, even when the thing averaged is not</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>One month's downtime is lumpy and skewed.</li>
+      <li>The <b>mean</b> of 100 months, computed again and again, piles up in a normal curve around the truth: the <b>central limit theorem</b>.</li>
+      <li>So 95% of estimates land within 1.96 standard errors: Session 2's "95% within 2".</li>
+    </ul>
+    <div class="card c-teal"><h4>The stretch checks it</h4><p class="small mb0">500 repeated estimates from 100 months each: their spread is 3.28; the average standard error they reported is 3.15. The bar contained 124.8 in 93.8% of the runs.</p></div>
+  </div>
+  <aside class="notes"><p>The stretch of lab 4.3. The error bar is honest: what each run claims about its own uncertainty matches how the runs actually scatter. That is the property that makes a standard error worth reporting.</p></aside>
+</section>
+
+<section class="slide" id="check-monte-carlo" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>How many more?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">The junior analyst estimates expected yearly repair cost from 2,500 simulated years: SAR 1.84 million with a standard error of 0.04 million. The plant manager wants the standard error at 0.01 million. How many simulated years are needed?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes the error falls in proportion to the sample: it falls with its square root">10,000</div>
+      <div class="opt" data-why="Puts the square root on the wrong side: takes √4 = 2 times the sample for a quarter of the error">5,000</div>
+      <div class="opt" data-why="Believes a finite sample cannot be improved to a target error">No number is enough</div>
+      <div class="opt" data-ok>40,000</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The standard error shrinks with √N. A quarter of the error needs 4² = 16 times the sample: 16 × 2,500.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Follow-up: is it worth it? The cost estimate itself rests on a model whose inputs are known to perhaps 10%; a simulation error of 2% is already the smaller problem.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
+  <aside class="notes"><p>Step 1 on paper; hide the expectation and variance slides. Typical problems: drawing 30 daily counts and forgetting to sum them; dividing the standard deviation by N in place of its square root; np.std without ddof=1, which barely matters here and is worth one sentence. The largest run takes about a second. The lab reads the model file and does not need lab 4.2.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="both-ends" data-lo="LO5" data-label="Both ends">
+  <div class="kicker">Where probability sits in a model</div>
+  <h2>Probability is at both ends of a model: the loss going in, the draw coming out</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Scores</b>one number per possible answer: dot products, Day 2</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Probabilities</b>softmax turns scores into a distribution</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Training</b>the loss: how much probability did the truth get?</div>
+  </div>
+  <div class="flow mt">
+    <div class="step c-teal"><b>Scores</b>the same</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Probabilities</b>softmax, with a temperature</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Generating</b>draw one answer from the distribution</div>
+  </div>
+  <aside class="notes"><p>The last session ties the week together: the scores are Day 2's algebra, the loss is lowered by Day 3's descent, and what is in between is today. No model is called in the lab; the scores are given.</p></aside>
+</section>
+
+<section class="slide" id="likelihood" data-lo="LO5" data-label="Likelihood">
+  <div class="kicker">Scoring a model that predicts probabilities</div>
+  <h2>Likelihood asks how probable the model made what actually happened</h2>
+  <ul class="bullets">
+    <li>A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing. The model gave the truth <b>0.70</b>.</li>
+    <li>Over many cases, multiply those probabilities: the <b>likelihood</b> of the data under the model.</li>
+    <li>Products of many small numbers vanish, so take the logarithm: the product becomes a sum.</li>
+    <li>Flip the sign and average: a <b>loss</b> to make small. Its name is cross-entropy.</li>
+  </ul>
+  <aside class="notes"><p>The logarithm of a product is the sum of the logarithms: that is the only property of logarithms needed. A product of a thousand probabilities near 0.5 underflows a float; their logarithms add up without trouble. Day 2's floating-point slide once more.</p></aside>
+</section>
+
+<section class="slide" id="cross-entropy" data-lo="LO5" data-label="Cross-entropy">
+  <div class="kicker">The loss of classifiers and language models</div>
+  <h2>Cross-entropy is minus the logarithm of the probability given to the truth</h2>
+  <div class="cols cols-2">
+    <table class="t">
+      <tr><th class="num">probability given to the truth</th><th class="num">loss, -ln(p)</th></tr>
+      <tr><td class="num">0.9</td><td class="num">0.105</td></tr>
+      <tr><td class="num">0.5</td><td class="num">0.693</td></tr>
+      <tr><td class="num">0.1</td><td class="num">2.303</td></tr>
+      <tr><td class="num">0.01</td><td class="num">4.605</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Certain and right: loss 0.</li>
+      <li>The loss grows without limit as the probability of the truth goes to zero.</li>
+      <li>Mean of the first three: <b>1.034</b>, the hand case of lab 4.4.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Hand answers of lab 4.4, step 1: hide during that step. Ask the room which costs more: being 90% sure and wrong once, or 50% sure ten times. 2.3 against 6.9: hedging everything is not free either.</p></aside>
+</section>
+
+<section class="slide" id="three-models" data-lo="LO5" data-label="Three sets of predictions">
+  <div class="kicker">Lab 4.4, step 3</div>
+  <h2>The model that is right more often can have the worse loss</h2>
+  <table class="t">
+    <tr><th>Predictions for eight failures</th><th class="num">top choice right</th><th class="num">cross-entropy</th></tr>
+    <tr class="hl"><td>careful: 55% to 70% on its choice</td><td class="num">8 of 8</td><td class="num">0.544</td></tr>
+    <tr><td>hedged: 25% on every type</td><td class="num">none, a tie</td><td class="num">1.386</td></tr>
+    <tr><td>confident: 97% on its choice</td><td class="num">5 of 8</td><td class="num">1.746</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>Hedged scores ln(4) = 1.386: the loss of knowing nothing about four types.</li>
+    <li>Confident is wrong three times at 1%, and three losses of 4.6 outweigh five near zero.</li>
+  </ul>
+  <aside class="notes"><p>Solution run. The hedged model has no top choice: the lab's table prints 0.5 for it only because taking the largest of four equal values picks the first type, bearing, which is the truth in four of the eight failures. Accuracy counts only the top choice; cross-entropy reads the probabilities. A model trained on cross-entropy is pushed to keep its probabilities honest, which is what you want from the alarm of session 1: a probability you can act on.</p></aside>
+</section>
+
+<section class="slide" id="softmax" data-lo="LO5" data-label="Softmax">
+  <div class="kicker">From scores to probabilities</div>
+  <h2>Softmax makes any list of scores positive and makes it sum to one</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">def softmax(scores, T=1.0):
+    e = np.exp(np.asarray(scores) / T)
+    return e / e.sum()</code></pre>
+    <table class="t">
+      <tr><th class="num">score</th><th class="num">e^score</th><th class="num">probability</th></tr>
+      <tr><td class="num">2</td><td class="num">7.389</td><td class="num">0.665</td></tr>
+      <tr><td class="num">1</td><td class="num">2.718</td><td class="num">0.245</td></tr>
+      <tr><td class="num">0</td><td class="num">1</td><td class="num">0.090</td></tr>
+    </table>
+  </div>
+  <ul class="bullets mt">
+    <li>A larger score gets a larger share; equal gaps in score become equal ratios in probability.</li>
+    <li>The result is a categorical distribution over the options.</li>
+  </ul>
+  <aside class="notes"><p>The hand case: 7.389 divided by 11.107. The scores before the softmax are called logits in the literature; participants will meet the word in FN-105.</p></aside>
+</section>
+
+<section class="slide" id="temperature" data-lo="LO5" data-label="Temperature">
+  <div class="kicker">Lab 4.4, step 4</div>
+  <h2>Temperature divides the scores: low sharpens, high flattens</h2>
+  <table class="t">
+    <tr><th>Next token after "The bearing on pump P22 is"</th><th class="num">score</th><th class="num">T = 0.5</th><th class="num">T = 1</th><th class="num">T = 1.5</th></tr>
+    <tr><td>worn</td><td class="num">3.0</td><td class="num">0.767</td><td class="num">0.526</td><td class="num">0.414</td></tr>
+    <tr><td>hot</td><td class="num">2.2</td><td class="num">0.155</td><td class="num">0.236</td><td class="num">0.243</td></tr>
+    <tr><td>noisy</td><td class="num">1.8</td><td class="num">0.070</td><td class="num">0.159</td><td class="num">0.186</td></tr>
+    <tr><td>blue</td><td class="num">-2.0</td><td class="num">0.000</td><td class="num">0.004</td><td class="num">0.015</td></tr>
+  </table>
+  <p class="small mt">Four of the lab's six tokens. The scores were written by hand for the lab; no model produced them. Temperature changes nothing the model knows, only how its scores become a draw.</p>
+  <aside class="notes"><p>With T = 2 the hand case goes from 0.665 to 0.506 for the top option. At a temperature near zero the top token is certain to be drawn; that is what "deterministic" settings of a language model approximate.</p></aside>
+</section>
+
+<section class="slide" id="sampling" data-lo="LO5" data-label="Sampling">
+  <div class="kicker">Lab 4.4, step 5</div>
+  <h2>A language model draws its next token; a seed makes the draw repeatable</h2>
+  <div class="cols cols-2">
+    <table class="t">
+      <tr><th>1,000 draws</th><th class="num">T = 0.5</th><th class="num">expected</th><th class="num">T = 1.5</th><th class="num">expected</th></tr>
+      <tr><td>worn</td><td class="num">761</td><td class="num">767</td><td class="num">393</td><td class="num">414</td></tr>
+      <tr><td>hot</td><td class="num">153</td><td class="num">155</td><td class="num">266</td><td class="num">243</td></tr>
+      <tr><td>blue</td><td class="num">0</td><td class="num">0</td><td class="num">12</td><td class="num">15</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>The counts match the probabilities within the sampling error of 1,000 draws: session 3, on tokens.</li>
+      <li>At T = 1.5 the bearing is "blue" 12 times in 1,000.</li>
+      <li>The same prompt can give different answers. That is the design, not a fault.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Solution run, seed 103. This is the hand-over to FN-105 and to the fluency of everyday use: variation between runs, the meaning of a temperature setting and why a rare wrong token can appear are all one categorical draw. The stretch finds the temperature at which "worn" is drawn half the time: 1.09.</p></aside>
+</section>
+
+<section class="slide" id="check-cross-entropy" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which model would you rather have?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B is right on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?</p>
+    <div class="opts">
+      <div class="opt" data-ok>B: its probabilities can be trusted; A is badly wrong when it is wrong</div>
+      <div class="opt" data-why="Ranks by accuracy alone, though the crews will act on the probabilities">A: it is right more often, and that is what counts</div>
+      <div class="opt" data-why="Reads a higher loss as more information, when lower cross-entropy is better">A: a higher cross-entropy shows more confident predictions</div>
+      <div class="opt" data-why="Thinks the two measures must agree and one test must be faulty">Neither: the two numbers contradict each other</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A cross-entropy of 1.9 at 90% accuracy means the mistakes were made with near-certainty. When decisions use the probabilities, honest ones matter more than four points of accuracy.</div>
+  </div>
+  <aside class="notes"><p>Answer: A, the option that names model B. If the model's top choice were all that was used, the answer could differ: the measure must fit the use. That sentence is the bridge to the evaluation courses of both tracks.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
+  <aside class="notes"><p>Step 1 on paper with the logarithms and exponentials given; hide the cross-entropy and softmax slides. Typical problems: np.log of the whole row in place of the entry for the truth; forgetting to divide by the temperature before the exponential. No model is called and no key is needed. The lab reads its two files and needs no earlier lab.</p></aside>
+</section>
+
+<section class="slide" id="capstone-kickoff" data-label="The capstone">
+  <div class="kicker">Capstone kickoff</div>
+  <h2>A second plant, Al-Sadaf: three short analyses in one notebook</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · Components</h4><p class="small mb0">Principal components of its 36 pumps: what the first two show, which pump stands apart.</p></div>
+    <div class="card c-cyan"><h4>2 · A fit</h4><p class="small mb0">Its energy curve by gradient descent: three loss curves, each read in a sentence.</p></div>
+    <div class="card c-coral"><h4>3 · An alarm</h4><p class="small mb0">What its alarm means, by Bayes rule and by seeded simulation with its error.</p></div>
+  </div>
+  <ul class="bullets mt">
+    <li>Each result beside a hand check, within a stated tolerance. Data in <code>labs/data/capstone</code>, starter <code>capstone_starter.ipynb</code>.</li>
+    <li>Then a ten-minute oral check: you rework one step with new numbers, without an assistant.</li>
+  </ul>
+  <aside class="notes"><p>Walk through labs/capstone_starter.ipynb. An assistant may be used freely for the capstone code; the hand checks and the oral are the participant's own. Scoring: correctness 35, hand checks 20, interpretation 25, reproducibility 20. Al-Sadaf has its own seed and its own numbers, so nothing can be copied from this week's labs but the method.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up">
+  <div class="kicker">Day 4 in three lines</div>
+  <h2>What to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Count the base rate</h4><p class="small mb0">What a signal means depends on how rare the thing it signals is. Count 10,000 cases.</p></div>
+    <div class="card c-cyan"><h4>Simulate to check</h4><p class="small mb0">A seed, a model, many draws: an independent route to any probability you computed.</p></div>
+    <div class="card c-coral"><h4>Report the error</h4><p class="small mb0">An estimate without a standard error is half a result. Half the error costs four times the sample.</p></div>
+  </div>
+  <aside class="notes"><p>Ask for the two sentences of lab 4.1 once more from two participants: by now they should come without notes.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Next</div>
+  <h1>Capstone day</h1>
+  <p class="lead">Finish the notebook on Al-Sadaf, push it to a public repository, and rework one step in front of the assessor.</p>
+  <ul class="bullets">
+    <li>Bring your hand sheets from the four days: the oral draws on the same steps.</li>
+    <li>After the course: the twelve-item follow-up problem set in <code>labs/followup</code>, checked automatically and reviewed by a tutor.</li>
+  </ul>
+  <aside class="notes"><p>The supervised paper check of hand computations is scheduled by the Academy separately from this deck and its items are not in the course repository. Tell participants which of the capstone's three parts to finish first if they are short of time: the hand checks carry 20 points and are the cheapest to get right.</p></aside>
+</section>

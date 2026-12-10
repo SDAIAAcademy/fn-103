@@ -1,0 +1,14 @@
+{
+  "types": [
+    "bearing",
+    "seal",
+    "electrical",
+    "other"
+  ],
+  "probabilities": [
+    0.45,
+    0.3,
+    0.15,
+    0.1
+  ]
+}

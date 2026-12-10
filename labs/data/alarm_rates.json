@@ -1,0 +1,7 @@
+{
+  "detection_rate": 0.95,
+  "false_alarm_rate": 0.04,
+  "fault_rate": 0.01,
+  "unit": "one pump on one day",
+  "note": "Stated by the supplier of the vibration alarm. Synthetic."
+}

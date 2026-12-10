@@ -1,0 +1,751 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Open with yesterday's loose end: in lab 1.4 a library function wrote one tag as a combination of nine others, and nobody knew how. Today opens that function. Then the same algebra finds structure in the pump table and ranks text.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>Sessions 1 and 2 are one story: a fit, and how it goes wrong. Session 3 finds directions in the pump table. Session 4 shows that a text search is the cosine of Day 1 on vectors a model supplies.</p></aside>
+</section>
+
+<section class="slide" id="review-day1" data-lo="LO1" data-label="Review">
+  <div class="kicker">Review of Day 1</div>
+  <h2>Which line of code is wrong?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">X holds 40 pumps by 8 channels. The junior analyst wants the 8 by 8 table that compares every channel with every channel. Which expression gives it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Compares rows with rows: (40, 8) @ (8, 40) gives a 40 by 40 table of pumps">X @ X.T</div>
+      <div class="opt" data-ok>X.T @ X</div>
+      <div class="opt" data-why="Multiplies entry by entry: the result keeps the shape (40, 8)">X * X</div>
+      <div class="opt" data-why="The inner numbers are 8 and 40, so the product cannot be formed">X @ X</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> (8, 40) @ (40, 8) gives (8, 8): each entry is one channel's column dotted with another's.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Two minutes. X.T @ X returns twice today: in the normal equations and in the covariance matrix.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="best-line-question" data-lo="LO2" data-label="The question">
+  <div class="kicker">The plant manager's question</div>
+  <h2>How much energy does one more thousand cubic metres of water cost?</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>90 days of plant flow and energy: 90 points.</li>
+      <li>A line through them: energy ≈ w0 + w1 × flow.</li>
+      <li>The slope w1 is the answer the plant manager wants.</li>
+      <li>No line passes through 90 points. Which one is <b>best</b>?</li>
+    </ul>
+    <div class="card c-teal"><h4>The data</h4><p class="small mb0">Flow between 5.5 and 14.5 thousand cubic metres a day; energy in megawatt hours a day. File <code>daily.csv</code>, synthetic.</p></div>
+  </div>
+  <aside class="notes"><p>Start from the question, not from the formula. Ask the room how they would draw the line by eye, and what they would be trying to make small.</p></aside>
+</section>
+
+<section class="slide" id="residuals-squared" data-lo="LO2" data-label="Least squares">
+  <div class="kicker">What best means</div>
+  <h2>Least squares picks the line with the smallest sum of squared leftovers</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A <b>residual</b> is what the line leaves over on one day: r = E - (w0 + w1 q).</li>
+      <li>Square each residual, add them up, make the sum as small as it can be.</li>
+      <li>Squares punish a large miss more than two small ones, and make the answer a formula.</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Day</th><th class="num">flow q</th><th class="num">energy E</th></tr>
+      <tr><td>1</td><td class="num">6</td><td class="num">27</td></tr>
+      <tr><td>2</td><td class="num">8</td><td class="num">36</td></tr>
+      <tr><td>3</td><td class="num">10</td><td class="num">50</td></tr>
+      <tr><td>4</td><td class="num">12</td><td class="num">64</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The four days are the hand case of lab 2.1. They stay on the next two slides.</p></aside>
+</section>
+
+<section class="slide" id="normal-equations" data-lo="LO2" data-label="Normal equations">
+  <div class="kicker">The formula</div>
+  <h2>The best line solves two equations made of five sums</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">  n  × w0 + Σq  × w1 = ΣE
+  Σq × w0 + Σq² × w1 = ΣqE
+
+  4 w0 +  36 w1 =  177
+ 36 w0 + 344 w1 = 1718</code></pre>
+    <div class="stack">
+      <div class="card c-teal"><h4>Slope</h4><p class="mb0">w1 = <b>6.25</b></p></div>
+      <div class="card c-cyan"><h4>Intercept</h4><p class="mb0">w0 = <b>-12</b></p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>These are the hand answers of lab 2.1: do not leave the slide up during step 1. On the board, eliminate w0: nine times the first equation is 36 w0 + 324 w1 = 1593; subtract to get 20 w1 = 125. They are called normal equations because "normal" is an old word for "at a right angle", which the next slides explain.</p></aside>
+</section>
+
+<section class="slide" id="design-matrix" data-lo="LO2" data-label="In matrix form">
+  <div class="kicker">The same thing in array code</div>
+  <h2>With a design matrix, the normal equations are one line</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">X = np.column_stack([np.ones(n), q])   # (n, 2)
+w = np.linalg.solve(X.T @ X, X.T @ y)</code></pre>
+    <pre class="code"><code class="language-text">X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
+          [ 36  344 ]              [ 1718 ]</code></pre>
+  </div>
+  <ul class="bullets mt">
+    <li>The column of ones carries the intercept.</li>
+    <li><code>X.T @ X</code> holds n, Σq and Σq²; <code>X.T @ y</code> holds ΣE and ΣqE: your five sums.</li>
+    <li>More inputs are more columns. The line of code does not change.</li>
+  </ul>
+  <aside class="notes"><p>The printed matrices are from the lab run on the four days. This is yesterday's review question paying off: X.T @ X compares columns with columns.</p></aside>
+</section>
+
+<section class="slide" id="orthogonal-residuals" data-lo="LO2" data-label="Orthogonality">
+  <div class="kicker">The signature of a best fit</div>
+  <h2>The residuals are at a right angle to every input column</h2>
+  <div class="cols cols-2">
+    <table class="t">
+      <tr><th class="num">q</th><th class="num">E</th><th class="num">fitted</th><th class="num">residual r</th><th class="num">q × r</th></tr>
+      <tr><td class="num">6</td><td class="num">27</td><td class="num">25.5</td><td class="num">1.5</td><td class="num">9</td></tr>
+      <tr><td class="num">8</td><td class="num">36</td><td class="num">38</td><td class="num">-2</td><td class="num">-16</td></tr>
+      <tr><td class="num">10</td><td class="num">50</td><td class="num">50.5</td><td class="num">-0.5</td><td class="num">-5</td></tr>
+      <tr><td class="num">12</td><td class="num">64</td><td class="num">63</td><td class="num">1</td><td class="num">12</td></tr>
+      <tr class="hl"><td></td><td></td><td>sum</td><td class="num">0</td><td class="num">0</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Σr = 0: the residuals are orthogonal to the ones column.</li>
+      <li>Σ(q × r) = 0: and to the flow column.</li>
+      <li>In code: <code>X.T @ r</code> is the zero vector.</li>
+      <li>Nothing the inputs could still explain is left over.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is the projection picture without the picture: the fitted values are the closest point to y that the columns of X can reach, and the shortest path to it is perpendicular. On the 90 days the lab finds X.T @ r zero within a relative tolerance of 1e-8, and shows that moving the slope by 0.1 breaks it and raises the sum of squares from 415.1 to 508.8.</p></aside>
+</section>
+
+<section class="slide" id="plant-fit" data-lo="LO2" data-label="The plant's line">
+  <div class="kicker">Lab 2.1, step 2</div>
+  <h2>On 90 days: about 7 MWh for each extra thousand cubic metres</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">6.95</div><div class="lbl">slope, MWh per thousand cubic metres a day</div></div>
+    <div class="stat"><div class="big">-19.0</div><div class="lbl">intercept, MWh</div></div>
+  </div>
+  <div class="callout warn mt"><b>Do not read the intercept.</b> A plant that pumps nothing does not produce 19 MWh. The line is fitted on flows from 5.5 to 14.5 and says nothing outside them.</div>
+  <aside class="notes"><p>energy ≈ -19.04 + 6.954 × flow, from the solution run. The slope answers the plant manager's question as an average over the range. The impossible intercept is the first sign that a straight line is the wrong shape; the next slide is the second.</p></aside>
+</section>
+
+<section class="slide" id="residuals-bend" data-lo="LO2" data-label="What the line misses">
+  <div class="kicker">Lab 2.1, step 4</div>
+  <h2>Orthogonal is not patternless: the residuals bend</h2>
+  <div class="cols cols-32">
+    <div class="figure">
+<!--FIG:residuals-->
+<svg viewBox="0 0 720 400" role="img" aria-label="Residuals of the straight-line fit against flow: positive at low and high flow, negative in the middle">
+<rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
+<line x1="124.0" x2="124.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="124.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">6</text>
+<line x1="252.0" x2="252.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="252.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">8</text>
+<line x1="380.0" x2="380.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="380.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">10</text>
+<line x1="508.0" x2="508.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="508.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">12</text>
+<line x1="636.0" x2="636.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="636.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">14</text>
+<line x1="60" x2="700" y1="310.9" y2="310.9" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="315.9" text-anchor="end" font-size="14" fill="var(--muted)">-4</text>
+<line x1="60" x2="700" y1="212.6" y2="212.6" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="217.6" text-anchor="end" font-size="14" fill="var(--muted)">0</text>
+<line x1="60" x2="700" y1="114.3" y2="114.3" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="119.3" text-anchor="end" font-size="14" fill="var(--muted)">4</text>
+<line x1="60" x2="700" y1="16.0" y2="16.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="21.0" text-anchor="end" font-size="14" fill="var(--muted)">8</text>
+<polyline points="60.0,212.6 700.0,212.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<circle cx="447.8" cy="216.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="428.1" cy="295.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="463.6" cy="242.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="434.7" cy="247.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="541.7" cy="212.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="369.9" cy="260.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="590.4" cy="161.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="496.0" cy="214.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="515.4" cy="213.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="456.7" cy="214.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="418.7" cy="221.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="510.6" cy="211.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="599.7" cy="151.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="563.7" cy="240.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="599.8" cy="114.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="506.3" cy="206.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="526.6" cy="195.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="484.0" cy="193.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="394.9" cy="266.6" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="450.1" cy="258.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="401.4" cy="228.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="474.1" cy="331.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="374.6" cy="225.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="364.3" cy="243.5" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="385.5" cy="289.6" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="392.4" cy="274.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="291.9" cy="205.5" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="270.8" cy="249.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="276.3" cy="206.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="325.3" cy="235.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="163.8" cy="156.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="140.7" cy="137.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="439.3" cy="246.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="202.6" cy="200.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="220.6" cy="192.5" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="92.0" cy="55.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="186.6" cy="235.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="218.5" cy="156.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="195.4" cy="115.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="221.9" cy="246.6" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="257.6" cy="184.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="314.3" cy="238.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="381.1" cy="227.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="237.6" cy="210.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="257.8" cy="251.6" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="419.0" cy="225.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="414.4" cy="240.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="358.8" cy="233.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="339.8" cy="275.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="405.6" cy="251.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="484.6" cy="194.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="547.6" cy="232.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="592.1" cy="139.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="582.5" cy="207.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="459.1" cy="206.5" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="668.0" cy="2.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="596.3" cy="186.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="534.2" cy="198.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="526.6" cy="182.6" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="601.7" cy="169.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="489.7" cy="192.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="484.1" cy="213.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="500.9" cy="222.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="584.4" cy="124.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="346.8" cy="239.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="509.9" cy="132.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="253.7" cy="181.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="319.3" cy="230.7" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="377.4" cy="237.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="416.5" cy="276.5" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="220.9" cy="218.0" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="372.1" cy="276.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="369.4" cy="236.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="226.5" cy="193.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="222.9" cy="238.5" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="218.0" cy="193.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="92.0" cy="87.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="402.0" cy="272.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="250.8" cy="206.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="111.0" cy="116.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="257.5" cy="247.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="255.3" cy="241.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="215.3" cy="195.3" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="251.3" cy="264.8" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="327.1" cy="270.9" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="234.8" cy="207.6" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="217.8" cy="181.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="444.5" cy="243.2" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="363.8" cy="263.4" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+<circle cx="325.1" cy="297.1" r="4.5" fill="var(--teal)" fill-opacity="0.8"/>
+</svg>
+<!--/FIG:residuals-->
+      <div class="caption">Residual in MWh against flow in thousand cubic metres a day, 90 days.</div>
+    </div>
+    <ul class="bullets">
+      <li>Mean residual on the low, middle and high third of the flows: <b>+0.76, -1.59, +0.83</b>.</li>
+      <li>The line is the best line. The model is too simple.</li>
+      <li>With a squared-flow column the spread of the residuals falls from 2.15 to 1.21 MWh.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Second planted problem of the day. The data were generated from energy = 14 + 0.35 × flow squared plus noise; the stretch recovers a curve with residual thirds near zero. Day 3 fits that curve by gradient descent. Always plot residuals against the input.</p></aside>
+</section>
+
+<section class="slide" id="check-orthogonal" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does the zero prove?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">The junior analyst fits energy against flow and finds that <code>X.T @ r</code> is zero to twelve digits. The maintenance lead concludes that the line describes the plant well. What can the junior analyst actually claim?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes orthogonality for accuracy: the residuals can be large and still orthogonal">That every residual is close to zero</div>
+      <div class="opt" data-why="Takes orthogonality for the absence of any pattern: a bend is orthogonal to a line">That the residuals show no pattern against flow</div>
+      <div class="opt" data-why="Extends the fit beyond its data: the check says nothing outside the fitted range">That the line holds for any flow</div>
+      <div class="opt" data-ok>That no other line fits these days better</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Orthogonal residuals are the signature of the least-squares solution for the chosen columns. Whether those columns are the right model is a separate question, answered by looking at the residuals.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. If the room splits between B and D, go back to the residual plot.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
+  <aside class="notes"><p>Step 1 on paper, eight minutes, assistants off; hide the normal-equations slide. Typical problems: forgetting the column of ones; solving for w0 first and making an arithmetic slip (eliminate w0). The lab loads daily.csv and needs nothing from Day 1.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="two-meters" data-lo="LO2" data-label="Two meters">
+  <div class="kicker">A reasonable idea</div>
+  <h2>The plant has two flow meters, so why not use both?</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">0.99992</div><div class="lbl">correlation between meter A and meter B</div></div>
+    <div class="stat"><div class="big">0.025</div><div class="lbl">mean difference, on flows near 10</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>Day 1: an <b>exact</b> combination lowers the rank, and you remove the column.</li>
+    <li>Today: a <b>near</b> copy. The rank is full, the fit runs, no error appears.</li>
+  </ul>
+  <aside class="notes"><p>Numbers from the solution run of lab 2.2. Ask the room what they expect the two coefficients to be if the slope with one meter was 7. Most say 3.5 and 3.5. Keep that guess on the board.</p></aside>
+</section>
+
+<section class="slide" id="hand-swing" data-lo="LO2" data-label="A small case">
+  <div class="kicker">By hand</div>
+  <h2>Two nearly equal equations pin down the sum and not the split</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">w1 +      w2 = 2
+w1 + 1.01 w2 = 2.01     ->  (1, 1)
+
+w1 +      w2 = 2
+w1 + 1.01 w2 = 2.02     ->  (0, 2)</code></pre>
+    <ul class="bullets">
+      <li>One number moved by half a percent.</li>
+      <li>The answer moved from (1, 1) to (0, 2).</li>
+      <li>In both, w1 + w2 = 2.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The hand case of lab 2.2; hide during step 1. Subtract the equations: 0.01 w2 equals the difference of the right-hand sides, so any small change there is multiplied by 100.</p></aside>
+</section>
+
+<section class="slide" id="coefficients-swing" data-lo="LO2" data-label="The swing">
+  <div class="kicker">Lab 2.2, step 2</div>
+  <h2>Fitted on two halves of the data, the coefficients change sign</h2>
+  <table class="t">
+    <tr><th>Fit on</th><th class="num">intercept</th><th class="num">meter A</th><th class="num">meter B</th><th class="num">A + B</th></tr>
+    <tr><td>days 1 to 45</td><td class="num">-16.86</td><td class="num">-14.46</td><td class="num">21.16</td><td class="num">6.70</td></tr>
+    <tr><td>days 46 to 90</td><td class="num">-21.13</td><td class="num">10.35</td><td class="num">-3.17</td><td class="num">7.18</td></tr>
+    <tr class="hl"><td>change</td><td></td><td class="num">+24.81</td><td class="num">-24.33</td><td class="num">+0.48</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> "Meter B drives energy use and meter A reduces it" is a sentence written from noise.</div>
+  <aside class="notes"><p>Solution run, full mode. Nobody's guess of 3.5 and 3.5 appears. The sum is near 7 in both halves: that is the slope of lab 2.1, split arbitrarily between two inputs that say the same thing.</p></aside>
+</section>
+
+<section class="slide" id="prediction-stable" data-lo="LO2" data-label="Stable prediction">
+  <div class="kicker">What the data do determine</div>
+  <h2>The prediction stays put while the coefficients swing</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">50.13</div><div class="lbl">MWh predicted at a flow of 10, first fit</div></div>
+    <div class="stat"><div class="big">50.64</div><div class="lbl">MWh predicted at a flow of 10, second fit</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>If you only <b>predict</b>, near-copies among the inputs do little harm.</li>
+    <li>If you <b>explain</b>, by reading a coefficient as the effect of one input, they make the reading worthless.</li>
+  </ul>
+  <aside class="notes"><p>The distinction between predicting and explaining returns in every modelling course of both tracks. Here it costs one slide and one honest table.</p></aside>
+</section>
+
+<section class="slide" id="condition-number" data-lo="LO2" data-label="Condition number">
+  <div class="kicker">A number that warns you</div>
+  <h2>The condition number says how far a small change in the data can move the answer</h2>
+  <table class="t">
+    <tr><th>Inputs, scaled</th><th class="num">cond(X)</th><th class="num">cond(X.T @ X)</th></tr>
+    <tr><td>one flow</td><td class="num">1.0</td><td class="num">1.0</td></tr>
+    <tr class="hl"><td>two meters</td><td class="num">156.6</td><td class="num">24,530</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>Near 1: safe. In the hundreds and above: look at your inputs.</li>
+    <li>The normal equations use <code>X.T @ X</code>, whose condition number is the <b>square</b>.</li>
+    <li>Library routines such as <code>np.linalg.lstsq</code> avoid forming <code>X.T @ X</code>.</li>
+  </ul>
+  <aside class="notes"><p>Solution run of lab 2.2, step 4. In yesterday's words: the condition number is the ratio of the largest to the smallest singular value. Use the normal equations to understand least squares and the library routine to compute it.</p></aside>
+</section>
+
+<section class="slide" id="floats" data-lo="LO2" data-label="Floating point">
+  <div class="kicker">Why digits matter</div>
+  <h2>A float carries about 16 digits, and every operation rounds</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">0.1 + 0.2 == 0.3      # False
+0.1 + 0.2             # 0.30000000000000004
+(1e16 + 1) - 1e16     # 0.0
+1 + 1e-16 == 1        # True
+np.isclose(0.1 + 0.2, 0.3)   # True</code></pre>
+    <ul class="bullets">
+      <li>0.1 has no exact binary form, as one third has no exact decimal form.</li>
+      <li>Next to 1e16, a 1 is below the last stored digit.</li>
+      <li>A condition number of a million leaves about ten good digits of sixteen.</li>
+      <li><b>Never compare floats with ==.</b> Use a tolerance.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The outputs are from the lab run. The smallest step above 1 that a float can hold is about 2.2e-16. This is the same tolerance story as the rank of the rounded log in lab 1.4. Sources: Goldberg's article on floating-point arithmetic, on the course page.</p></aside>
+</section>
+
+<section class="slide" id="cures" data-lo="LO2" data-label="Cures">
+  <div class="kicker">What to do about it</div>
+  <h2>Three cures for inputs that say the same thing</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Drop one</h4><p class="small mb0">Keep meter A. The slope is near 7 again and means something.</p></div>
+    <div class="card c-cyan"><h4>Combine them</h4><p class="small mb0">Fit on the average of the two meters. The stretch of lab 2.2 does it: 6.70 and 7.18.</p></div>
+    <div class="card c-purple"><h4>Penalise size</h4><p class="small mb0">Make large coefficients cost something. Day 3, session 4.</p></div>
+  </div>
+  <div class="callout tip mt"><b>First look, then fit.</b> Check the correlation between inputs, or the condition number, before reading any coefficient.</div>
+  <aside class="notes"><p>The stretch result: the coefficient of the average is 6.70 on the first half and 7.18 on the second, stable; the coefficient of the difference still swings, from -17.81 to 6.76, and means nothing because the difference is noise.</p></aside>
+</section>
+
+<section class="slide" id="check-collinear" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What can you report?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A fit of energy on two inlet temperature sensors with a correlation of 0.9999 gives coefficients +41 and -39. Refitted on last month's data it gives -12 and +14. Both fits predict energy equally well. What may the junior analyst report?</p>
+    <div class="opts">
+      <div class="opt" data-ok>The combined effect of about 2, and the predictions</div>
+      <div class="opt" data-why="Reads each coefficient as the effect of its sensor, when the split between near-copies is decided by noise">That the first sensor raises energy use and the second lowers it</div>
+      <div class="opt" data-why="Assumes a change in coefficients must mean a change in the plant: the sum and the predictions did not change">That the plant changed between the two months</div>
+      <div class="opt" data-why="Blames arithmetic: both fits are correct least-squares solutions of their data">That the fitting routine has a bug</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Near-copies fix the sum of their coefficients (41 - 39 and -12 + 14 are both 2) and the predictions; the split is arbitrary.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. The invented numbers mirror the lab: a stable sum, a wild split.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
+  <aside class="notes"><p>Step 1 on paper. Typical problems: slicing the energy with the wrong rows; reading the swing table and concluding the meters are broken (they are fine, they are simply two copies). The lab loads daily.csv and does not need lab 2.1.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="covariance" data-lo="LO2" data-label="Covariance">
+  <div class="kicker">Do two channels move together?</div>
+  <h2>Covariance is the average product of two centred channels</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Centre both channels. Multiply them pump by pump. Add up, divide by n - 1.</li>
+      <li><b>Positive</b>: when one is above its mean, so is the other.</li>
+      <li><b>Negative</b>: one above, the other below.</li>
+      <li>A channel with itself: its <b>variance</b>.</li>
+    </ul>
+    <table class="t">
+      <tr><th>Scaled channels, 40 pumps</th><th class="num">covariance</th></tr>
+      <tr><td>pressure and power</td><td class="num">1.02</td></tr>
+      <tr><td>pressure and flow</td><td class="num">-0.84</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>From lab 2.3, step 2. It is a dot product of two centred columns divided by n - 1: Day 1 again. Pumps that run at high pressure draw high power and move less water, which is the three kinds of pump showing through.</p></aside>
+</section>
+
+<section class="slide" id="covariance-matrix" data-lo="LO2" data-label="Covariance matrix">
+  <div class="kicker">All pairs at once</div>
+  <h2>The covariance matrix is one product: channel against channel</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">Z = U.scaled(X)               # (40, 8), mean 0
+C = Z.T @ Z / (len(Z) - 1)    # (8, 8)</code></pre>
+    <ul class="bullets">
+      <li>Entry (i, j): the covariance of channels i and j.</li>
+      <li>Symmetric: (i, j) equals (j, i).</li>
+      <li>The diagonal holds the eight variances.</li>
+    </ul>
+  </div>
+  <div class="callout tip mt"><b>You have seen this product.</b> <code>X.T @ X</code> in the review question, and in the normal equations.</div>
+  <aside class="notes"><p>The lab checks the product against the library's np.cov. Eight channels give 28 different pairs: too many to read one by one, which is why the next slides look for directions.</p></aside>
+</section>
+
+<section class="slide" id="directions-hand" data-lo="LO2" data-label="Directions by hand">
+  <div class="kicker">By hand, four points</div>
+  <h2>Some directions come back from the covariance matrix unchanged, only stretched</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">C = [ 3.33  2    ]
+    [ 2     3.33 ]
+
+C (1,  1) = 5.33 × (1,  1)
+C (1, -1) = 1.33 × (1, -1)</code></pre>
+    <ul class="bullets">
+      <li>Such a direction is an <b>eigenvector</b>; its stretch factor is its <b>eigenvalue</b>.</li>
+      <li>The eigenvalue is the variance of the points along that direction.</li>
+      <li>Along (1, 1): 5.33 of a total of 6.67, or <b>80%</b>.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The hand case of lab 2.3: points (2, 2), (-2, -2), (1, -1), (-1, 1). Hide during step 1. Draw the four points: they stretch along the diagonal, and (1, 1) is that diagonal. "In brief" is the entry's word for eigenvectors: one hand case, one library call, no characteristic polynomial.</p></aside>
+</section>
+
+<section class="slide" id="principal-components" data-lo="LO2" data-label="Principal components">
+  <div class="kicker">The recipe</div>
+  <h2>Principal components are the eigenvectors of the covariance matrix, largest first</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Scale</b>each channel to mean 0 and spread 1</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Covariance</b>one product, (8, 8)</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Directions</b><code>np.linalg.eigh</code>, sorted by eigenvalue</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Project</b><code>Z @ V[:, :2]</code>, (40, 2)</div>
+  </div>
+  <ul class="bullets mt">
+    <li>The first component is the direction along which the pumps differ most.</li>
+    <li>The second is the best direction at a right angle to the first.</li>
+  </ul>
+  <aside class="notes"><p>Each step is one line in lab 2.3. np.linalg.eigh returns eigenvalues in ascending order, so the lab reorders them: the commonest slip is to take the first two columns unsorted, which are the two smallest directions.</p></aside>
+</section>
+
+<section class="slide" id="explained-variance" data-lo="LO2" data-label="Share explained">
+  <div class="kicker">Lab 2.3, step 3</div>
+  <h2>Two directions carry 89% of the variation in eight channels</h2>
+  <div class="bars">
+    <div class="row"><span>Component 1</span><div class="bar c-teal" style="--w:72.4%"></div><span class="val">72.4%</span></div>
+    <div class="row"><span>Component 2</span><div class="bar c-cyan" style="--w:16.6%"></div><span class="val">16.6%</span></div>
+    <div class="row"><span>Component 3</span><div class="bar c-purple" style="--w:7.9%"></div><span class="val">7.9%</span></div>
+    <div class="row"><span>Components 4 to 8</span><div class="bar c-coral" style="--w:3.1%"></div><span class="val">3.1%</span></div>
+  </div>
+  <p class="small mt">Each share is an eigenvalue divided by the sum of all eight. Eight channels do not hold eight independent stories: power follows flow and pressure, current follows power.</p>
+  <aside class="notes"><p>From the solution run. Tie it to rank: yesterday two tags were exact combinations and the rank dropped; here channels are nearly combinations and the small eigenvalues say so.</p></aside>
+</section>
+
+<section class="slide" id="pca-plot" data-lo="LO2" data-label="The plot">
+  <div class="kicker">Lab 2.3, step 4</div>
+  <h2>Forty pumps on two components: one group apart, one pump alone</h2>
+  <div class="cols cols-32">
+    <div class="figure">
+<!--FIG:pca-->
+<svg viewBox="0 0 720 400" role="img" aria-label="The 40 pumps on two principal components: high-pressure pumps on the right, the others on the left, pump P22 alone at the top right">
+<rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
+<line x1="161.1" x2="161.1" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="161.1" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">-2</text>
+<line x1="295.8" x2="295.8" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="295.8" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">0</text>
+<line x1="430.5" x2="430.5" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="430.5" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">2</text>
+<line x1="565.3" x2="565.3" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="565.3" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">4</text>
+<line x1="60" x2="700" y1="329.6" y2="329.6" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="334.6" text-anchor="end" font-size="14" fill="var(--muted)">-2</text>
+<line x1="60" x2="700" y1="228.5" y2="228.5" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="233.5" text-anchor="end" font-size="14" fill="var(--muted)">0</text>
+<line x1="60" x2="700" y1="127.3" y2="127.3" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="132.3" text-anchor="end" font-size="14" fill="var(--muted)">2</text>
+<line x1="60" x2="700" y1="26.1" y2="26.1" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="31.1" text-anchor="end" font-size="14" fill="var(--muted)">4</text>
+<circle cx="173.0" cy="145.7" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="180.3" cy="202.3" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="140.6" cy="231.7" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="145.5" cy="238.9" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="179.9" cy="159.1" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="201.8" cy="113.7" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="121.0" cy="261.5" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="134.4" cy="236.5" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="180.2" cy="160.2" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="127.5" cy="244.2" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="183.3" cy="157.9" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<circle cx="178.6" cy="174.3" r="5.5" fill="var(--cyan)" fill-opacity="0.8"/>
+<rect x="466.9" y="263.1" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="436.1" y="299.7" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="486.8" y="229.4" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="507.5" y="199.5" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="514.3" y="194.0" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="499.8" y="209.3" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="491.8" y="205.6" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="468.9" y="264.4" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="447.1" y="280.8" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="642.2" y="44.2" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="457.6" y="265.9" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="440.6" y="306.8" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="479.6" y="244.7" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="445.7" y="296.9" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="460.8" y="284.3" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<rect x="488.8" y="212.4" width="11.0" height="11.0" fill="var(--coral)" fill-opacity="0.8"/>
+<path d="M143.3 292.1 L149.8 304.1 L136.8 304.1 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M232.9 154.1 L239.4 166.1 L226.4 166.1 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M129.7 279.8 L136.2 291.8 L123.2 291.8 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M144.9 278.6 L151.4 290.6 L138.4 290.6 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M209.5 189.1 L216.0 201.1 L203.0 201.1 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M153.5 268.2 L160.0 280.2 L147.0 280.2 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M173.3 223.6 L179.8 235.6 L166.8 235.6 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M138.1 279.5 L144.6 291.5 L131.6 291.5 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M189.7 202.9 L196.2 214.9 L183.2 214.9 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M143.6 295.4 L150.1 307.4 L137.1 307.4 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M208.4 166.3 L214.9 178.3 L201.9 178.3 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<path d="M196.1 216.2 L202.6 228.2 L189.6 228.2 Z" fill="var(--teal)" fill-opacity="0.8"/>
+<text x="603.7" y="54.7" text-anchor="start" font-size="17" fill="var(--ink)">P22</text>
+</svg>
+<!--/FIG:pca-->
+      <div class="caption">Component 1 across, component 2 up. Squares: high-pressure. Circles: intake. Triangles: transfer.</div>
+    </div>
+    <ul class="bullets">
+      <li><b>Component 1</b> separates the high-pressure pumps: pressure, power and speed against flow.</li>
+      <li><b>Component 2</b> is wear: running hours and vibration.</li>
+      <li><b>P22</b> is a high-pressure pump far up the wear axis: 41 thousand hours, 7.1 mm/s.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>P22 is the planted worn pump: the one the stretch of lab 1.1 called "alike by cosine, far by distance". Ask the room where intake and transfer pumps are: mixed together on the left. That is the next slide.</p></aside>
+</section>
+
+<section class="slide" id="what-two-miss" data-lo="LO2" data-label="What two components miss">
+  <div class="kicker">Reading with care</div>
+  <h2>A two-component plot shows the two largest differences, not all of them</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Intake and transfer pumps overlap in the plot.</li>
+      <li>They differ on <b>component 3</b>: flow against current. Their means there are -0.89 and +1.01.</li>
+      <li>The sign of a component is arbitrary: a mirrored plot says the same thing.</li>
+    </ul>
+    <div class="card c-purple"><h4>The singular value decomposition, in brief</h4><p class="small mb0">Libraries compute components from the singular values of Z itself: each squared and divided by n - 1 is an eigenvalue. The stretch checks it: 5.94, 1.37, 0.65 both ways.</p></div>
+  </div>
+  <aside class="notes"><p>Component 3 means computed from the same data, not printed in the lab; a participant can check with Z @ V[:, :3]. Naming a component ("wear") is an interpretation the analyst owes a reason for: point at the weights, 0.72 on running hours and 0.44 on vibration.</p></aside>
+</section>
+
+<section class="slide" id="check-pca" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What is the first component?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">On another plant's scaled pump table the first component carries 60% of the variance and weighs heavily on vibration, bearing temperature and running hours. What is it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes a component for one original channel: a component is a weighted mix of all channels">The vibration channel, the most variable sensor</div>
+      <div class="opt" data-why="Takes the first component for a group label: it is a direction, and every pump has a coordinate on it">The group of worn pumps</div>
+      <div class="opt" data-ok>The direction along which pumps differ most, here a mix that reads as wear</div>
+      <div class="opt" data-why="Reads the share of variance as a share of pumps">A split of the pumps into 60% and 40%</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A principal component is a direction in channel space, a weighted sum of channels chosen to carry the most variance; its name is your reading of the weights.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. On this other plant wear comes first because, with one kind of pump, there is no larger difference to find.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
+  <aside class="notes"><p>Step 1 on paper, eight minutes. Typical problems: dividing by n in place of n - 1; taking unsorted eigenvectors; reading rows of the vector matrix where the directions are its columns. Flipped signs are not an error. The lab loads pumps.csv and needs nothing from earlier labs.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="text-as-vector" data-lo="LO2" data-label="Embeddings">
+  <div class="kicker">From readings to sentences</div>
+  <h2>An embedding turns a sentence into a row of numbers</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A language model reads a text and returns a vector: here 384 numbers.</li>
+      <li>It was trained so that texts with a similar meaning point in a similar direction.</li>
+      <li>Thirty notes become a (30, 384) matrix: the pump table again, with sentences for pumps.</li>
+    </ul>
+    <div class="card c-teal"><h4>In this lab</h4><p class="small mb0">The vectors are <b>supplied</b>: a file computed once with a small open multilingual model. The lab calls no model. Everything you do to the vectors is Day 1.</p></div>
+  </div>
+  <aside class="notes"><p>The file was written by the trainer's tool in the labs folder with the model named on the course page under sources. How the model produces the numbers is FN-105; today only what can be done with them. The numbers themselves mean nothing one by one: only directions do.</p></aside>
+</section>
+
+<section class="slide" id="same-cosine" data-lo="LO2" data-label="Ranking">
+  <div class="kicker">Search as algebra</div>
+  <h2>Ranking notes against a query is the cosine of Day 1 and a sort</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">Nn = unit_rows(N)        # (30, 384)
+Qn = unit_rows(Q)        # (6, 384)
+S = Qn @ Nn.T            # (6, 30)
+order = np.argsort(-S[1])</code></pre>
+    <ul class="bullets">
+      <li>Scale each row to norm 1: a dot product is then a cosine.</li>
+      <li>One product scores every query against every note.</li>
+      <li>Sort each row of scores from high to low.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is lab 1.1, step 4 with different matrices. A vector database does this product faster and for millions of rows; it does not do anything else.</p></aside>
+</section>
+
+<section class="slide" id="ranking-example" data-lo="LO2" data-label="One query">
+  <div class="kicker">Lab 2.4, step 3</div>
+  <h2>"membrane cleaning" finds the membrane note in both languages</h2>
+  <table class="t">
+    <tr><th class="num">Score</th><th>Note</th><th>Language</th><th>Topic</th></tr>
+    <tr class="hl"><td class="num">0.72</td><td>N05 · Reverse-osmosis membranes fouled; chemical cleaning carried out.</td><td>English</td><td>membrane</td></tr>
+    <tr class="hl"><td class="num">0.55</td><td class="ar">N06 · انسداد أغشية التناضح العكسي؛ تم إجراء التنظيف الكيميائي.</td><td>Arabic</td><td>membrane</td></tr>
+    <tr><td class="num">0.49</td><td class="ar">N24 · أعشاب بحرية تسد مصفاة المأخذ؛ نظف الغواصون المصفاة.</td><td>Arabic</td><td>intake</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>An English query reaches an Arabic note it shares no word with.</li>
+    <li>The Arabic note says the same as N05 and scores 0.17 lower.</li>
+  </ul>
+  <aside class="notes"><p>Solution run. The third note is about cleaning an intake screen: "cleaning" pulls it up. Hold the 0.17 for the language-gap slide.</p></aside>
+</section>
+
+<section class="slide" id="six-queries" data-lo="LO2" data-label="Six queries">
+  <div class="kicker">Lab 2.4, step 4</div>
+  <h2>A ranking is a list of candidates, not an answer</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">6 of 6</div><div class="lbl">queries with the wanted topic in the top three</div></div>
+    <div class="stat"><div class="big">5 of 6</div><div class="lbl">queries with the wanted topic ranked first</div></div>
+  </div>
+  <div class="callout warn mt"><b>The miss.</b> <span class="ar">«تسريب ماء من المضخة»</span> (water leaking from the pump) puts a note on the conductivity of the product water first, 0.77, and the seal note second, 0.61. Both are about water.</div>
+  <aside class="notes"><p>Six queries are a demonstration, not an evaluation: say so. Evaluating retrieval properly, with enough queries and a metric, belongs to the AI Engineering track. The habit to take from here is to look at the top three and not only at the first.</p></aside>
+</section>
+
+<section class="slide" id="language-gap" data-lo="LO2" data-label="The language gap">
+  <div class="kicker">Lab 2.4, step 5</div>
+  <h2>The same sentence in two languages has a cosine of 0.68, not 1</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">0.68</div><div class="lbl">mean cosine of a note with its own translation, 15 pairs</div></div>
+    <div class="stat"><div class="big">0.45 to 0.89</div><div class="lbl">the weakest and the strongest pair</div></div>
+    <div class="stat"><div class="big">0.31</div><div class="lbl">mean cosine of two notes on different topics in one language</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>Meaning is in the vectors: 0.68 is far above 0.31.</li>
+    <li>So is the language, and the wording: a search will rank some notes lower for how they are written.</li>
+  </ul>
+  <aside class="notes"><p>Solution run. The weakest pair is the seaweed note. This is the responsible-use point of the day, measured and not asserted.</p></aside>
+</section>
+
+<section class="slide" id="inherit" data-lo="LO2" data-label="What vectors inherit">
+  <div class="kicker">Responsible use</div>
+  <h2>Embeddings carry the habits and the biases of the text they were trained on</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Which languages and dialects the model saw much of, and which little.</li>
+      <li>Which words it saw together: an association in the training text becomes closeness in the vectors.</li>
+      <li>None of it is visible in the 384 numbers.</li>
+    </ul>
+    <div class="card c-coral"><h4>What to do</h4><p class="small mb0">Measure before you rely on it: pairs that should be close, pairs that should not, in every language your users write. Replace the model when it fails your pairs; the algebra stays.</p></div>
+  </div>
+  <aside class="notes"><p>The catalog asks this lab to note that embeddings carry the biases of their training text. Keep it concrete: a maintenance search that favours English notes hides the work of technicians who write in Arabic. The embedding model is the perishable part of this session and is named in the sources so it can be replaced.</p></aside>
+</section>
+
+<section class="slide" id="same-algebra" data-lo="LO2" data-label="The same algebra">
+  <div class="kicker">Where this goes</div>
+  <h2>Inside a language model the work is the same: matrix products on vectors</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Tokens as vectors</h4><p class="small mb0">Each piece of text is looked up as a row of a large matrix.</p></div>
+    <div class="card c-cyan"><h4>Layers as matrices</h4><p class="small mb0">Each layer multiplies, adds and compares with dot products.</p></div>
+    <div class="card c-coral"><h4>Scores as dot products</h4><p class="small mb0">The score of each possible next token is one more dot product. Day 4 turns scores into probabilities.</p></div>
+  </div>
+  <p class="small mt">FN-105, How Machine Learning and Language Models Work, opens the model. This course supplies the algebra, the gradients and the probability it runs on.</p>
+  <aside class="notes"><p>One slide of orientation, no detail: the hand-over to FN-105. The count of yesterday's session 3 is why these models need the hardware they need.</p></aside>
+</section>
+
+<section class="slide" id="check-embeddings" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why did the search miss it?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A technician writes a note in Gulf dialect about a leaking seal. An engineer searches in English for "seal leak" and the note comes ninth, below eight English notes on other faults. What is the most likely reason?</p>
+    <div class="opts">
+      <div class="opt" data-why="Blames the arithmetic: the product and the sort are exact, and gave what the vectors imply">The cosine was computed wrongly</div>
+      <div class="opt" data-ok>The model places this dialect far from English text of the same meaning</div>
+      <div class="opt" data-why="Thinks the search matches words: it compares directions, and found other notes without shared words">The note shares no word with the query</div>
+      <div class="opt" data-why="Thinks more dimensions would fix a gap that comes from the training text">The vectors have too few dimensions</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The ranking is only as good as the vectors, and the vectors reflect how much text of each language and dialect the model was trained on.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Follow up: how would you find out before the engineer does? With pairs, as in step 5 of the lab.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
+  <aside class="notes"><p>Step 1 on paper. No model is called and no key is needed: the lab loads notes.json and the embeddings file. Typical problems: forgetting to scale the rows, which gives dot products up to 20 in place of cosines; a plain argsort, which ranks from the lowest. Arabic text prints correctly in notebooks; in some terminals it shows reversed, which is the terminal and not the data.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up">
+  <div class="kicker">Day 2 in three lines</div>
+  <h2>What to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>A fit is a projection</h4><p class="small mb0">Least squares leaves residuals orthogonal to the inputs. Then you look at them.</p></div>
+    <div class="card c-coral"><h4>Near-copies swing</h4><p class="small mb0">Inputs that say the same thing fix a sum and a prediction, never a split.</p></div>
+    <div class="card c-cyan"><h4>Directions summarise</h4><p class="small mb0">Principal components and embeddings both describe things by direction; both need a careful reader.</p></div>
+  </div>
+  <aside class="notes"><p>Ask which of today's four planted problems would have reached a report if nobody had looked: the bend, the swing, the worn pump, the language gap.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Tomorrow</div>
+  <h1>Day 3 · Gradients</h1>
+  <p class="lead">Today a formula gave the best line. Tomorrow you find the best curve the way a model does: by walking downhill.</p>
+  <ul class="bullets">
+    <li>Bring paper: tomorrow has the longest hand calculation of the course.</li>
+    <li>Recall from school: the slope of a straight line.</li>
+  </ul>
+  <aside class="notes"><p>The energy curve of lab 2.1 returns tomorrow in every lab, and the two meters of lab 2.2 return in lab 3.4.</p></aside>
+</section>

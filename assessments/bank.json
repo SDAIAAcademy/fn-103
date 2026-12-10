@@ -1,0 +1,1356 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "q-vec-01",
+      "type": "numeric",
+      "prompt": "Two pumps are described by two scaled channels each: a = (3, 4) and b = (4, 3). What is the cosine of the angle between them?",
+      "answer": 0.96,
+      "tolerance": 0.005,
+      "unit": "",
+      "explanation": "The dot product is 3 × 4 + 4 × 3 = 24. Both norms are 5. The cosine is 24 / (5 × 5) = 0.96.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "cosine",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-vec-02",
+      "type": "single",
+      "prompt": "Pump X has the scaled profile (2, 1, 2) and pump Y has (6, 3, 6). What are the cosine and the distance between the two profiles?",
+      "options": [
+        "Cosine 0, distance 6",
+        "Cosine 1, distance 0",
+        "Cosine 1, distance 6",
+        "Cosine 3, distance 6"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Y is 3 times X, so the direction is the same and the cosine is 1. The difference is (4, 2, 4), whose norm is 6.",
+      "misconceptions": [
+        "Thinks that vectors of different length are unrelated",
+        "Thinks that the same direction means the same point",
+        "",
+        "Reads the ratio of the two lengths as the cosine"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "cosine-vs-distance",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-vec-03",
+      "type": "single",
+      "prompt": "An analyst computes cosines between pumps on raw readings. Speed is near 2,900 rpm for every pump; vibration is between 1 and 7 mm/s. Every pair of pumps has a cosine above 0.999. What explains it?",
+      "options": [
+        "The largest channel decides the dot product and both norms",
+        "The pumps are close to identical, so maintenance can treat them as one group",
+        "The cosine works for two channels only, and here there are more than two"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In raw units speed is hundreds of times larger than the other channels, so every vector points almost along the speed axis. Scaling each channel first lets the others count.",
+      "misconceptions": [
+        "",
+        "Takes the number at face value without asking which channel produced it",
+        "Thinks the cosine is defined only in the plane"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "scale-first",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-mat-01",
+      "type": "single",
+      "prompt": "A has shape (5, 3) and B has shape (3, 8). What is the shape of A @ B?",
+      "options": [
+        "(3, 3)",
+        "(5, 8)",
+        "(8, 5)",
+        "An error"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The inner sizes (3 and 3) must match and disappear; the outer sizes remain: (5, 8).",
+      "misconceptions": [
+        "Keeps the two inner sizes",
+        "",
+        "Reverses the order of the product",
+        "Thinks the two outer sizes must be equal"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "shape-rule",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-mat-02",
+      "type": "single",
+      "prompt": "A scaling matrix M has rows (2, 0) and (0, 0.5). A reading is v = (4, 6). What is M v?",
+      "options": [
+        "(3, 8)",
+        "(6, 6.5)",
+        "(8, 3)",
+        "(8, 12)"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each row of M meets v in a dot product: 2 × 4 + 0 × 6 = 8 and 0 × 4 + 0.5 × 6 = 3.",
+      "misconceptions": [
+        "Swaps the two rows of the matrix",
+        "Adds the diagonal entries where it should multiply",
+        "",
+        "Uses the first diagonal entry for both coordinates"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "matrix-times-vector",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-mat-03",
+      "type": "single",
+      "prompt": "R turns a vector by 90 degrees anticlockwise: its rows are (0, -1) and (1, 0). S doubles the first coordinate: its rows are (2, 0) and (0, 1). What is S R v for v = (1, 2)?",
+      "options": [
+        "(-4, 1)",
+        "(-2, 1)",
+        "(-2, 2)",
+        "(4, -1)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The matrix next to v acts first: R v = (-2, 1). Then S doubles the first coordinate: (-4, 1).",
+      "misconceptions": [
+        "",
+        "Stops after the rotation",
+        "Applies S first and R second",
+        "Turns clockwise"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "products-compose",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-cost-01",
+      "type": "numeric",
+      "prompt": "A matrix of shape (4, 5) is multiplied by one of shape (5, 2) with three nested loops. How many multiplications of two numbers does the product need?",
+      "answer": 40,
+      "tolerance": 0,
+      "unit": "multiplications",
+      "explanation": "The result has 4 × 2 = 8 entries, and each one is a dot product of 5 pairs: 8 × 5 = 40.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "count-operations",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-cost-02",
+      "type": "single",
+      "prompt": "A loop that multiplies two 200 by 200 matrices takes 8 seconds. About how long does the same loop take for two 400 by 400 matrices?",
+      "options": [
+        "16 seconds",
+        "32 seconds",
+        "64 seconds"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The count of operations grows with the cube of the side. Twice the side is 2 × 2 × 2 = 8 times the work.",
+      "misconceptions": [
+        "Thinks the cost grows in proportion to the side",
+        "Thinks the cost grows with the number of entries",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "cubic-growth",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-cost-03",
+      "type": "single",
+      "prompt": "X has shape (40, 8): 40 pumps and 8 channels. t = X.sum(axis=1) has shape (40,). What does X - t give?",
+      "options": [
+        "An array of shape (40, 8), each pump's total subtracted from its row",
+        "An error, because the last sizes, 8 and 40, do not match",
+        "An array of shape (40,), one number for each pump"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Broadcasting compares shapes from the last size backward: 8 against 40 fails. t would need the shape (40, 1).",
+      "misconceptions": [
+        "Expects NumPy to line up the two sizes of 40",
+        "",
+        "Thinks the result takes the smaller shape"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "broadcast-fails",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-rank-01",
+      "type": "single",
+      "prompt": "A table of readings has the rows (1, 2, 3), (2, 4, 6) and (1, 0, 1). What is its rank?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Row 2 is twice row 1, so it adds nothing. Rows 1 and 3 are not multiples of each other. The rank is 2.",
+      "misconceptions": [
+        "Sees one repeated pattern and stops looking",
+        "",
+        "Counts the rows without checking whether one follows from another"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "rank",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-rank-02",
+      "type": "numeric",
+      "prompt": "An hourly log has 6 tags. The rank of its table is 4. How many tags can be computed exactly from the others?",
+      "answer": 2,
+      "tolerance": 0,
+      "unit": "tags",
+      "explanation": "The rank counts the independent columns. 6 columns with rank 4 leave 6 - 4 = 2 columns that are combinations of the others.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "which-columns",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rank-03",
+      "type": "single",
+      "prompt": "A log of 6 tags has rank 4. After the readings are rounded to two decimals the rank function returns 6. Four singular values are above 5; the other two are 0.004 and 0.003. What is the best reading?",
+      "options": [
+        "Rounding made two new independent sensors, so the rank is now 6",
+        "The first result was wrong, and the rank was 6 from the start",
+        "Two exact relations survive as near ones; in effect the rank is 4"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Rounding adds noise of about 0.005 to every column, so no column is an exact combination any more. Two singular values at the size of that noise say the relations are still there.",
+      "misconceptions": [
+        "Reads tiny singular values as real information",
+        "Trusts the latest number over the structure of the data",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "tolerance",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-fit-01",
+      "type": "numeric",
+      "prompt": "Three days have flow 1, 2, 3 and energy 2, 4, 9. What is the slope of the least-squares line of energy on flow?",
+      "answer": 3.5,
+      "tolerance": 0.01,
+      "unit": "",
+      "explanation": "The means are 2 and 5. The sum of products of deviations is (-1)(-3) + 0 + (1)(4) = 7; the sum of squared deviations of flow is 2. The slope is 7 / 2 = 3.5.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "normal-equations",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-fit-02",
+      "type": "single",
+      "prompt": "A least-squares line with an intercept is fitted to four days. Three of its residuals are 1.2, -0.7 and -0.9. What is the fourth?",
+      "options": [
+        "-0.4",
+        "0",
+        "0.4",
+        "2.8"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The residuals of a fit with an intercept add up to zero. 1.2 - 0.7 - 0.9 = -0.4, so the fourth is +0.4.",
+      "misconceptions": [
+        "Gets the size and loses the sign",
+        "Thinks the last point must lie on the line",
+        "",
+        "Adds the sizes of the residuals"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "orthogonal-residuals",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-fit-03",
+      "type": "single",
+      "prompt": "A line is fitted to energy against flow. The mean residual is +0.9 for the days of low flow, -1.7 for the middle days and +0.8 for the days of high flow. What does the pattern say?",
+      "options": [
+        "The relation is curved, so the model needs a squared term",
+        "The noise is large, so the fit needs more days of data",
+        "The intercept is wrong, so the line should pass through zero"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Noise has no pattern along the input. Residuals that are positive at both ends and negative in the middle are the mark of a curve fitted by a line.",
+      "misconceptions": [
+        "",
+        "Reads a pattern in the residuals as noise",
+        "Blames the one coefficient whose effect is the same at every flow"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "residuals-bend",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-col-01",
+      "type": "single",
+      "prompt": "Two temperature sensors on one pipe have a correlation of 0.9999. A fit on January gives them the coefficients 9.0 and -4.0; a fit on February gives -3.5 and 8.6. What can be reported?",
+      "options": [
+        "Sensor 2 was faulty in January, because its coefficient was negative",
+        "The process changed between the two months, because the coefficients changed",
+        "The sum, about 5, is stable; the two separate values carry no meaning"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "When two columns are almost equal, only their combined effect is fixed by the data: 9.0 - 4.0 = 5.0 and -3.5 + 8.6 = 5.1. How it is split between them follows the noise.",
+      "misconceptions": [
+        "Reads a coefficient's sign as a statement about the sensor",
+        "Reads each coefficient as a stable property of the process",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "coefficients-swing",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-col-02",
+      "type": "single",
+      "prompt": "Two fits on two almost equal flow meters have the coefficients (12, -5) and (-4, 11), with no intercept. On a new day both meters read 8. What do the two fits predict?",
+      "options": [
+        "7 and 7",
+        "56 and 56",
+        "136 and 120"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "12 × 8 - 5 × 8 = 56 and -4 × 8 + 11 × 8 = 56. The coefficients differ but their sum is 7 in both fits, and that is what the prediction uses.",
+      "misconceptions": [
+        "Adds the coefficients and leaves out the readings",
+        "",
+        "Drops the minus signs"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "prediction-stable",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-col-03",
+      "type": "single",
+      "prompt": "With both flow meters in the design matrix its condition number is 30,000. With one meter removed it is 150. What does the drop tell the analyst?",
+      "options": [
+        "The coefficients now react far less to small changes in the data",
+        "The fit error is now 200 times smaller than it was before",
+        "The solver now needs 200 times fewer operations to finish"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The condition number bounds how much a small change in the data can be magnified in the solution. It says nothing about the residuals or the time.",
+      "misconceptions": [
+        "",
+        "Reads the condition number as a measure of fit",
+        "Reads the condition number as a measure of running time"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "condition-number",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-pca-01",
+      "type": "numeric",
+      "prompt": "Three pumps have x = (2, 4, 6) on one channel and y = (1, 5, 3) on another. What is the covariance of x and y, dividing by n - 1?",
+      "answer": 2,
+      "tolerance": 0.01,
+      "unit": "",
+      "explanation": "The means are 4 and 3. The products of deviations are (-2)(-2) + (0)(2) + (2)(0) = 4. Divided by 3 - 1, the covariance is 2.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "covariance",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-pca-02",
+      "type": "single",
+      "prompt": "The covariance matrix of three scaled channels has the eigenvalues 4.5, 1.2 and 0.3. What share of the variance do the first two components keep?",
+      "options": [
+        "0.75",
+        "0.80",
+        "0.95",
+        "5.7"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The total is 4.5 + 1.2 + 0.3 = 6. The first two keep (4.5 + 1.2) / 6 = 0.95.",
+      "misconceptions": [
+        "Counts the first component only",
+        "Compares the second eigenvalue with the last two",
+        "",
+        "Adds the two eigenvalues and does not divide by the total"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "explained-variance",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-pca-03",
+      "type": "single",
+      "prompt": "Principal components are computed on raw readings. The first component keeps 99.8% of the variance, and its weights are close to zero on every channel but speed, which is in rpm. What is the best reading?",
+      "options": [
+        "Speed is the cause of nearly all differences between the pumps",
+        "The other channels are redundant and can leave the log",
+        "The result reflects the units; the channels must be scaled first"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Variance depends on the unit. A channel measured in thousands has a variance millions of times larger than one measured in units, whatever it says about the pumps.",
+      "misconceptions": [
+        "Reads a share of variance as a cause",
+        "Confuses a small variance in raw units with redundancy",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "principal-components",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-emb-01",
+      "type": "single",
+      "prompt": "A query has the vector q = (0, 1). Three notes have n1 = (0.28, 0.96), n2 = (0.96, 0.28) and n3 = (3, 4). Which note ranks first by cosine similarity?",
+      "options": [
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "n1 and n2 have length 1, so their cosines are 0.96 and 0.28. n3 has length 5, so its cosine is 4 / 5 = 0.8. n1 is first.",
+      "misconceptions": [
+        "",
+        "Reads the first coordinate where the query points along the second",
+        "Ranks by the dot product without dividing by the lengths"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "same-cosine",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-emb-02",
+      "type": "single",
+      "prompt": "An English query about a leaking seal scores 0.82 with the English note on that leak and 0.55 with the same note in Arabic. Two unrelated English notes score 0.60. What does this show about the supplied embeddings?",
+      "options": [
+        "The Arabic note is a poor translation of the English one",
+        "A note and its translation are near but not equal, so language shifts the ranking",
+        "The cosine cannot compare texts written in two scripts"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The model puts a translation close to its original, but not on top of it. A gap of that size is enough for same-language notes on other topics to pass it.",
+      "misconceptions": [
+        "Blames the text for a property of the model",
+        "",
+        "Thinks the algebra depends on the script, when it sees only numbers"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "language-gap",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-emb-03",
+      "type": "single",
+      "prompt": "The plant wants to use the ranking to decide which maintenance notes are read first. Which check should come before it is relied on?",
+      "options": [
+        "Confirm that every note's vector has the same number of entries",
+        "Confirm that each note has a cosine of 1 with itself",
+        "Count how often a known wanted note reaches the top three"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A ranking inherits what its embeddings can and cannot tell apart. Only queries with known answers, in the languages in use, measure that.",
+      "misconceptions": [
+        "Checks the format where the question is about quality",
+        "Checks the arithmetic where the question is about quality",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "inherit",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-der-01",
+      "type": "numeric",
+      "prompt": "A pump's daily energy is modelled as E(q) = 5 + 0.5 q², with q the flow. What is the slope E'(q) at q = 4?",
+      "answer": 4,
+      "tolerance": 0.001,
+      "unit": "",
+      "explanation": "The derivative of 0.5 q² is q, and the constant 5 adds nothing. At q = 4 the slope is 4.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "three-rules",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-der-02",
+      "type": "single",
+      "prompt": "For E(q) = 5 + 0.5 q², what does the forward difference with step h = 1 give at q = 4?",
+      "options": [
+        "4",
+        "4.5",
+        "5",
+        "17.5"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "E(5) = 17.5 and E(4) = 13. The forward difference is (17.5 - 13) / 1 = 4.5, half a unit above the exact slope of 4.",
+      "misconceptions": [
+        "Gives the exact slope where the difference was asked for",
+        "",
+        "Evaluates the exact slope at q + h",
+        "Reports E(5) and does not subtract E(4)"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "finite-difference",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-der-03",
+      "type": "single",
+      "prompt": "The error of a forward difference is 0.003 at h = 0.01 and 0.000003 at h = 0.00001. At h = 0.000000000001 it is 0.0004. Why does the error rise again?",
+      "options": [
+        "The two values of the function agree in almost all digits, and dividing by h magnifies the rounding",
+        "The formula's own error grows when h becomes very small",
+        "The function has no slope at this point"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Floats keep about 16 digits. Subtracting two nearly equal values leaves few correct digits, and the division by a tiny h makes that loss large.",
+      "misconceptions": [
+        "",
+        "Thinks truncation error grows as h shrinks; it falls",
+        "Blames the function for an effect of floating-point numbers"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "two-errors",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-chain-01",
+      "type": "numeric",
+      "prompt": "A model computes u = q², p = a + b u, r = p - y and L = r². For one day q = 2 and y = 10, and the parameters are a = 1 and b = 3. What is the partial derivative of L with respect to b?",
+      "answer": 24,
+      "tolerance": 0.001,
+      "unit": "",
+      "explanation": "Forward: u = 4, p = 13, r = 3, L = 9. Backward: dL/dr = 2r = 6, dL/dp = 6, and dL/db = 6 × u = 24.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "backward-pass",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-chain-02",
+      "type": "single",
+      "prompt": "A model computes u = q², p = a + b u, r = p - y and L = r². For one day q = 3 and y = 14, and the parameters are a = 2 and b = 1. What is the partial derivative of L with respect to a?",
+      "options": [
+        "-54",
+        "-6",
+        "-3",
+        "6"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Forward: u = 9, p = 11, r = -3. Backward: dL/dr = 2r = -6, and a enters p with a factor of 1, so dL/da = -6.",
+      "misconceptions": [
+        "Gives the derivative with respect to b",
+        "",
+        "Leaves out the factor 2 from the square",
+        "Loses the sign of the residual"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "chain-rule",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-chain-03",
+      "type": "single",
+      "prompt": "For one partial derivative, automatic differentiation prints -81.0000, a central difference prints -81.0002 and a participant's hand calculation gives -18. Which result should be checked again?",
+      "options": [
+        "The automatic value, because a library cannot be inspected",
+        "The central difference, because it is an approximation",
+        "The hand calculation, because two independent methods agree"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Automatic differentiation and a finite difference work in different ways. When they agree to four digits, the outlier is the hand value.",
+      "misconceptions": [
+        "Distrusts the tool although an independent method confirms it",
+        "Treats a small approximation error as a disagreement",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "autodiff",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-gd-01",
+      "type": "numeric",
+      "prompt": "Gradient descent minimises f(w) = (w - 5)² from w = 1 with a learning rate of 0.25. What is w after one step?",
+      "answer": 3,
+      "tolerance": 0.001,
+      "unit": "",
+      "explanation": "The gradient is 2 (w - 5) = -8 at w = 1. The step is w - 0.25 × (-8) = 1 + 2 = 3.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "one-parameter",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-gd-02",
+      "type": "single",
+      "prompt": "The loss of a gradient-descent run is 400, 520, 890 and 2,100 at its first four steps. What is the problem, and what is the first thing to change?",
+      "options": [
+        "The run is too short: add more steps",
+        "The learning rate is too large: lower it",
+        "The learning rate is too small: raise it"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A loss that grows at every step means each step jumps past the minimum by more than it came. A smaller rate stops that.",
+      "misconceptions": [
+        "Expects a rising loss to turn round by itself",
+        "",
+        "Reads any poor curve as slow learning"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "reading-curves",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-gd-03",
+      "type": "single",
+      "prompt": "The loss of a gradient-descent run is 400, 396, 392 and 388 at its first four steps. After 60 steps it is 250 and still falling at the same pace. What is the best reading?",
+      "options": [
+        "The learning rate is too small: raise it",
+        "The learning rate is too large: lower it",
+        "The fit has converged: stop here"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The curve falls steadily but by about 1% a step and has not flattened. The steps are in the right direction and too short.",
+      "misconceptions": [
+        "",
+        "Reads any poor curve as too large a step",
+        "Reads a smooth curve as a finished one"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "three-curves",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-gd-04",
+      "type": "single",
+      "prompt": "A model a + b z is fitted by gradient descent, with z = flow² between 50 and 170. The loss rises at every rate above 0.00005, and below that rate the intercept a hardly moves. Which change helps most?",
+      "options": [
+        "Collect more days of data before fitting",
+        "Scale z to mean 0 and spread 1 before fitting",
+        "Start from larger values of a and b"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "With z in the hundreds the loss is very steep along b and almost flat along a, so no single rate suits both. Scaling the input makes the two directions alike.",
+      "misconceptions": [
+        "Treats a problem of the method as a problem of the data",
+        "",
+        "Hopes a new starting point changes the shape of the loss"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "scale-the-input",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-pen-01",
+      "type": "numeric",
+      "prompt": "A penalised loss is (w - 6)² + λ w², with λ = 2. At which w is it smallest?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "unit": "",
+      "explanation": "Setting the derivative 2 (w - 6) + 2 λ w to zero gives w = 6 / (1 + λ) = 6 / 3 = 2.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "shrinkage-hand",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-pen-02",
+      "type": "single",
+      "prompt": "Two almost equal meters are fitted with three penalties. With λ = 0 the coefficients are -20 and 34 and the fit error is 3.10. With λ = 0.01 they are 6.9 and 7.2 and the error is 3.12. With λ = 10 they are 1.1 and 1.1 and the error is 19.4. Which λ should the analyst keep?",
+      "options": [
+        "0, because its fit error is the lowest",
+        "0.01, because the coefficients settle at almost no cost in fit",
+        "10, because its coefficients are the smallest"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A small penalty removes the swing between the two meters and costs 0.02 in error. A large one shrinks the coefficients so far that the model no longer fits.",
+      "misconceptions": [
+        "Judges by the fit error only",
+        "",
+        "Thinks that more shrinkage is always better"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "choosing-lambda",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-pen-03",
+      "type": "single",
+      "prompt": "Gradient descent is run twice on one loss with the same learning rate. From w = -2 it ends at w = -1.3 with a loss of -3.5. From w = 2 it ends at w = 1.1 with a loss of -1.1. Both runs have stopped moving. What does this show?",
+      "options": [
+        "The loss has more than one valley, so the result depends on the start",
+        "The second run needs more steps to arrive at -1.3",
+        "The learning rate is too large in the second run"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Each run stopped where the slope is zero. Two such points with different losses mean the loss is not convex, and descent finds the valley it starts in.",
+      "misconceptions": [
+        "",
+        "Thinks every run reaches the lowest point in the end",
+        "Blames the step size for the shape of the loss"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "convexity",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-bayes-01",
+      "type": "numeric",
+      "prompt": "An alarm detects 80% of faults and sounds on 10% of fault-free pump-days. A fault occurs on 5% of pump-days. What is the probability of a fault given an alarm?",
+      "answer": 0.296,
+      "tolerance": 0.005,
+      "unit": "",
+      "explanation": "Of 10,000 pump-days, 500 have a fault and 400 of those raise the alarm; 9,500 have none and 950 raise it. 400 / (400 + 950) = 0.296.",
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "bayes-rule",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-bayes-02",
+      "type": "single",
+      "prompt": "A fault occurs on 1% of pump-days. The alarm detects 90% of faults and sounds on 5% of fault-free pump-days. How many alarms are expected in 10,000 pump-days?",
+      "options": [
+        "90",
+        "495",
+        "585",
+        "590"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "100 pump-days have a fault and 90 of them raise the alarm. 9,900 have none and 5% of them, 495, raise it. 90 + 495 = 585.",
+      "misconceptions": [
+        "Counts the true alarms only",
+        "Counts the false alarms only",
+        "",
+        "Applies the false-alarm rate to all 10,000 pump-days"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "count-ten-thousand",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-bayes-03",
+      "type": "single",
+      "prompt": "The same alarm, with the same detection rate and false-alarm rate, is installed at an older plant where faults are four times as common. What happens to the probability of a fault given an alarm?",
+      "options": [
+        "It falls, because more faults mean more missed faults",
+        "It rises, because a larger share of the alarms comes from real faults",
+        "It stays the same, because the alarm's two rates did not change"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The answer depends on three numbers, and the fault rate is one of them. More faults mean more true alarms against about the same number of false ones.",
+      "misconceptions": [
+        "Mixes up missed faults with false alarms",
+        "",
+        "Leaves the fault rate out of the calculation"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "base-rate",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-bayes-04",
+      "type": "single",
+      "prompt": "A hand calculation gives a probability of 0.194 for a fault given an alarm. A seeded simulation of the same three rates gives 0.212 with a standard error of 0.006. What is the best reading?",
+      "options": [
+        "They agree, because a simulation is never exact to three decimals",
+        "The simulation is right, because it uses many more cases",
+        "They differ by three standard errors, so a mistake is likely"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "0.212 - 0.194 = 0.018, three times the standard error. Chance rarely gives that; the rates in the code or a step on paper should be checked.",
+      "misconceptions": [
+        "Accepts any difference without comparing it with the error",
+        "Trusts the larger computation over the check",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "simulate-with-seed",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-prob-01",
+      "type": "single",
+      "prompt": "A model gives the true fault type a probability of 0.5 for one failure and 0.1 for another. What is its mean cross-entropy, with natural logarithms?",
+      "options": [
+        "0.30",
+        "1.20",
+        "1.50",
+        "3.00"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "-ln 0.5 = 0.693 and -ln 0.1 = 2.303. Their mean is 1.50.",
+      "misconceptions": [
+        "Averages the two probabilities",
+        "Takes the logarithm of the average probability",
+        "",
+        "Adds the two terms and does not divide by two"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "cross-entropy",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-prob-02",
+      "type": "single",
+      "prompt": "Model A gives the true fault type a probability of 0.97 for two failures and 0.01 for two others. Model B gives the true type 0.25 for all four. Which model has the lower mean cross-entropy?",
+      "options": [
+        "Model A, because it is nearly certain when it is right",
+        "Model B, because A's two confident errors are costly",
+        "Neither: the cross-entropy is the same when both miss half of the cases"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A: (2 × 0.03 + 2 × 4.61) / 4 = 2.32. B: -ln 0.25 = 1.39. A probability of 0.01 on the true type costs 4.61 each time.",
+      "misconceptions": [
+        "Judges a model by its best cases",
+        "",
+        "Thinks cross-entropy counts hits and misses"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "three-models",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-prob-03",
+      "type": "single",
+      "prompt": "Three candidate tokens have the scores 3, 1 and 0. At temperature 1 the softmax gives the first one a probability of 0.844. What happens to that probability at temperature 2?",
+      "options": [
+        "It falls to about 0.63",
+        "It rises to about 0.98",
+        "It stays at 0.844"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The scores are divided by the temperature: 1.5, 0.5 and 0. Their exponentials are 4.48, 1.65 and 1, and 4.48 / 7.13 = 0.63. A higher temperature flattens the distribution.",
+      "misconceptions": [
+        "",
+        "Reverses the effect of the temperature",
+        "Thinks the temperature changes the draw and not the probabilities"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "temperature",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-dist-01",
+      "type": "single",
+      "prompt": "A plant records the number of pump failures on each day of a year. The counts are whole numbers from 0 to 7, with a mean of 1.9 and a variance of 2.0. Which distribution is the first candidate?",
+      "options": [
+        "Normal",
+        "Poisson",
+        "Uniform"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Whole-number counts of rare events with a variance close to the mean are the fingerprint of a Poisson distribution.",
+      "misconceptions": [
+        "Uses the bell curve for every quantity",
+        "",
+        "Thinks every count from 0 to 7 is equally likely"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "fingerprint",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-dist-02",
+      "type": "numeric",
+      "prompt": "A plant has 20 pumps. On a given day each one fails with a probability of 0.05, independently of the others. What is the probability of a day without any failure?",
+      "answer": 0.358,
+      "tolerance": 0.005,
+      "unit": "",
+      "explanation": "All 20 pumps must run: 0.95 to the power 20 = 0.358.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "binomial-poisson-hand",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-dist-03",
+      "type": "single",
+      "prompt": "The error of a pressure transmitter follows a normal distribution with mean 0 and a standard deviation of 0.2 bar. About what share of readings lies within 0.4 bar of the true value?",
+      "options": [
+        "68%",
+        "95%",
+        "99.7%"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "0.4 bar is two standard deviations. About 95% of a normal distribution lies within two standard deviations of its mean.",
+      "misconceptions": [
+        "Uses the share for one standard deviation",
+        "",
+        "Uses the share for three standard deviations"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "normal-noise",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-mc-01",
+      "type": "numeric",
+      "prompt": "A repair takes 2 hours with probability 0.5, 6 hours with probability 0.3 and 20 hours with probability 0.2. What is the expected repair time?",
+      "answer": 6.8,
+      "tolerance": 0.01,
+      "unit": "hours",
+      "explanation": "0.5 × 2 + 0.3 × 6 + 0.2 × 20 = 1 + 1.8 + 4 = 6.8 hours.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "expectation",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-mc-02",
+      "type": "single",
+      "prompt": "A simulation of 10,000 months estimates the expected downtime with a standard error of 0.8 hours. About how many months are needed for a standard error of 0.2 hours?",
+      "options": [
+        "2,500",
+        "40,000",
+        "160,000"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The error falls with the square root of the number of cases. A quarter of the error needs 4 × 4 = 16 times the cases.",
+      "misconceptions": [
+        "Divides where the number of cases must grow",
+        "Thinks the error falls in proportion to the number of cases",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "sqrt-law",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-mc-03",
+      "type": "single",
+      "prompt": "The expected monthly downtime is 124.8 hours by the formula. A seeded simulation of 1,000 months gives 127.1 hours with a standard error of 2.9. What is the best reading?",
+      "options": [
+        "The formula is wrong, because the simulation is a measurement",
+        "The simulation is wrong, because it should print 124.8",
+        "The two agree: the difference is less than one standard error"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "127.1 - 124.8 = 2.3, less than 2.9. An estimate within one standard error of the exact value is what a correct simulation gives most of the time.",
+      "misconceptions": [
+        "Trusts the simulated number over the exact one",
+        "Expects a simulation to have no error",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "standard-error",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    }
+  ]
+}

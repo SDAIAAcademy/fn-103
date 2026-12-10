@@ -1,0 +1,542 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Welcome. Ask the room two calibration questions: who has multiplied two matrices by hand before, and who has used an array library. Expect few hands for the second: FN-101 used lists, and today introduces arrays from zero. The rhythm of every session is the same: about 25 minutes of ideas, a checkpoint, then a 25-minute lab that starts on paper.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>Four sessions, one object: the table of readings. Session 1 compares two rows of it, session 2 transforms it, session 3 asks what the arithmetic costs, session 4 asks which of its columns carry information.</p></aside>
+</section>
+
+<section class="slide" id="the-plant" data-label="The case">
+  <div class="kicker">The case study</div>
+  <h2>Al-Marjan: one desalination plant, 40 pumps, a log of readings</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>12 intake pumps</h4><p class="small mb0">Lift seawater. Large flow, low pressure, about 990 rpm.</p></div>
+    <div class="card c-coral"><h4>16 high-pressure pumps</h4><p class="small mb0">Push water through the membranes at about 62 bar and 2,980 rpm.</p></div>
+    <div class="card c-cyan"><h4>12 transfer pumps</h4><p class="small mb0">Move the product water on. Medium flow, about 9 bar.</p></div>
+  </div>
+  <p class="small mt">You work as <b>the junior analyst</b>, alongside the plant manager, the maintenance lead and the instrumentation engineer who looks after the instruments. Everything is synthetic and generated with a fixed seed.</p>
+  <aside class="notes"><p>The plant is fictional and so are its people. Say it once and clearly: no real plant, no real readings. The synthetic log has planted problems, and each lab finds one. Do not list them now.</p></aside>
+</section>
+
+<section class="slide" id="twice" data-label="How the course works">
+  <div class="kicker">The method of this course</div>
+  <h2>Every idea is computed twice: by hand, then in array code</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · By hand</b>a small case on paper, no assistant, no code</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · In code</b>the same case in array code, compared with your hand value</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · On the plant</b>the same code on the plant's data</div>
+  </div>
+  <table class="t small mt">
+    <tr><th>Part of a lab</th><th>Assistant</th></tr>
+    <tr><td>The hand calculation, always step 1</td><td>Off</td></tr>
+    <tr><td>The array-code steps</td><td>A tutor that gives hints, never the answer</td></tr>
+    <tr><td>The capstone code</td><td>Free; the oral check is without it</td></tr>
+  </table>
+  <aside class="notes"><p>This slide is the contract. The hand value is what makes the code trustworthy: when the two agree on a small case, you may believe the code on 40 pumps. The assessed paper check and the oral check are done without an assistant, so the hand steps are practice for them. The tutor instruction is in the labs folder; participants paste it into an approved assistant.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="reading-is-vector" data-lo="LO1" data-label="A vector">
+  <div class="kicker">A vector</div>
+  <h2>One pump is a list of eight numbers in a fixed order</h2>
+  <table class="t small">
+    <tr><th>Pump</th><th class="num">flow m³/h</th><th class="num">pressure bar</th><th class="num">power kW</th><th class="num">current A</th><th class="num">vibration mm/s</th><th class="num">bearing °C</th><th class="num">speed rpm</th><th class="num">run hours, thousands</th></tr>
+    <tr><td>P01</td><td class="num">959.6</td><td class="num">3.8</td><td class="num">128.1</td><td class="num">222.8</td><td class="num">2.39</td><td class="num">60.4</td><td class="num">986</td><td class="num">26.0</td></tr>
+    <tr><td>P02</td><td class="num">786.3</td><td class="num">4.14</td><td class="num">109.4</td><td class="num">190.1</td><td class="num">2.61</td><td class="num">57.4</td><td class="num">1,002</td><td class="num">14.3</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>A <b>vector</b> is that list. Its <b>shape</b> is (8,): eight entries.</li>
+    <li>Forty pumps stacked row on row make a <b>matrix</b> of shape (40, 8).</li>
+  </ul>
+  <aside class="notes"><p>Rows from pumps.csv. Do not say "arrow in space" yet: for this room a vector is a row of the log. The order of the channels is fixed and that is what lets two rows be compared entry by entry. Introduce the word shape here; it returns in every session today.</p></aside>
+</section>
+
+<section class="slide" id="dot-product" data-lo="LO1" data-label="Dot product">
+  <div class="kicker">The one operation behind the rest</div>
+  <h2>The dot product multiplies entry by entry and adds up</h2>
+  <div class="cols cols-2">
+    <div>
+      <table class="t">
+        <tr><th>Pump</th><th class="num">flow</th><th class="num">pressure</th><th class="num">vibration</th></tr>
+        <tr><td>A</td><td class="num">2</td><td class="num">2</td><td class="num">1</td></tr>
+        <tr><td>B</td><td class="num">4</td><td class="num">4</td><td class="num">2</td></tr>
+        <tr><td>C</td><td class="num">2</td><td class="num">-1</td><td class="num">2</td></tr>
+      </table>
+      <p class="small mt-s">Three profiles on a common scale: the hand case of lab 1.1.</p>
+    </div>
+    <div class="stack">
+      <div class="card c-teal"><h4>A · B</h4><p class="mb0">2×4 + 2×4 + 1×2 = <b>18</b></p></div>
+      <div class="card c-coral"><h4>A · C</h4><p class="mb0">2×2 + 2×(-1) + 1×2 = <b>4</b></p></div>
+    </div>
+  </div>
+  <div class="callout tip mt"><b>Two vectors in, one number out.</b> Large when the big entries sit in the same places with the same sign.</div>
+  <aside class="notes"><p>Work A·B on the board with the room, then let them do A·C alone in 30 seconds. Point at the negative entry of C: a product of opposite signs pulls the sum down. In code this is a @ b.</p></aside>
+</section>
+
+<section class="slide" id="norm" data-lo="LO1" data-label="Norm">
+  <div class="kicker">Length</div>
+  <h2>The norm of a vector is the square root of its dot product with itself</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">3</div><div class="lbl">|A| = √(4 + 4 + 1)</div></div>
+    <div class="stat"><div class="big">6</div><div class="lbl">|B| = √(16 + 16 + 4)</div></div>
+    <div class="stat"><div class="big">3</div><div class="lbl">|C| = √(4 + 1 + 4)</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>It is Pythagoras with more than two sides.</li>
+    <li>Doubling every entry doubles the norm: B is A doubled, and 6 is twice 3.</li>
+  </ul>
+  <aside class="notes"><p>If the room knows Pythagoras in two dimensions, draw (3, 4) with length 5 first, then say that the formula does not care how many entries there are. In code: np.sqrt(a @ a).</p></aside>
+</section>
+
+<section class="slide" id="cosine" data-lo="LO1 LO2" data-label="Cosine">
+  <div class="kicker">Similarity</div>
+  <h2>The cosine is the dot product with both lengths divided out</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-python">cos(a, b) = (a @ b) / (|a| * |b|)</code></pre>
+    <table class="t">
+      <tr><th>Pair</th><th class="num">dot</th><th class="num">norms</th><th class="num">cosine</th></tr>
+      <tr><td>A, B</td><td class="num">18</td><td class="num">3 × 6</td><td class="num">1.000</td></tr>
+      <tr><td>A, C</td><td class="num">4</td><td class="num">3 × 3</td><td class="num">0.444</td></tr>
+      <tr><td>B, C</td><td class="num">8</td><td class="num">6 × 3</td><td class="num">0.444</td></tr>
+    </table>
+  </div>
+  <ul class="bullets mt">
+    <li><b>1</b>: same direction. <b>0</b>: nothing in common. <b>-1</b>: opposite.</li>
+    <li>It compares the shape of two profiles, not their size.</li>
+  </ul>
+  <aside class="notes"><p>The values are the hand answers of lab 1.1, so do not leave this slide up during step 1 of the lab. Ask why A,C and B,C give the same cosine before showing the next slide: B is A doubled, and the cosine has divided the doubling out.</p></aside>
+</section>
+
+<section class="slide" id="cosine-vs-distance" data-lo="LO1" data-label="Cosine or distance">
+  <div class="kicker">Two questions, two measures</div>
+  <h2>Cosine calls A and B identical; distance puts them 3 apart</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Cosine: the same kind of behaviour?</h4><p class="small mb0">cos(A, B) = 1.000. B has the same proportions as A, at twice the size.</p></div>
+    <div class="card c-coral"><h4>Distance: the same readings?</h4><p class="small mb0">|A - B| = 3 and |A - C| = 3.16. By distance, B is nearly as far from A as C is.</p></div>
+  </div>
+  <div class="callout warn mt"><b>Neither is the right one.</b> A pump that behaves like its neighbours, only more so, is alike by cosine and far by distance. The stretch of lab 1.1 finds that pump.</div>
+  <aside class="notes"><p>The stretch answer, for you: P22 and P28, cosine 0.804, distance 4.52 in scaled units. P22 is the worn high-pressure pump; it returns in lab 2.3. Do not name it now. The practical rule: use cosine when size is not the question (text embeddings, session 4 of Day 2), distance when it is.</p></aside>
+</section>
+
+<section class="slide" id="scale-first" data-lo="LO1 LO2" data-label="Scale first">
+  <div class="kicker">Lab 1.1, step 5</div>
+  <h2>In raw units every pump looks like every other pump</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">0.787 to 1.000</div><div class="lbl">cosines of the 40 pumps in raw units</div></div>
+    <div class="stat"><div class="big">-0.936 to 0.998</div><div class="lbl">the same after scaling each channel</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>A dot product is a sum over channels: the channel with the largest numbers decides it.</li>
+    <li>Speed is near 1,000 to 3,000 for every pump; vibration is near 3.</li>
+    <li><b>Scaling</b>: subtract the channel's mean, divide by its standard deviation.</li>
+  </ul>
+  <aside class="notes"><p>Numbers from the solution run of lab 1.1. After scaling, a profile says how a pump differs from the average pump, and each channel has the same weight. This is the first planted problem: participants meet it in step 5.</p></aside>
+</section>
+
+<section class="slide" id="all-pairs" data-lo="LO1 LO2" data-label="All pairs">
+  <div class="kicker">From two pumps to forty</div>
+  <h2>One matrix product computes all 1,600 cosines</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">R = Z / np.sqrt((Z * Z).sum(axis=1, keepdims=True))
+S = R @ R.T        # (40, 8) @ (8, 40)</code></pre>
+    <ul class="bullets">
+      <li>Divide each row by its norm: every row now has length 1.</li>
+      <li>Entry (i, j) of <code>R @ R.T</code> is row i dotted with row j: their cosine.</li>
+      <li>The result has shape (40, 40).</li>
+    </ul>
+  </div>
+  <div class="callout tip mt"><b>Lab 1.1.</b> For all 40 pumps, the most similar other pump is of the same kind.</div>
+  <aside class="notes"><p>Do not explain the shape rule yet; session 2 does. Here it is enough that each entry is a row times a row. The 100% figure is from the solution run. Ask what the diagonal holds: 1, each pump with itself.</p></aside>
+</section>
+
+<section class="slide" id="check-cosine" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does the cosine see?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">Two transfer pumps have scaled profiles u and w, and w is exactly 3 times u on every channel. The maintenance lead asks how similar they are. What do you report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats cosine as a ratio of sizes: the factor 3 is divided out, not reported">Cosine 3, because every entry is tripled</div>
+      <div class="opt" data-why="Confuses cosine with distance: the distance is large, but the direction is the same">Cosine near 0, because the readings are far apart</div>
+      <div class="opt" data-ok>Cosine 1, and a distance that is not zero</div>
+      <div class="opt" data-why="Assumes a cosine of 1 means equal vectors: it means equal direction only">Cosine 1, so the two pumps have the same readings</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Multiplying a vector by a positive number changes its length and not its direction: the cosine stays 1 while the distance grows.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. If many choose D, go back to A and B: cosine 1, distance 3. A cosine can never be 3: it lies between -1 and 1.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
+  <aside class="notes"><p>Step 1 is on paper, assistants off, about seven minutes; hide the cosine slide. Typical problems: forgetting the square root in the norm; a first-time array user writing a * b for the dot product (that is entry by entry) in place of a @ b. Nothing here depends on another lab: it loads pumps.csv. The notebook runs to its end on the safety nets if someone falls behind.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="matrix-times-vector" data-lo="LO1" data-label="Matrix times vector">
+  <div class="kicker">A matrix acts on a vector</div>
+  <h2>Each entry of the result is one row of the matrix dotted with the vector</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">S = [ 2    0  ]     v = [ 3 ]
+    [ 0   0.5 ]         [ 4 ]
+
+S v = [ 2×3 + 0×4   ] = [ 6 ]
+      [ 0×3 + 0.5×4 ]   [ 2 ]</code></pre>
+    <ul class="bullets">
+      <li>Two rows, so two dot products, so two entries.</li>
+      <li>The matrix is a <b>rule</b>: a vector goes in, another comes out.</li>
+      <li>Session 1 in disguise: nothing new but the bookkeeping.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is hand problem H3. Write the two dot products out slowly; the row-times-vector habit is what the rest of the day rests on.</p></aside>
+</section>
+
+<section class="slide" id="scaling-is-units" data-lo="LO1" data-label="Scaling">
+  <div class="kicker">A diagonal matrix</div>
+  <h2>A scaling matrix multiplies each channel by its own number</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Non-zero entries on the diagonal only.</li>
+      <li>S doubled the first channel and halved the second.</li>
+      <li>A change of units is a scaling: bar to kilopascal is a factor of 100 on one channel.</li>
+      <li>So is the scaling of lab 1.1: one over each channel's standard deviation.</li>
+    </ul>
+    <pre class="code"><code class="language-python">D = np.diag(1 / X.std(axis=0))    # (8, 8)
+Z = (X - X.mean(axis=0)) @ D      # (40, 8)</code></pre>
+  </div>
+  <div class="callout tip mt"><b>Lab 1.2.</b> The diagonal for speed is 0.0011 and for vibration 1.07: the matrix shrinks the loud channel and leaves the quiet one.</div>
+  <aside class="notes"><p>The two diagonal values are from the solution run: one over the standard deviation of speed (873 rpm) and of vibration (0.93 mm/s). Participants build D in step 3 and check it against the helper they used in lab 1.1.</p></aside>
+</section>
+
+<section class="slide" id="rotation" data-lo="LO1" data-label="Rotation">
+  <div class="kicker">A matrix that turns</div>
+  <h2>A rotation changes the direction of a vector and keeps its length</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">R = [ 0  -1 ]      v = [ 3 ]
+    [ 1   0 ]          [ 4 ]
+
+R v = [ -4 ]     |R v| = 5 = |v|
+      [  3 ]</code></pre>
+    <pre class="code"><code class="language-python">def rotation(degrees):
+    t = np.deg2rad(degrees)
+    return np.array([[np.cos(t), -np.sin(t)],
+                     [np.sin(t),  np.cos(t)]])</code></pre>
+  </div>
+  <p class="small mt">R is a quarter turn anticlockwise: <code>rotation(90)</code>. The general matrix is given in the lab; you do not need to derive it.</p>
+  <aside class="notes"><p>Draw (3, 4) and (-4, 3) on the board: a right angle between them, same length. The trigonometric form is supplied; nobody is asked to derive it. What matters is that a matrix can describe a turn, and that lengths survive it.</p></aside>
+</section>
+
+<section class="slide" id="products-compose" data-lo="LO1" data-label="Products compose">
+  <div class="kicker">Two rules, one matrix</div>
+  <h2>The product of two matrices does one transformation after the other</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">M = R S = [ 0  -0.5 ]
+          [ 2    0  ]
+
+M v = [ -2 ]   the same as R (S v)
+      [  6 ]</code></pre>
+    <ul class="bullets">
+      <li>Entry (i, j) of R S: row i of R dotted with <b>column</b> j of S.</li>
+      <li>Read a product from the right: R S means first S, then R.</li>
+      <li><b>The order matters.</b> S R is a different matrix.</li>
+    </ul>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Swapping the order runs without an error whenever the shapes allow it, and gives a different answer.</div>
+  <aside class="notes"><p>Hand problem H4. Compute S R on the board to show it differs: it is [[0, -2], [0.5, 0]]. Lab 1.2 step 5 checks the same thing on the vibration data.</p></aside>
+</section>
+
+<section class="slide" id="shape-rule" data-lo="LO1" data-label="The shape rule">
+  <div class="kicker">Predict before you run</div>
+  <h2>(m, n) @ (n, p) gives (m, p): the inner numbers must agree</h2>
+  <table class="t">
+    <tr><th>Product</th><th>Shapes</th><th>Result</th><th>In words</th></tr>
+    <tr><td><code>X @ D</code></td><td>(40, 8) @ (8, 8)</td><td>(40, 8)</td><td>every pump, channels rescaled</td></tr>
+    <tr><td><code>X @ w</code></td><td>(40, 8) @ (8,)</td><td>(40,)</td><td>one weighted sum per pump</td></tr>
+    <tr><td><code>X.T @ X</code></td><td>(8, 40) @ (40, 8)</td><td>(8, 8)</td><td>channel against channel</td></tr>
+    <tr><td><code>R @ V</code></td><td>(2, 2) @ (240, 2)</td><td>error</td><td>2 is not 240</td></tr>
+  </table>
+  <div class="callout tip mt"><b>The habit.</b> Write the shapes under the product before you run it. Most array bugs are shape bugs.</div>
+  <aside class="notes"><p>Cover the result column and ask the room row by row. The lab has five of these; four are here, so the room still has one to predict alone. A vector of shape (n,) on the right uses up the last axis.</p></aside>
+</section>
+
+<section class="slide" id="rows-as-readings" data-lo="LO1" data-label="A sensor at an angle">
+  <div class="kicker">Lab 1.2, step 4</div>
+  <h2>Rotating 240 readings by -30 degrees puts a misaligned sensor right</h2>
+  <table class="t">
+    <tr><th>Pump P17, two-axis vibration</th><th class="num">spread, axis 1</th><th class="num">spread, axis 2</th><th class="num">covariance</th></tr>
+    <tr><td>As measured</td><td class="num">2.58</td><td class="num">1.60</td><td class="num">3.39</td></tr>
+    <tr class="hl"><td>Rotated back by 30 degrees</td><td class="num">2.93</td><td class="num">0.82</td><td class="num">-0.09</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>Readings are stored one per <b>row</b>, so the matrix goes on the right, transposed: <code>V @ R.T</code>.</li>
+    <li>No reading changed its length. The description changed: nearly all the vibration is horizontal.</li>
+  </ul>
+  <aside class="notes"><p>Numbers from the solution run, in mm/s. The instrumentation engineer found the sensor mounted 30 degrees anticlockwise; that is the planted problem of this lab. Covariance is used here only as "do the two axes move together"; Day 2 session 3 defines it. The stretch finds the angle by trying every degree: it lands on 29.</p></aside>
+</section>
+
+<section class="slide" id="check-shapes" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>What comes out?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The maintenance lead wants a single health score per pump: a weighted sum of the eight scaled channels. Z has shape (40, 8) and the weights w have shape (8,). What does <code>Z @ w</code> return?</p>
+    <div class="opts">
+      <div class="opt" data-ok>A vector of 40 numbers, one score per pump</div>
+      <div class="opt" data-why="Keeps the shape of the larger operand: a vector on the right uses up the last axis">A (40, 8) matrix, each channel times its weight</div>
+      <div class="opt" data-why="Dots the wrong way round: that would need the weights to have one entry per pump">A vector of 8 numbers, one total per channel</div>
+      <div class="opt" data-why="Thinks a matrix and a vector cannot be multiplied: the inner numbers, 8 and 8, agree">An error, because the shapes differ</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> (40, 8) @ (8,) dots each of the 40 rows with w, which leaves one number per row.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Option B describes Z * w, entry by entry with broadcasting, which is session 3. If the room mixes the two, say so and promise the next session.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
+  <aside class="notes"><p>Step 1 on paper, assistants off. In step 2 insist that the predictions are typed before the check cell is run. Typical problems: R @ V in place of V @ R.T; forgetting np.deg2rad; building D with the standard deviations instead of one over them. The lab loads its own files and needs nothing from lab 1.1.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="count-operations" data-lo="LO1" data-label="Counting">
+  <div class="kicker">What a product costs</div>
+  <h2>An (m, n) by (n, p) product does m × n × p multiplications</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The result has m × p entries.</li>
+      <li>Each entry is a dot product of n pairs: n multiplications, n - 1 additions.</li>
+      <li>These are <b>floating-point operations</b>: arithmetic on numbers with a decimal point.</li>
+    </ul>
+    <div class="card c-teal"><h4>(2, 3) @ (3, 2)</h4><p class="mb0">4 entries × 3 = <b>12</b> multiplications<br>4 entries × 2 = <b>8</b> additions</p></div>
+  </div>
+  <aside class="notes"><p>Hand problem of lab 1.3, step 1. Have the room count for (2, 3) @ (3, 2) before showing the card. The loop in the lab carries a counter that must print 12 and 8.</p></aside>
+</section>
+
+<section class="slide" id="cubic-growth" data-lo="LO1" data-label="Cubic growth">
+  <div class="kicker">Growth</div>
+  <h2>Doubling the size of a square product multiplies the work by eight</h2>
+  <div class="bars">
+    <div class="row"><span>n = 40</span><div class="bar c-teal" style="--w:1.6%"></div><span class="val">64,000</span></div>
+    <div class="row"><span>n = 80</span><div class="bar c-cyan" style="--w:12.5%"></div><span class="val">512,000</span></div>
+    <div class="row"><span>n = 160</span><div class="bar c-coral" style="--w:100%"></div><span class="val">4,096,000</span></div>
+  </div>
+  <p class="small mt">Multiplications for two (n, n) matrices: n × n × n. A model with layers of a few thousand numbers does products of this kind billions of times.</p>
+  <aside class="notes"><p>The count is exact, not measured. The point for later courses: the cost of a model is mostly matrix products, and their cost is a count you can do on paper before you buy hardware.</p></aside>
+</section>
+
+<section class="slide" id="same-count" data-lo="LO1" data-label="Loop against array">
+  <div class="kicker">Lab 1.3, step 3</div>
+  <h2>The same count of operations runs hundreds of times faster as an array expression</h2>
+  <table class="t">
+    <tr><th class="num">n</th><th class="num">multiplications</th><th class="num">three loops, seconds</th><th class="num"><code>A @ B</code>, seconds</th><th class="num">ratio</th></tr>
+    <tr><td class="num">40</td><td class="num">64,000</td><td class="num">0.013</td><td class="num">0.0002</td><td class="num">58</td></tr>
+    <tr><td class="num">80</td><td class="num">512,000</td><td class="num">0.093</td><td class="num">0.0002</td><td class="num">410</td></tr>
+    <tr><td class="num">160</td><td class="num">4,096,000</td><td class="num">0.635</td><td class="num">0.0019</td><td class="num">330</td></tr>
+  </table>
+  <div class="callout warn mt"><b>Read the ratio, not the seconds.</b> Timings change from one machine and one run to the next; the gap of two orders of magnitude does not.</div>
+  <aside class="notes"><p>One solution run on a laptop processor, full mode. Your numbers in the room will differ, and the small sizes are noisy: that is itself worth saying. The loop column grows by about eight per doubling, as counted.</p></aside>
+</section>
+
+<section class="slide" id="why-faster" data-lo="LO1" data-label="Why it is faster">
+  <div class="kicker">Who runs the loop</div>
+  <h2>Vectorising moves the loop out of Python; it does not remove it</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>A Python loop</h4><p class="small mb0">Every step looks up an object, checks its type, creates a new number object and stores it. The arithmetic is a small part of the work.</p></div>
+    <div class="card c-teal"><h4>An array expression</h4><p class="small mb0">The numbers sit side by side in memory, all of one type. A compiled loop walks over them and may use several processor cores.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The rule.</b> If you are writing <code>for</code> over the entries of an array, look for the array expression that says the same thing.</div>
+  <aside class="notes"><p>Keep this plain: no talk of caches or instruction sets. The stretch of the lab writes a product with one loop over rows, between the two extremes, and it is already close to the array speed: the fewer steps Python takes, the better.</p></aside>
+</section>
+
+<section class="slide" id="broadcasting" data-lo="LO1" data-label="Broadcasting">
+  <div class="kicker">Arithmetic between different shapes</div>
+  <h2>Broadcasting repeats the smaller array along the axis it lacks</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">X.shape                  # (40, 8)
+X.mean(axis=0).shape     # (8,)
+Xc = X - X.mean(axis=0)  # (40, 8)</code></pre>
+    <ul class="bullets">
+      <li>NumPy lines the shapes up from the <b>last</b> axis: 8 against 8.</li>
+      <li>The missing axis is filled by repeating: the eight means are used for all 40 rows.</li>
+      <li>One line replaces a double loop over 320 entries.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Lab 1.3 step 4 checks the broadcast against the double loop. Stress "from the last axis": it is the whole rule at this level. Sources: the NumPy guide on broadcasting, listed on the course page.</p></aside>
+</section>
+
+<section class="slide" id="broadcast-fails" data-lo="LO1" data-label="When it fails">
+  <div class="kicker">The error you will meet this week</div>
+  <h2>(40, 8) minus (40,) fails: the last axes are 8 and 40</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">X - X.mean(axis=1)
+# ValueError: operands could not be broadcast
+# together with shapes (40,8) (40,)
+
+X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
+    <ul class="bullets">
+      <li>One mean per pump has shape (40,). Lined up from the last axis, 40 meets 8.</li>
+      <li><code>keepdims=True</code> keeps the axis with length 1: (40, 1) against (40, 8) broadcasts.</li>
+      <li>An axis of length 1 always stretches.</li>
+    </ul>
+  </div>
+  <div class="callout warn mt"><b>Worse than an error.</b> With a square table, the wrong axis broadcasts silently and subtracts the wrong means.</div>
+  <aside class="notes"><p>The error text is the real one from the lab run. The silent case is the one to fear: a (8, 8) table minus a (8,) vector runs whichever axis you meant. Hand problem H5 asks for the shape of (4, 3) minus (3,) and of (4, 3) minus (4,).</p></aside>
+</section>
+
+<section class="slide" id="check-vectorise" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>What changed?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The junior analyst replaces a triple loop that multiplies two (160, 160) matrices with <code>A @ B</code>. The run time falls from 0.6 seconds to 0.002. What changed?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes the array operator uses a cleverer formula with fewer steps: the count is the same 4,096,000">The number of multiplications fell by a factor of 300</div>
+      <div class="opt" data-why="Thinks speed must cost accuracy: both compute the same sums on the same numbers">The result became an approximation of the product</div>
+      <div class="opt" data-why="Confuses broadcasting with the product: nothing is repeated along an axis here">Broadcasting skipped the entries that repeat</div>
+      <div class="opt" data-ok>The same arithmetic now runs in a compiled loop</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The operation count is fixed by the shapes. Vectorising changes who runs the loop, from the Python interpreter to compiled code over packed numbers.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Option A is the common belief; the counter in the lab is there to kill it.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
+  <aside class="notes"><p>Step 1 on paper. In step 2 the usual slip is counting an addition for the first term: an entry of n terms has n - 1 additions, so start the total from the first product. The largest size takes under a second per run in full mode; on a slow laptop set the quick mode variable described in the labs README. Timings in the room will not match the slide: compare ratios.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="linear-combination" data-lo="LO1" data-label="Linear combination">
+  <div class="kicker">A column built from others</div>
+  <h2>A linear combination is a weighted sum of columns</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Multiply each column by a number, add them up: that is all.</li>
+      <li>A differential pressure is one: <code>dp = 1 × discharge - 1 × suction</code>.</li>
+      <li>So is a unit conversion: a column in kilopascal is 100 times the column in bar.</li>
+    </ul>
+    <div class="card c-purple"><h4>Why it matters</h4><p class="small mb0">A column that is a combination of others carries no information of its own. A model given both learns nothing extra and, as Day 2 shows, may behave worse.</p></div>
+  </div>
+  <aside class="notes"><p>Tie it to session 2: X @ w is a linear combination of the columns of X with the weights w. The same operation, read by columns.</p></aside>
+</section>
+
+<section class="slide" id="independence" data-lo="LO1" data-label="Independence">
+  <div class="kicker">Does this column add anything?</div>
+  <h2>Columns are independent when none is a combination of the others</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">T = [ 1  2  3 ]
+    [ 2  4  6 ]
+    [ 1  0  1 ]</code></pre>
+    <ul class="bullets">
+      <li>Row 2 is twice row 1.</li>
+      <li>Column 3 is column 1 plus column 2.</li>
+      <li>Only <b>two</b> rows, and only two columns, say something of their own.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is hand problem H6; the room finds the two relations in the lab, so only point at the matrix here and ask "is there a row you could delete without losing anything?".</p></aside>
+</section>
+
+<section class="slide" id="rank" data-lo="LO1" data-label="Rank">
+  <div class="kicker">One number for it</div>
+  <h2>The rank is the number of independent columns</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">2</div><div class="lbl">rank of T: three columns, one relation</div></div>
+    <div class="stat"><div class="big">10</div><div class="lbl">the most a (720, 10) log can have</div></div>
+    <div class="stat"><div class="big">8</div><div class="lbl">rank of the hourly log of train A (lab 1.4)</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>Counting independent rows gives the same number.</li>
+    <li>Each independent relation between columns lowers the rank by one.</li>
+  </ul>
+  <aside class="notes"><p>np.linalg.matrix_rank(H) returns 8 for the hourly log: two relations hide among ten tags. That is the planted problem of lab 1.4. Do not say which tags.</p></aside>
+</section>
+
+<section class="slide" id="which-columns" data-lo="LO1" data-label="Which columns">
+  <div class="kicker">Lab 1.4, step 3</div>
+  <h2>The rank says how many columns are redundant, not which</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Try to write each tag as a combination of the other nine.</li>
+      <li>Look at the <b>leftover</b>: the tag minus its best combination.</li>
+      <li>A leftover of zero: the tag is in an exact relation.</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Tag</th><th class="num">largest leftover</th></tr>
+      <tr><td>flow_m3h</td><td class="num">28.1</td></tr>
+      <tr><td>bearing_temp_c</td><td class="num">4.02</td></tr>
+      <tr class="hl"><td>discharge_bar</td><td class="num">0.0000000000002</td></tr>
+      <tr class="hl"><td>current_a</td><td class="num">0.00000000000004</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Four of the ten rows of the lab's table. Five tags come out with no leftover, not two: a relation with three members flags all three. The room discovers that; let them. The fitting function is used as a black box today and opened on Day 2.</p></aside>
+</section>
+
+<section class="slide" id="algebra-vs-plant" data-lo="LO1" data-label="Algebra and the plant">
+  <div class="kicker">Lab 1.4, step 4</div>
+  <h2>The algebra finds the relation; the plant says which tag is the computed one</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>What the coefficients say</h4><p class="small mb0"><code>dp_bar = discharge_bar - suction_bar</code><br><code>power_kw = 9.374 × current_a</code></p></div>
+    <div class="card c-coral"><h4>What they cannot say</h4><p class="small mb0"><code>suction_bar = discharge_bar - dp_bar</code> fits just as exactly. Which of the three is the derived tag is a fact about the plant.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Ask the person who knows the instruments.</b> A result of the mathematics is a question for the domain as often as an answer.</div>
+  <aside class="notes"><p>The instrumentation engineer confirms that dp_bar and power_kw are computed in the control system: a differential pressure from two transmitters, and motor power from current at a fixed voltage. The constant 9.374 is the square root of three times 6.6 kilovolts times a power factor of 0.82. All synthetic.</p></aside>
+</section>
+
+<section class="slide" id="tolerance" data-lo="LO1" data-label="Zero with a tolerance">
+  <div class="kicker">Numbers in a computer</div>
+  <h2>On a computer, "zero" is a number smaller than a tolerance</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A float carries about 16 significant digits. An exact relation leaves a leftover near 0.0000000000001, not 0.</li>
+      <li>Round the log to two decimals and the rank reports <b>10</b>.</li>
+      <li>The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.</li>
+    </ul>
+    <div class="card c-purple"><h4>Singular values, in one line</h4><p class="small mb0">Ten numbers that say how much the table stretches along ten independent directions. A value near zero is a direction the table does not really have. Day 2 uses them again.</p></div>
+  </div>
+  <aside class="notes"><p>Numbers from the stretch of lab 1.4: after rounding the singular values end 5.12, 4.10, 0.081, 0.079. This is the bridge to Day 2 session 2, where two inputs are nearly, not exactly, a combination of each other.</p></aside>
+</section>
+
+<section class="slide" id="check-rank" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>How many tags can go?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">A log from another train has 12 tags and rank 9. A fit of each tag on the others shows seven tags with no leftover. How many tags can the instrumentation engineer drop without losing information?</p>
+    <div class="opts">
+      <div class="opt" data-why="Drops every tag that appears in a relation: one member of each relation is enough to break it">Seven, the tags with no leftover</div>
+      <div class="opt" data-ok>Three, one from each relation</div>
+      <div class="opt" data-why="Reads the rank as the number to remove: the rank is what remains">Nine, the rank of the log</div>
+      <div class="opt" data-why="Takes a zero leftover for a sign of exactness in every tag, so sees nothing to remove">None, the tags are all exact</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Twelve columns with rank 9 hold three independent relations. Removing one member of each leaves nine independent columns.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. The lab has the same pattern with smaller numbers: ten tags, rank 8, five with no leftover, two to drop.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
+  <aside class="notes"><p>Step 1 on paper. Typical problems: np.delete without axis=1 flattens the table; forgetting rcond=None prints a warning in older library versions. If a participant asks how lstsq works, say "Day 2, session 1" and move on. The lab loads hourly.csv and needs nothing from earlier labs.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up">
+  <div class="kicker">Day 1 in three lines</div>
+  <h2>What to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>One operation</h4><p class="small mb0">The dot product. Norms, cosines and every matrix product are built from it.</p></div>
+    <div class="card c-cyan"><h4>Shapes first</h4><p class="small mb0">(m, n) @ (n, p) gives (m, p). Predict the shape, then run the code.</p></div>
+    <div class="card c-coral"><h4>Information is counted</h4><p class="small mb0">The rank says how many columns say something of their own, with a tolerance.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The six hand problems H1 to H6</b> of today's labs are the evidence for the first course outcome: keep your paper.</div>
+  <aside class="notes"><p>Ask each participant for the one line of code from today they would not have understood this morning. Collect the hand sheets or ask for a photo: five of six right, confirmed by the code, is the evidence of the first outcome.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Tomorrow</div>
+  <h1>Day 2 · Structure and fit</h1>
+  <p class="lead">The best line through 90 days of energy and flow, what breaks it, and the directions along which the 40 pumps differ most.</p>
+  <ul class="bullets">
+    <li>Bring paper again: every lab starts by hand.</li>
+    <li>Reread your step 3 of lab 1.4: tomorrow opens the function you used there.</li>
+  </ul>
+  <aside class="notes"><p>No homework beyond the reread. Remind the room that the labs of Day 2 start from their own files, so an unfinished lab today blocks nothing.</p></aside>
+</section>

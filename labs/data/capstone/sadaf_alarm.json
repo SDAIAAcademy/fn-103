@@ -1,0 +1,7 @@
+{
+  "detection_rate": 0.9,
+  "false_alarm_rate": 0.06,
+  "fault_rate": 0.02,
+  "unit": "one pump on one day",
+  "note": "Synthetic."
+}

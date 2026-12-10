@@ -1,0 +1,930 @@
+{
+  "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+  "engine": "1",
+  "id": "fn-103",
+  "code": "FN-103",
+  "version": "2027.1.0",
+  "lang": "en",
+  "title": {
+    "en": "Mathematics for Machine Learning: Vectors, Gradients and Probability",
+    "ar": "الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمالات"
+  },
+  "tagline": "Compute the mathematics that machine learning rests on twice, by hand and in array code, and trust the code because the two agree",
+  "description": "Participants learn the minimum mathematics both badges assume and compute every idea twice: by hand on a small case and in array code. The case is a fictional desalination plant with synthetic pump and sensor readings. Vectors and matrices describe the readings and their similarity; least squares and principal components find structure; derivatives, the chain rule and gradient descent fit an energy curve; conditional probability, distributions and seeded simulation explain alarm rates and the uncertainty of an estimate. The capstone ties the three strands into one short analysis.",
+  "track": "foundations",
+  "level": 100,
+  "badge": {
+    "name": "Foundations"
+  },
+  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "prerequisites": [
+    "FN-101 Python for Data and AI Work",
+    "Solves a linear equation and reads a function graph at secondary-school level",
+    "Pre-work: the algebra and functions refresher labs/P0_prework_refresher.ipynb, which ends in an entry quiz",
+    "Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
+  ],
+  "site": {
+    "url": "https://sdaiaacademy.github.io/fn-103/",
+    "repo": "SDAIAAcademy/fn-103"
+  },
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Explain dot products, norms, matrix products and rank as operations on data, and predict the shape of each result, given six small hand problems and their array-code versions",
+      "level": "Awareness",
+      "evidence": "worked answers and shapes, at least five of six correct, confirmed by running the code"
+    },
+    {
+      "id": "LO2",
+      "text": "Compute cosine similarity, a least-squares fit and principal components with array code, checking each against a hand calculation, given synthetic readings from 40 pumps",
+      "level": "Applied",
+      "evidence": "a notebook in which every computed result agrees with its hand check within a stated tolerance"
+    },
+    {
+      "id": "LO3",
+      "text": "Describe derivatives, gradients and the chain rule on a computational graph, and trace one backward pass by hand, given a two-parameter model of energy use",
+      "level": "Awareness",
+      "evidence": "a hand-drawn graph with each partial derivative, matching a finite-difference check"
+    },
+    {
+      "id": "LO4",
+      "text": "Implement gradient descent for a small model and identify step-size problems from the loss curve, given the plant's energy and flow data",
+      "level": "Applied",
+      "evidence": "loss curves for three step sizes with a short reading of each"
+    },
+    {
+      "id": "LO5",
+      "text": "Compute the probability that an alarm signals a real fault with Bayes rule, and confirm it by seeded simulation, given the alarm's stated detection rate, false-alarm rate and fault rate",
+      "level": "Applied",
+      "evidence": "a hand calculation and a simulation that agree within the simulation's error"
+    },
+    {
+      "id": "LO6",
+      "text": "Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures",
+      "level": "Applied",
+      "evidence": "estimates with error bars at three sample sizes beside the analytic value"
+    }
+  ],
+  "case_study": {
+    "name": "Al-Marjan Desalination Plant",
+    "summary": "Al-Marjan is a fictional reverse-osmosis desalination plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second plant, Al-Sadaf."
+  },
+  "format": "intensive",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "hours": {
+    "instruction": 6,
+    "lab": 7,
+    "guided_self_study": 6,
+    "assessment": 1,
+    "capstone": 6
+  },
+  "unit": "day",
+  "days": [
+    {
+      "id": "day1",
+      "kind": "day",
+      "title": "Data as vectors",
+      "deck": "slides/day1.html",
+      "sessions": [
+        {
+          "title": "Vectors and similarity",
+          "summary": "A pump profile as a vector; the dot product, the norm and the cosine between two profiles",
+          "outcomes": [
+            "Compute a dot product, a norm and a cosine by hand",
+            "Explain why cosine ignores length and distance does not",
+            "Compute every pairwise cosine of 40 profiles with one matrix product"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.1",
+            "title": "Cosine similarity, by hand and for 40 pumps",
+            "minutes": 25,
+            "summary": "Compute the cosine between three small pump profiles by hand, then between all 40 pumps with one matrix product, and see why the channels are scaled first.",
+            "href": "D1_1_cosine_similarity.ipynb",
+            "steps": [
+              {
+                "text": "By hand: dot products, norms and cosines of three profiles (H1, H2)",
+                "minutes": 7
+              },
+              {
+                "text": "The same three in array code, checked against your hand values",
+                "minutes": 4
+              },
+              {
+                "text": "A cosine function for any two vectors",
+                "minutes": 4
+              },
+              {
+                "text": "All 40 pumps: a 40 by 40 similarity matrix in one product",
+                "minutes": 6
+              },
+              {
+                "text": "Raw units against scaled channels: which pumps look alike",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Find the pair that cosine calls identical and distance calls far apart"
+          }
+        },
+        {
+          "title": "Matrices as transformations",
+          "summary": "A matrix as a rule that turns one vector into another: scaling, rotation and their product",
+          "outcomes": [
+            "Compute a matrix times a vector by hand",
+            "Predict the shape of a product before running it",
+            "Apply scaling and rotation matrices to a table of readings"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.2",
+            "title": "Scaling and rotation, shape first",
+            "minutes": 25,
+            "summary": "Scale and rotate a small vector by hand, predict the shape of five products before running them, standardise the pump table with one diagonal matrix and rotate a misaligned vibration sensor back into place.",
+            "href": "D1_2_scaling_rotation.ipynb",
+            "steps": [
+              {
+                "text": "By hand: a scaling and a rotation applied to one vector (H3, H4)",
+                "minutes": 6
+              },
+              {
+                "text": "Predict five shapes, then run them",
+                "minutes": 5
+              },
+              {
+                "text": "A diagonal scaling matrix that standardises eight channels",
+                "minutes": 6
+              },
+              {
+                "text": "A rotation matrix that undoes a sensor mounted at an angle",
+                "minutes": 6
+              },
+              {
+                "text": "Scale then rotate, as one matrix",
+                "minutes": 2
+              }
+            ],
+            "stretch": "Find the mount angle yourself from the readings"
+          }
+        },
+        {
+          "title": "Loops versus vectorised code",
+          "summary": "The same product written as a loop and as one array expression: what it costs and why the times differ",
+          "outcomes": [
+            "Count the multiplications and additions of a matrix product",
+            "Explain why an array expression runs faster than the same loop",
+            "Predict the shape that broadcasting gives"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.3",
+            "title": "A loop against a vectorised product",
+            "minutes": 25,
+            "summary": "Count the floating-point operations of a small product by hand, write the product as three loops, time it against the array operator and confirm that both do the same number of operations.",
+            "href": "D1_3_loop_vs_vectorised.ipynb",
+            "steps": [
+              {
+                "text": "By hand: the operations of one small product, and a broadcast shape (H5)",
+                "minutes": 5
+              },
+              {
+                "text": "The product as three loops, with an operation counter",
+                "minutes": 7
+              },
+              {
+                "text": "Time the loop against the array operator at three sizes",
+                "minutes": 7
+              },
+              {
+                "text": "Broadcasting: centre eight channels without a loop",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Time a loop over rows only, between the two extremes"
+          }
+        },
+        {
+          "title": "Rank and redundant sensors",
+          "summary": "When a column of readings adds nothing: linear combinations, independence and rank",
+          "outcomes": [
+            "Explain rank as the number of independent columns",
+            "Compute the rank of a small matrix by hand",
+            "Find which sensor tags are combinations of others, and which"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.4",
+            "title": "The two redundant sensors",
+            "minutes": 25,
+            "summary": "Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten of the hourly log that are linear combinations of others and write each relation as an equation.",
+            "href": "D1_4_rank_redundant_sensors.ipynb",
+            "steps": [
+              {
+                "text": "By hand: the rank of a 3 by 3 matrix (H6)",
+                "minutes": 5
+              },
+              {
+                "text": "The rank of the hourly log: ten columns, how many independent",
+                "minutes": 4
+              },
+              {
+                "text": "Regress each tag on the other nine: which have no residual",
+                "minutes": 8
+              },
+              {
+                "text": "Read the two relations from the coefficients",
+                "minutes": 5
+              },
+              {
+                "text": "Drop the two derived tags and check the rank again",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Round the log to two decimals and see what the rank reports"
+          }
+        }
+      ],
+      "subtitle": "A reading is a vector, a table of readings is a matrix, and four operations on them do most of the work"
+    },
+    {
+      "id": "day2",
+      "kind": "day",
+      "title": "Structure and fit",
+      "deck": "slides/day2.html",
+      "sessions": [
+        {
+          "title": "Projection and least squares",
+          "summary": "The best line through points as a projection, and the normal equations that find it",
+          "outcomes": [
+            "Solve the normal equations for a line through four points by hand",
+            "Fit energy against flow with array code",
+            "Check that the residuals are orthogonal to every input column"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.1",
+            "title": "Energy against flow by the normal equations",
+            "minutes": 25,
+            "summary": "Fit a line through four points by hand, fit the plant's 90 days of energy against flow with the normal equations, and check that the residuals are orthogonal to the inputs.",
+            "href": "D2_1_normal_equations.ipynb",
+            "steps": [
+              {
+                "text": "By hand: the normal equations for four points",
+                "minutes": 8
+              },
+              {
+                "text": "The design matrix and the normal equations in code",
+                "minutes": 6
+              },
+              {
+                "text": "Residuals: orthogonal to the ones column and to flow",
+                "minutes": 5
+              },
+              {
+                "text": "Look at the residuals against flow: what the line misses",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Add a squared-flow column and fit again"
+          }
+        },
+        {
+          "title": "When least squares misbehaves",
+          "summary": "Two inputs that say almost the same thing, the condition number, and the limits of floating-point numbers",
+          "outcomes": [
+            "Explain why nearly collinear inputs make coefficients unstable",
+            "Measure a condition number and say what it predicts",
+            "Show that the prediction stays stable while the coefficients swing"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.2",
+            "title": "Two flow meters that agree too well",
+            "minutes": 25,
+            "summary": "Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meters that nearly agree, on two halves of the data, and record how far the coefficients swing.",
+            "href": "D2_2_collinear_sensors.ipynb",
+            "steps": [
+              {
+                "text": "By hand: one system, two right-hand sides, two very different answers",
+                "minutes": 6
+              },
+              {
+                "text": "Fit on the two meters, first half and second half",
+                "minutes": 7
+              },
+              {
+                "text": "Record the swing of each coefficient and of their sum",
+                "minutes": 4
+              },
+              {
+                "text": "The condition number, and what squaring it costs",
+                "minutes": 5
+              },
+              {
+                "text": "Floating point: three sums that are not what they seem",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Fit on the average and the difference of the two meters"
+          }
+        },
+        {
+          "title": "Covariance and principal components",
+          "summary": "Covariance as a table of how channels move together, and the directions that carry most of the variation",
+          "outcomes": [
+            "Compute a covariance matrix and its principal directions by hand for a small case",
+            "Reduce eight channels to two components with array code",
+            "Read a component plot: groups, and a point that fits none"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.3",
+            "title": "Eight channels to two components",
+            "minutes": 25,
+            "summary": "Find the principal directions of four points by hand, then reduce the eight channels of the 40 pumps to two components, plot the pumps and name what the plot shows.",
+            "href": "D2_3_principal_components.ipynb",
+            "steps": [
+              {
+                "text": "By hand: covariance, two directions and the share each explains",
+                "minutes": 8
+              },
+              {
+                "text": "Covariance of the eight scaled channels",
+                "minutes": 4
+              },
+              {
+                "text": "Eigenvectors, sorted, and the share explained",
+                "minutes": 5
+              },
+              {
+                "text": "Project and plot the 40 pumps on two components",
+                "minutes": 5
+              },
+              {
+                "text": "Which pump fits no group, and which channels say so",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Get the same components from the singular value decomposition"
+          }
+        },
+        {
+          "title": "Language models use the same algebra",
+          "summary": "A sentence as a vector of 384 numbers, and retrieval as the cosine of Day 1 applied to it",
+          "outcomes": [
+            "Rank texts against a query with one matrix product",
+            "Explain what an embedding is, without the model",
+            "Measure one way embeddings carry the habits of their training text"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.4",
+            "title": "Ranking maintenance notes with supplied embeddings",
+            "minutes": 25,
+            "summary": "Rank three toy notes against a query by hand, then rank 30 short Arabic and English maintenance notes against six queries with supplied embeddings, and measure how much the language of a note moves its score.",
+            "href": "D2_4_embedding_ranking.ipynb",
+            "steps": [
+              {
+                "text": "By hand: rank three notes against a query in two dimensions",
+                "minutes": 5
+              },
+              {
+                "text": "Load the embeddings: shapes and norms",
+                "minutes": 3
+              },
+              {
+                "text": "Rank all notes for one query with one product",
+                "minutes": 6
+              },
+              {
+                "text": "Six queries: is the right note in the top three",
+                "minutes": 5
+              },
+              {
+                "text": "The language gap: a note against its own translation",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Project the 30 notes on two principal components and colour by language"
+          }
+        }
+      ],
+      "subtitle": "Least squares and principal components: two ways to find the structure in a table of readings"
+    },
+    {
+      "id": "day3",
+      "kind": "day",
+      "title": "Gradients",
+      "deck": "slides/day3.html",
+      "sessions": [
+        {
+          "title": "Derivatives as local slopes",
+          "summary": "The derivative as the slope at a point, partial derivatives, and what a computer can measure of them",
+          "outcomes": [
+            "Compute a derivative by hand and by finite differences",
+            "Explain why the step can be too large and too small",
+            "Compute the two partial derivatives of a two-parameter model"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "3.1",
+            "title": "Analytic against finite-difference derivatives",
+            "minutes": 25,
+            "summary": "Differentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate.",
+            "href": "D3_1_finite_differences.ipynb",
+            "steps": [
+              {
+                "text": "By hand: the derivative at one point and two forward differences",
+                "minutes": 6
+              },
+              {
+                "text": "The analytic derivative and a forward difference in code",
+                "minutes": 5
+              },
+              {
+                "text": "Five step sizes: the error table",
+                "minutes": 6
+              },
+              {
+                "text": "The central difference, and why it is better",
+                "minutes": 5
+              },
+              {
+                "text": "Partial derivatives of the loss by finite differences",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Check your hand derivative with a symbolic algebra system"
+          }
+        },
+        {
+          "title": "The chain rule on a graph",
+          "summary": "A computation drawn as a graph, and the chain rule applied to it from the end back to the start",
+          "outcomes": [
+            "Draw a computation as a graph and run it forward",
+            "Trace one backward pass by hand",
+            "Check a hand gradient against finite differences and automatic differentiation"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "3.2",
+            "title": "One backward pass by hand",
+            "minutes": 25,
+            "summary": "Draw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library.",
+            "href": "D3_2_backward_pass.ipynb",
+            "steps": [
+              {
+                "text": "By hand: draw the graph, forward values, then every partial derivative",
+                "minutes": 9
+              },
+              {
+                "text": "Check the two gradients with finite differences",
+                "minutes": 4
+              },
+              {
+                "text": "Complete a small tape: the backward rule of two operations",
+                "minutes": 7
+              },
+              {
+                "text": "The same gradient from an automatic differentiation library",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Add a second day to the loss and trace how the gradients add"
+          }
+        },
+        {
+          "title": "Gradient descent",
+          "summary": "Repeat a small step against the gradient; the step size decides whether it crawls, converges or blows up",
+          "outcomes": [
+            "Carry out gradient descent steps by hand",
+            "Implement gradient descent for a two-parameter model",
+            "Identify a step size that is too small or too large from the loss curve"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "3.3",
+            "title": "Three learning rates, three loss curves",
+            "minutes": 25,
+            "summary": "Take gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows.",
+            "href": "D3_3_gradient_descent.ipynb",
+            "steps": [
+              {
+                "text": "By hand: two steps at each of three step sizes",
+                "minutes": 6
+              },
+              {
+                "text": "The loss and its gradient for the energy curve",
+                "minutes": 5
+              },
+              {
+                "text": "The descent loop",
+                "minutes": 5
+              },
+              {
+                "text": "Three learning rates: plot and read each loss curve",
+                "minutes": 6
+              },
+              {
+                "text": "Compare with the least-squares answer",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Skip the scaling of the input and find a learning rate that still works"
+          }
+        },
+        {
+          "title": "Penalties and their effect",
+          "summary": "A penalty on the size of the coefficients, what it buys and costs, and the shape of the loss it leaves",
+          "outcomes": [
+            "Explain what a penalty on coefficient size does to a fit",
+            "Add a penalty to a loss and to its gradient",
+            "Measure the effect of the penalty on the fit and on the coefficients"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "A penalty on coefficient size",
+            "minutes": 25,
+            "summary": "Work out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths.",
+            "href": "D3_4_penalty.ipynb",
+            "steps": [
+              {
+                "text": "By hand: the minimiser with a penalty, at two strengths",
+                "minutes": 5
+              },
+              {
+                "text": "The penalised loss and its gradient",
+                "minutes": 5
+              },
+              {
+                "text": "Fit at four penalty strengths",
+                "minutes": 6
+              },
+              {
+                "text": "Fit error and coefficients against the penalty: one table",
+                "minutes": 5
+              },
+              {
+                "text": "Fit on two halves of the data: does the swing shrink",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Run descent on a loss with two valleys from two starting points"
+          }
+        }
+      ],
+      "subtitle": "How a model finds its parameters: slopes, the chain rule and many small steps downhill"
+    },
+    {
+      "id": "day4",
+      "kind": "day",
+      "title": "Probability and simulation",
+      "deck": "slides/day4.html",
+      "sessions": [
+        {
+          "title": "Conditional probability and base rates",
+          "summary": "What an alarm tells you depends on how rare the fault is: conditional probability and Bayes rule",
+          "outcomes": [
+            "Compute the probability that an alarm means a fault by counting and by Bayes rule",
+            "Confirm the result with a seeded simulation and its error",
+            "State in plain words what the alarm can and cannot support"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "4.1",
+            "title": "What an alarm means, by hand and by simulation",
+            "minutes": 25,
+            "summary": "Compute the chance that an alarm means a real fault from the alarm's three stated rates, by counting 10,000 pump-days and by Bayes rule, confirm it with a seeded simulation, and write two sentences for the plant manager.",
+            "href": "D4_1_alarm_bayes.ipynb",
+            "steps": [
+              {
+                "text": "By hand: 10,000 pump-days in four boxes, then Bayes rule",
+                "minutes": 7
+              },
+              {
+                "text": "Bayes rule as a function",
+                "minutes": 3
+              },
+              {
+                "text": "A seeded simulation of pump-days, with its standard error",
+                "minutes": 7
+              },
+              {
+                "text": "Hand, simulation and the plant's own alarm log, side by side",
+                "minutes": 4
+              },
+              {
+                "text": "Two sentences for the plant manager",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Find the false-alarm rate at which an alarm is right half the time"
+          }
+        },
+        {
+          "title": "Distributions for counts and measurements",
+          "summary": "Four distributions and what each one models: binomial, Poisson, normal and categorical",
+          "outcomes": [
+            "Compute Poisson and binomial probabilities by hand",
+            "Match observed counts and measurement noise to a candidate distribution",
+            "Check a candidate by simulating from it with a seed"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.2",
+            "title": "Which distribution fits",
+            "minutes": 25,
+            "summary": "Compute three Poisson probabilities by hand, then match a year of daily failure counts and 2,000 readings of sensor noise to candidate distributions, and check each match by simulating from the candidate.",
+            "href": "D4_2_distributions.ipynb",
+            "steps": [
+              {
+                "text": "By hand: three Poisson probabilities and one binomial",
+                "minutes": 6
+              },
+              {
+                "text": "Failure counts: mean, variance and the share of days with none",
+                "minutes": 4
+              },
+              {
+                "text": "Three candidates for the counts, compared with the data",
+                "minutes": 6
+              },
+              {
+                "text": "Sensor noise: normal or uniform",
+                "minutes": 5
+              },
+              {
+                "text": "Simulate a year from the chosen model and compare",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Fault types as a categorical distribution: simulate a year of them"
+          }
+        },
+        {
+          "title": "Expectation and Monte Carlo error",
+          "summary": "The expected value of a quantity, an estimate of it by simulation, and how wrong that estimate can be",
+          "outcomes": [
+            "Compute an expectation and a variance by hand",
+            "Estimate an expectation by simulation with its Monte Carlo error",
+            "Show that the error shrinks with the square root of the sample size"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.3",
+            "title": "Expected monthly downtime with error bars",
+            "minutes": 25,
+            "summary": "Compute the expected repair time and the expected monthly downtime by hand, then estimate the monthly downtime by simulation at three sample sizes, with error bars, beside the analytic value.",
+            "href": "D4_3_monte_carlo_downtime.ipynb",
+            "steps": [
+              {
+                "text": "By hand: expected repair time, its variance, expected monthly downtime",
+                "minutes": 7
+              },
+              {
+                "text": "Simulate one month of failures and repairs",
+                "minutes": 5
+              },
+              {
+                "text": "Estimate and standard error at three sample sizes",
+                "minutes": 6
+              },
+              {
+                "text": "Error bars beside the analytic value: one plot",
+                "minutes": 4
+              },
+              {
+                "text": "The error against the sample size: the square-root law",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Plot the estimates of 500 repeated runs and compare their spread with the error bar"
+          }
+        },
+        {
+          "title": "Probability inside models",
+          "summary": "Where probability sits inside a model: the loss that training lowers and the draw that generates a token",
+          "outcomes": [
+            "Compute a cross-entropy by hand",
+            "Compare sets of predicted probabilities by their cross-entropy",
+            "Sample from a distribution at two temperatures with a seed and compare the frequencies"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "4.4",
+            "title": "Cross-entropy and sampling at two temperatures",
+            "minutes": 25,
+            "summary": "Compute the cross-entropy of three predictions by hand, compute it for three sets of predicted fault probabilities, then turn a given set of next-token scores into probabilities at two temperatures and sample tokens from each with a seed.",
+            "href": "D4_4_cross_entropy_sampling.ipynb",
+            "steps": [
+              {
+                "text": "By hand: three cross-entropies, and a softmax at two temperatures",
+                "minutes": 7
+              },
+              {
+                "text": "Cross-entropy as a function",
+                "minutes": 4
+              },
+              {
+                "text": "Three sets of predictions: which is best, and why",
+                "minutes": 5
+              },
+              {
+                "text": "Softmax with a temperature",
+                "minutes": 4
+              },
+              {
+                "text": "Sample 1,000 tokens at two temperatures and compare",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Find the temperature at which the top token is drawn half the time"
+          }
+        }
+      ],
+      "subtitle": "Counting what can happen, and simulating it with a seed when the counting gets hard"
+    },
+    {
+      "id": "capstone",
+      "kind": "capstone",
+      "title": "Capstone: a second plant and the oral check",
+      "deck": "slides/capstone.html",
+      "subtitle": "Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check"
+    }
+  ],
+  "capstone": {
+    "summary": "A short analysis of a second synthetic plant: principal components of its sensors, a gradient-descent fit of its energy curve and a simulated alarm-rate estimate with its error, submitted as a notebook in a public repository and defended in a ten-minute oral check in which the participant reworks one step with new numbers",
+    "submission": "A link to a public GitHub repository with the notebook on Al-Sadaf (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.",
+    "talk_minutes": 10,
+    "rubric": [
+      {
+        "criterion": "Correctness",
+        "weight": 35
+      },
+      {
+        "criterion": "Hand checks",
+        "weight": 20
+      },
+      {
+        "criterion": "Interpretation",
+        "weight": 25
+      },
+      {
+        "criterion": "Reproducibility",
+        "weight": 20
+      }
+    ]
+  },
+  "labs": {
+    "kind": "notebooks",
+    "base": "labs/"
+  },
+  "tools": [
+    {
+      "slot": "Array computing and automatic differentiation",
+      "examples": [
+        "NumPy with SciPy",
+        "JAX",
+        "PyTorch"
+      ]
+    },
+    {
+      "slot": "Notebook environment",
+      "examples": [
+        "JupyterLab",
+        "marimo",
+        "a free hosted notebook service"
+      ]
+    },
+    {
+      "slot": "Symbolic algebra for checking",
+      "examples": [
+        "SymPy",
+        "Maxima"
+      ]
+    },
+    {
+      "slot": "Plotting",
+      "examples": [
+        "Matplotlib",
+        "Plotly"
+      ]
+    },
+    {
+      "slot": "Problem-set checking",
+      "examples": [
+        "nbgrader",
+        "pytest"
+      ]
+    },
+    {
+      "slot": "Hint-only tutor",
+      "examples": [
+        "an open-weight model behind a tutor instruction",
+        "an approved assistant with a tutor instruction"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "group": "National references",
+      "items": [
+        {
+          "title": "Academic Programs Standards Framework (SDAIA)",
+          "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Academic-Programs-Standards-Framework-Q3.pdf"
+        },
+        {
+          "title": "AI Ethics Principles (SDAIA)",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Libraries used in the labs",
+      "items": [
+        {
+          "title": "NumPy: broadcasting",
+          "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+        },
+        {
+          "title": "NumPy: linear algebra (numpy.linalg)",
+          "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"
+        },
+        {
+          "title": "NumPy: random generators and seeds",
+          "url": "https://numpy.org/doc/stable/reference/random/generator.html"
+        },
+        {
+          "title": "JAX: automatic differentiation",
+          "url": "https://docs.jax.dev/en/latest/automatic-differentiation.html"
+        },
+        {
+          "title": "SymPy: calculus",
+          "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/calculus.html"
+        },
+        {
+          "title": "pytest: getting started",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html"
+        }
+      ]
+    },
+    {
+      "group": "The embedding model behind lab 2.4",
+      "items": [
+        {
+          "title": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (model card, Apache 2.0)",
+          "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        },
+        {
+          "title": "FastEmbed (the library the trainer's tool uses to compute the supplied embeddings)",
+          "url": "https://qdrant.github.io/fastembed/"
+        }
+      ]
+    },
+    {
+      "group": "Further reading",
+      "items": [
+        {
+          "title": "Deisenroth, Faisal and Ong: Mathematics for Machine Learning (free book)",
+          "url": "https://mml-book.github.io/"
+        },
+        {
+          "title": "Goldberg (1991): What every computer scientist should know about floating-point arithmetic",
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+        }
+      ]
+    }
+  ]
+}

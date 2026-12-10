@@ -1,0 +1,20 @@
+{
+  "context": "The bearing on pump P22 is",
+  "tokens": [
+    "worn",
+    "hot",
+    "noisy",
+    "new",
+    "fine",
+    "blue"
+  ],
+  "scores": [
+    3.0,
+    2.2,
+    1.8,
+    0.5,
+    0.2,
+    -2.0
+  ],
+  "note": "Scores (logits) written by hand for the lab; no model produced them."
+}
