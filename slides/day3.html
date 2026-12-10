@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Gradients · Mathematics for Machine Learning: Vectors, Gradients and Probability</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day3.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Mathematics for Machine Learning: Vectors, Gradients and Probability" data-track="foundations" data-day="Day 3">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Mathematics for Machine Learning: Vectors, Gradients and Probability</div>
+  <h1>Gradients</h1>
+  <p class="lead mt">Day 3: How a model finds its parameters: slopes, the chain rule and many small steps downhill</p>
+  <div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>FN-103</span></div>
+  <aside class="notes"><p>Yesterday a formula gave the best line in one step. Most models have no such formula. Today's question: how do you find good parameters when all you can do is try some, measure the error and ask which way is down? That is how every neural network is trained, and it fits on a sheet of paper.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Gradients</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Derivatives as local slopes</b><small>The derivative as the slope at a point, partial derivatives, and what a computer can measure of them</small></div></div><div class="item"><div><b>Session 2 · The chain rule on a graph</b><small>A computation drawn as a graph, and the chain rule applied to it from the end back to the start</small></div></div><div class="item"><div><b>Session 3 · Gradient descent</b><small>Repeat a small step against the gradient; the step size decides whether it crawls, converges or blows up</small></div></div><div class="item"><div><b>Session 4 · Penalties and their effect</b><small>A penalty on the size of the coefficients, what it buys and costs, and the shape of the loss it leaves</small></div></div></div>
+  <aside class="notes"><p>Slope, slope of a chain, walking along the slope, and a pull on the walk. One model all day: energy = a + b × flow squared, the curve that lab 2.1 found the line could not follow.</p></aside>
+</section>
+
+<section class="slide" id="review-day2" data-lo="LO2" data-label="Review" data-n="3">
+  <div class="kicker">Review of Day 2</div>
+  <h2>What did the fit leave over?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="review-day2-q1">
+    <p class="lead">The junior analyst fitted a straight line of energy against flow by least squares. The residuals average +0.76 at low flow, -1.59 in the middle and +0.83 at high flow. What should she do next?</p>
+    <div class="opts">
+      <div class="opt" data-why="Thinks a pattern means the solver failed: the line is the correct least-squares line" data-k="A">Rerun the fit, because the solver made an error</div>
+      <div class="opt" data-why="Treats the pattern as a few bad days: it runs through all 90 days" data-k="B">Remove the days with the largest residuals</div>
+      <div class="opt" data-ok data-k="C">Change the model, because the data bend and a line cannot</div>
+      <div class="opt" data-why="Assumes least-squares residuals must be patternless once they sum to zero" data-k="D">Nothing, because the residuals sum to zero</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Residuals that are positive at both ends and negative in the middle are the signature of a curve fitted with a line.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Today's model is the changed one: a + b q².</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Derivatives as local slopes</h1>
+  <ul class="bullets outcomes"><li>Compute a derivative by hand and by finite differences</li><li>Explain why the step can be too large and too small</li><li>Compute the two partial derivatives of a two-parameter model</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="slope-of-curve" data-lo="LO3" data-label="Slope of a curve" data-n="5" data-session="1">
+  <div class="kicker">From a line to a curve</div>
+  <h2>A line has one slope; a curve has a slope at every point</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Yesterday's line: about 7 MWh per thousand cubic metres, everywhere.</li>
+      <li>The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.</li>
+      <li>The <b>derivative</b> E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.</li>
+    </ul>
+    <table class="t">
+      <tr><th class="num">flow q</th><th class="num">slope E'(q) = 0.7 q</th></tr>
+      <tr><td class="num">6</td><td class="num">4.2</td></tr>
+      <tr><td class="num">10</td><td class="num">7.0</td></tr>
+      <tr><td class="num">14</td><td class="num">9.8</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The slope of yesterday's line, 6.95, is close to the curve's slope in the middle of the data, 7.0 at q = 10: the line was an average of the slopes. For the plant manager: an extra thousand cubic metres costs 4.2 MWh on a quiet day and 9.8 on a busy one. Units of thousand cubic metres a day and MWh a day.</p></aside>
+</section>
+
+<section class="slide" id="three-rules" data-lo="LO3" data-label="Three rules" data-n="6" data-session="1">
+  <div class="kicker">All the calculus this course needs</div>
+  <h2>Three rules differentiate every model of this week</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Powers</h4><p class="small mb0">The derivative of q² is 2q. Of q it is 1. Of a constant, 0.</p></div>
+    <div class="card c-cyan"><h4>Sums and factors</h4><p class="small mb0">Differentiate term by term; a constant factor stays. So 2 + 1.5 q² gives 3q.</p></div>
+    <div class="card c-coral"><h4>Chains</h4><p class="small mb0">A function of a function: multiply the slopes. Session 2.</p></div>
+  </div>
+  <div class="callout tip mt"><b>By hand in lab 3.1.</b> E(q) = 2 + 1.5 q², so E'(q) = 3q and E'(3) = 9.</div>
+  <aside class="notes"><p>Do not prove the power rule. If someone asks why, compute ((q + h)² - q²) / h = 2q + h on the board and let h go to zero: that is also the forward difference of the next slide.</p></aside>
+</section>
+
+<section class="slide" id="finite-difference" data-lo="LO3" data-label="Finite differences" data-n="7" data-session="1">
+  <div class="kicker">How a computer measures a slope</div>
+  <h2>A finite difference estimates the slope from two nearby points</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">f, q, h</span>):
+    <span class="hljs-keyword">return</span> (f(q + h) - f(q)) / h
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">central</span>(<span class="hljs-params">f, q, h</span>):
+    <span class="hljs-keyword">return</span> (f(q + h) - f(q - h)) / (<span class="hljs-number">2</span> * h)</code></pre>
+    <table class="t">
+      <tr><th>E(q) = 2 + 1.5 q² at q = 3</th><th class="num">estimate</th><th class="num">error</th></tr>
+      <tr><td>forward, h = 1</td><td class="num">10.5</td><td class="num">1.5</td></tr>
+      <tr><td>forward, h = 0.1</td><td class="num">9.15</td><td class="num">0.15</td></tr>
+      <tr><td>exact</td><td class="num">9</td><td class="num">0</td></tr>
+    </table>
+  </div>
+  <p class="small mt">Ten times smaller step, ten times smaller error. It needs no formula for the derivative: only the function.</p>
+  <aside class="notes"><p>The hand answers of lab 3.1, step 1: hide during that step. The obvious next question, "so make h as small as you can?", is the next slide.</p></aside>
+</section>
+
+<section class="slide" id="two-errors" data-lo="LO3" data-label="Two errors" data-n="8" data-session="1">
+  <div class="kicker">Lab 3.1, steps 3 and 4</div>
+  <h2>The step can be too large and too small</h2>
+  <div class="cols cols-32">
+    <div class="figure">
+<!--FIG:fd_error-->
+<svg viewBox="0 0 720 400" role="img" aria-label="Error of forward and central finite differences against the step size, on logarithmic axes: each falls, reaches a minimum and rises again">
+<rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
+<line x1="133.8" x2="133.8" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="133.8" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-12</text>
+<line x1="232.3" x2="232.3" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="232.3" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-10</text>
+<line x1="330.8" x2="330.8" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="330.8" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-8</text>
+<line x1="429.2" x2="429.2" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="429.2" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-6</text>
+<line x1="527.7" x2="527.7" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="527.7" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-4</text>
+<line x1="626.2" x2="626.2" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="626.2" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-2</text>
+<line x1="60" x2="700" y1="310.9" y2="310.9" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="315.9" text-anchor="end" font-size="14" fill="var(--muted)">1e-12</text>
+<line x1="60" x2="700" y1="237.1" y2="237.1" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="242.1" text-anchor="end" font-size="14" fill="var(--muted)">1e-9</text>
+<line x1="60" x2="700" y1="163.4" y2="163.4" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="168.4" text-anchor="end" font-size="14" fill="var(--muted)">1e-6</text>
+<line x1="60" x2="700" y1="89.7" y2="89.7" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="94.7" text-anchor="end" font-size="14" fill="var(--muted)">1e-3</text>
+<line x1="60" x2="700" y1="16.0" y2="16.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="21.0" text-anchor="end" font-size="14" fill="var(--muted)">1e0</text>
+<polyline points="675.4,51.8 626.2,76.3 576.9,100.9 527.7,125.5 478.5,150.1 429.2,174.8 380.0,193.4 330.8,169.3 281.5,151.8 232.3,133.1 183.1,98.4 133.8,88.2 84.6,51.3" fill="none" stroke="var(--coral)" stroke-width="3"/>
+<circle cx="675.4" cy="51.8" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="626.2" cy="76.3" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="576.9" cy="100.9" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="527.7" cy="125.5" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="478.5" cy="150.1" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="429.2" cy="174.8" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="380.0" cy="193.4" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="330.8" cy="169.3" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="281.5" cy="151.8" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="232.3" cy="133.1" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="183.1" cy="98.4" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="133.8" cy="88.2" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<circle cx="84.6" cy="51.3" r="4.5" fill="var(--coral)" fill-opacity="0.8"/>
+<polyline points="675.4,344.5 626.2,348.9 576.9,302.9 527.7,281.1 478.5,251.3 429.2,223.9 380.0,193.4 330.8,169.3 281.5,169.3 232.3,133.1 183.1,98.4 133.8,88.2 84.6,51.3" fill="none" stroke="var(--teal)" stroke-width="3"/>
+<rect x="670.9" y="340.0" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="621.7" y="344.4" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="572.4" y="298.4" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="523.2" y="276.6" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="474.0" y="246.8" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="424.7" y="219.4" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="375.5" y="188.9" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="326.3" y="164.8" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="277.0" y="164.8" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="227.8" y="128.6" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="178.6" y="93.9" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="129.3" y="83.7" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<rect x="80.1" y="46.8" width="9.0" height="9.0" fill="var(--teal)" fill-opacity="0.8"/>
+<text x="576.9" y="88.9" text-anchor="start" font-size="15" fill="var(--coral)">forward</text>
+<text x="576.9" y="324.9" text-anchor="start" font-size="15" fill="var(--teal)">central</text>
+</svg>
+<!--/FIG:fd_error-->
+      <div class="caption">Error of the estimate of E'(10) against the step h. Both axes are logarithmic.</div>
+    </div>
+    <ul class="bullets">
+      <li><b>Too large</b>: the curve bends inside the step. Truncation error, shrinks with h.</li>
+      <li><b>Too small</b>: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise divided by a tiny h.</li>
+      <li>Forward: best near h = 1e-8, error 6e-7.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The forward errors of the lab at h = 1e-1, 1e-3, 1e-5, 1e-8, 1e-11 are 3.5e-2, 3.5e-4, 3.5e-6, 5.8e-7, 4.4e-4. The figure has more steps than the lab's five so the V shows. The central difference on this parabola is exact up to rounding, which is why its line only rises: on a cubic it shows a V too, with errors 0.010 against 0.610 for the forward one at h = 0.1. This is Day 2's floating-point slide at work.</p></aside>
+</section>
+
+<section class="slide" id="partial-derivative" data-lo="LO3" data-label="Partial derivatives" data-n="9" data-session="1">
+  <div class="kicker">More than one input</div>
+  <h2>A partial derivative moves one input and holds the others still</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The <b>loss</b> of the model is the mean squared residual over the 90 days: L(a, b).</li>
+      <li>It has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.</li>
+      <li>Stacked into a vector they are the <b>gradient</b>. It points in the direction in which the loss rises fastest.</li>
+    </ul>
+    <table class="t">
+      <tr><th>At a = 10, b = 0.30</th><th class="num">value</th></tr>
+      <tr><td>loss</td><td class="num">89.26</td></tr>
+      <tr><td>∂L/∂a</td><td class="num">-18.22</td></tr>
+      <tr><td>∂L/∂b</td><td class="num">-2,083</td></tr>
+    </table>
+  </div>
+  <div class="callout note mt"><b>Read the signs.</b> Both are negative: raising a or b lowers the loss from here.</div>
+  <aside class="notes"><p>Lab 3.1, step 5, by central differences and by formula. The two numbers differ by a factor of a hundred because b is multiplied by q squared, near 100, before it reaches the loss. That imbalance returns in session 3 as the reason to scale the input.</p></aside>
+</section>
+
+<section class="slide" id="what-is-varied" data-lo="LO3" data-label="What is varied" data-n="10" data-session="1">
+  <div class="kicker">A change of question</div>
+  <h2>To fit a model, differentiate the loss with respect to the parameters</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The engineer's derivative</h4><p class="small mb0">E'(q): how energy changes with <b>flow</b>. The parameters a and b are fixed; the flow moves.</p></div>
+    <div class="card c-coral"><h4>The learner's derivative</h4><p class="small mb0">∂L/∂a, ∂L/∂b: how the <b>error</b> changes with the parameters. The data are fixed; a and b move.</p></div>
+  </div>
+  <p class="small mt">Same rules, different question. From here to the end of the day, the data stay still and the parameters move.</p>
+  <aside class="notes"><p>This switch confuses beginners more than any formula does. Say it twice. In training, the data are constants and the parameters are the variables.</p></aside>
+</section>
+
+<section class="slide" id="check-step-size" data-lo="LO3" data-n="11" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why did the smaller step do worse?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-step-size-q1">
+    <p class="lead">The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 7.0004 with h = 1e-11. Why is the smaller step worse?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">The two function values agree in nearly all their digits, so their difference is mostly rounding</div>
+      <div class="opt" data-why="Applies the truncation argument in the wrong direction: the bend inside the step shrinks with h" data-k="B">The curve bends more inside a smaller step</div>
+      <div class="opt" data-why="Blames the formula: the forward difference is correct for any positive h in exact arithmetic" data-k="C">The forward difference is only valid for steps above 1e-8</div>
+      <div class="opt" data-why="Thinks a float cannot hold 1e-11: it can, and far smaller numbers too" data-k="D">The step is too small to be stored as a float</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A float has about 16 digits. Subtracting two nearly equal values keeps only the last few, and dividing by 1e-11 magnifies that noise.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. The numbers are the lab's. Option D is worth a sentence: 1e-11 is stored without trouble; the trouble is 10.00000000001 squared, where the step uses up the last digits.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-1" data-auto="lab" data-lab="3.1" data-label="Lab 3.1" data-n="12" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.1 · 25 min</div><h2>Analytic against finite-difference derivatives</h2><p class="lead small">Differentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate.</p><a class="nb" href="../labs/D3_1_finite_differences.ipynb">D3_1_finite_differences.ipynb</a></div><ul class="checklist"><li>By hand: the derivative at one point and two forward differences <span class="min">6 min</span></li><li>The analytic derivative and a forward difference in code <span class="min">5 min</span></li><li>Five step sizes: the error table <span class="min">6 min</span></li><li>The central difference, and why it is better <span class="min">5 min</span></li><li>Partial derivatives of the loss by finite differences <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Check your hand derivative with a symbolic algebra system</li></ul></div>
+  <aside class="notes"><p>Step 1 on paper, assistants off; hide the finite-difference slide. Typical problems: writing the error without abs; dividing the central difference by h in place of 2h. The table of step 3 differs in its last digits from machine to machine; the shape does not. The stretch uses a symbolic algebra library to confirm the hand derivative.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="13">
+  <div class="kicker">Session 2</div>
+  <h1>The chain rule on a graph</h1>
+  <ul class="bullets outcomes"><li>Draw a computation as a graph and run it forward</li><li>Trace one backward pass by hand</li><li>Check a hand gradient against finite differences and automatic differentiation</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="computation-as-graph" data-lo="LO3" data-label="A graph" data-n="14" data-session="2">
+  <div class="kicker">One day of the model, step by step</div>
+  <h2>A loss is a chain of small steps, drawn as a graph</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>u = q²</b>square the flow</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>v = b × u</b>the part that grows</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>p = a + v</b>predicted energy</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>r = p - E</b>the residual</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>L = r²</b>the loss</div>
+  </div>
+  <ul class="bullets mt">
+    <li>The <b>leaves</b> are what goes in: the data q and E, the parameters a and b.</li>
+    <li>Every box is one operation you can differentiate with the three rules.</li>
+  </ul>
+  <aside class="notes"><p>Draw it on the board with the leaves a and b entering from above at their boxes: the participants draw the same graph in lab 3.2, and that drawing is the evidence of the third outcome. Nothing here is new mathematics; it is the model written one operation per line.</p></aside>
+</section>
+
+<section class="slide" id="forward-pass" data-lo="LO3" data-label="Forward" data-n="15" data-session="2">
+  <div class="kicker">Forward</div>
+  <h2>The forward pass computes each box from the ones before it</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>u = 9</b>3²</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>v = 13.5</b>1.5 × 9</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>p = 15.5</b>2 + 13.5</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>r = -4.5</b>15.5 - 20</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>L = 20.25</b>(-4.5)²</div>
+  </div>
+  <p class="small mt">One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The model predicts 15.5 where 20 was measured.</p>
+  <aside class="notes"><p>These are hand answers of lab 3.2, step 1: hide this slide and the next during that step. Keep every intermediate value: the backward pass needs them.</p></aside>
+</section>
+
+<section class="slide" id="chain-rule" data-lo="LO3" data-label="The chain rule" data-n="16" data-session="2">
+  <div class="kicker">The rule</div>
+  <h2>Along a chain, slopes multiply</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.</li>
+      <li>Each box knows only its <b>local slope</b>: how its output moves with each input.</li>
+      <li>The slope of the loss with respect to anything is the product of the local slopes on the path to it.</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Box</th><th>Local slopes</th></tr>
+      <tr><td>L = r²</td><td>dL/dr = 2r</td></tr>
+      <tr><td>r = p - E</td><td>dr/dp = 1</td></tr>
+      <tr><td>p = a + v</td><td>dp/da = 1, dp/dv = 1</td></tr>
+      <tr><td>v = b × u</td><td>dv/db = u, dv/du = b</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Gears make a good picture: if one gear turns twice for each turn of the next, and that one three times for the next, the first turns six times for the last. The table is given in the lab; the work is applying it.</p></aside>
+</section>
+
+<section class="slide" id="backward-pass" data-lo="LO3" data-label="Backward" data-n="17" data-session="2">
+  <div class="kicker">Backward</div>
+  <h2>The backward pass starts at the loss and multiplies its way to the leaves</h2>
+  <div class="flow">
+    <div class="step c-coral"><b>dL/dL = 1</b>start</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>dL/dr = -9</b>1 × 2r</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>dL/dp = -9</b>-9 × 1</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>dL/dv = -9</b>-9 × 1</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>dL/db = -81</b>-9 × u</div>
+  </div>
+  <ul class="bullets mt">
+    <li>At the box p = a + v the value -9 also goes to the leaf a: <b>dL/da = -9</b>.</li>
+    <li>b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.</li>
+  </ul>
+  <aside class="notes"><p>Walk it on the board's graph, writing each value next to its arrow. Both gradients are negative: the model predicts too little, so raising either parameter helps. The finite-difference check of the lab gives -9.0000 and -81.0000.</p></aside>
+</section>
+
+<section class="slide" id="tape" data-lo="LO3" data-label="A tape" data-n="18" data-session="2">
+  <div class="kicker">Lab 3.2, step 3</div>
+  <h2>The bookkeeping is mechanical, so a program does it</h2>
+  <div class="cols cols-2">
+    <pre class="code s"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">__mul__</span>(<span class="hljs-params">self, other</span>):
+    <span class="hljs-keyword">return</span> Var(<span class="hljs-variable language_">self</span>.value * other.value,
+               [(<span class="hljs-variable language_">self</span>, other.value), (other, <span class="hljs-variable language_">self</span>.value)])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">backward</span>(<span class="hljs-params">self</span>):
+    ...
+    <span class="hljs-keyword">for</span> node <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(order):
+        <span class="hljs-keyword">for</span> parent, slope <span class="hljs-keyword">in</span> node.inputs:
+            parent.grad += node.grad * slope</code></pre>
+    <ul class="bullets">
+      <li>Each value remembers its inputs and the local slope to each.</li>
+      <li><code>backward</code> walks from the loss to the leaves and multiplies: your arrows.</li>
+      <li>About 30 lines. You write the rule for × and for the square.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The += matters: a value used in two places collects a contribution from each path, which the stretch shows with two days. The tape returns L = 20.25, dL/da = -9, dL/db = -81 and, without being asked, dL/dq = -81.</p></aside>
+</section>
+
+<section class="slide" id="autodiff" data-lo="LO3" data-label="Automatic differentiation" data-n="19" data-session="2">
+  <div class="kicker">The chain rule in code</div>
+  <h2>Automatic differentiation gives every gradient in one backward walk</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python"><span class="hljs-keyword">import</span> jax, jax.numpy <span class="hljs-keyword">as</span> jnp
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">model_loss</span>(<span class="hljs-params">w</span>):
+    <span class="hljs-keyword">return</span> (w[<span class="hljs-number">0</span>] + w[<span class="hljs-number">1</span>] * <span class="hljs-number">3.0</span> ** <span class="hljs-number">2</span> - <span class="hljs-number">20.0</span>) ** <span class="hljs-number">2</span>
+
+jax.grad(model_loss)(jnp.array([<span class="hljs-number">2.0</span>, <span class="hljs-number">1.5</span>]))
+<span class="hljs-comment"># [ -9. -81.]</span></code></pre>
+    <table class="t">
+      <tr><th>Route</th><th class="num">dL/da</th><th class="num">dL/db</th></tr>
+      <tr><td>by hand</td><td class="num">-9</td><td class="num">-81</td></tr>
+      <tr><td>finite differences</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
+      <tr><td>your tape</td><td class="num">-9.0</td><td class="num">-81.0</td></tr>
+      <tr><td>a library</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
+    </table>
+  </div>
+  <div class="callout tip mt"><b>Why it matters.</b> Finite differences cost two loss evaluations per parameter. One backward walk serves a million parameters. Training neural networks rests on it, under the name backpropagation.</div>
+  <aside class="notes"><p>JAX is one such library, PyTorch another; they are interchangeable for this purpose. Library floats are 32-bit by default: about seven digits, so compare with a tolerance. Sources: the JAX guide to automatic differentiation, on the course page.</p></aside>
+</section>
+
+<section class="slide" id="check-chain" data-lo="LO3" data-n="20" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What goes back along the arrow?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3" data-id="check-chain-q1">
+    <p class="lead">On another day the forward pass gives u = 16 and r = -4, with the same graph. What is dL/db?</p>
+    <div class="opts">
+      <div class="opt" data-why="Stops at the residual: this is dL/dr = 2r, before the path through v = b × u" data-k="A">-8</div>
+      <div class="opt" data-why="Multiplies r by u and forgets the factor 2 from the square" data-k="B">-64</div>
+      <div class="opt" data-why="Uses b in place of u as the local slope of v with respect to b" data-k="C">-12</div>
+      <div class="opt" data-ok data-k="D">-128</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> dL/dr = 2r = -8 travels unchanged through r = p - E and p = a + v, then is multiplied by the local slope dv/db = u = 16.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. This is day two of the stretch (q = 4, E = 30, same a and b): r = 2 + 24 - 30 = -4. Ask for dL/da as a follow-up: -8.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-2" data-auto="lab" data-lab="3.2" data-label="Lab 3.2" data-n="21" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.2 · 25 min</div><h2>One backward pass by hand</h2><p class="lead small">Draw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library.</p><a class="nb" href="../labs/D3_2_backward_pass.ipynb">D3_2_backward_pass.ipynb</a></div><ul class="checklist"><li>By hand: draw the graph, forward values, then every partial derivative <span class="min">9 min</span></li><li>Check the two gradients with finite differences <span class="min">4 min</span></li><li>Complete a small tape: the backward rule of two operations <span class="min">7 min</span></li><li>The same gradient from an automatic differentiation library <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Add a second day to the loss and trace how the gradients add</li></ul></div>
+  <aside class="notes"><p>Step 1 is nine minutes on paper, assistants off, and the drawing is assessed evidence: ask participants to keep or photograph it. Hide the forward and backward slides. Typical problems: forgetting that dL/dp also flows to a; in the tape, returning the product's value as the local slope. The library step needs the automatic differentiation library, which Colab has and the local environment installs.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="22">
+  <div class="kicker">Session 3</div>
+  <h1>Gradient descent</h1>
+  <ul class="bullets outcomes"><li>Carry out gradient descent steps by hand</li><li>Implement gradient descent for a two-parameter model</li><li>Identify a step size that is too small or too large from the loss curve</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="downhill" data-lo="LO4" data-label="Downhill" data-n="23" data-session="3">
+  <div class="kicker">The idea</div>
+  <h2>The gradient points uphill, so step the other way</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Picture the loss as a landscape over the parameters. You stand somewhere on it, in fog.</li>
+      <li>The gradient tells you which way is up, where you stand.</li>
+      <li>Take a small step the opposite way. Measure the gradient again. Repeat.</li>
+    </ul>
+    <pre class="code l"><code class="language-python"><span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(steps):
+    w = w - rate * gradient(w)</code></pre>
+  </div>
+  <div class="callout tip mt"><b>That is the whole algorithm.</b> The number <code>rate</code> is the step size, called the learning rate.</div>
+  <aside class="notes"><p>Two lines of code. Everything else in training a model is about making those two lines work: where to start, how big a step, when to stop.</p></aside>
+</section>
+
+<section class="slide" id="one-parameter" data-lo="LO4" data-label="By hand" data-n="24" data-session="3">
+  <div class="kicker">By hand</div>
+  <h2>On L(w) = (w - 3)², each step multiplies the distance to 3 by 1 - 2 × rate</h2>
+  <table class="t">
+    <tr><th>Step size</th><th class="num">start</th><th class="num">after 1 step</th><th class="num">after 2 steps</th><th>factor</th></tr>
+    <tr><td>0.1</td><td class="num">0</td><td class="num">0.6</td><td class="num">1.08</td><td>0.8: steady</td></tr>
+    <tr><td>0.5</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td>0: there in one step</td></tr>
+    <tr><td>1.1</td><td class="num">0</td><td class="num">6.6</td><td class="num">-1.32</td><td>-1.2: overshoots, farther each time</td></tr>
+  </table>
+  <p class="small mt">The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.</p>
+  <aside class="notes"><p>Hand answers of lab 3.3, step 1: hide during that step. With rate 1.1 the distance to 3 goes 3, 3.6, 4.32: it grows by a fifth each step and changes side. Above rate 1 this loss diverges; the limit depends on how curved the loss is, which nobody knows in advance for a real model.</p></aside>
+</section>
+
+<section class="slide" id="scale-the-input" data-lo="LO4" data-label="Scale the input" data-n="25" data-session="3">
+  <div class="kicker">Before descending</div>
+  <h2>Scale the input, or the valley is too narrow to walk</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Raw q² runs from 30 to 210. The loss is then a hundred times steeper along b than along a.</li>
+      <li>A rate small enough for the steep side crawls along the flat one.</li>
+      <li>Scaled to mean 0 and spread 1, both directions are equally steep.</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Input</th><th class="num">rate</th><th class="num">steps</th><th class="num">loss</th></tr>
+      <tr><td>raw q²</td><td class="num">0.3</td><td class="num">5</td><td class="num">1.7e42</td></tr>
+      <tr><td>raw q²</td><td class="num">0.00005</td><td class="num">200,000</td><td class="num">1.556</td></tr>
+      <tr class="hl"><td>scaled</td><td class="num">0.3</td><td class="num">10</td><td class="num">1.468</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The stretch of lab 3.3. With raw inputs, 200,000 steps still have not reached the floor of 1.468. This is Day 1's scaling matrix and Day 2's condition number in a third costume: badly scaled inputs make every method struggle.</p></aside>
+</section>
+
+<section class="slide" id="three-curves" data-lo="LO4" data-label="Three loss curves" data-n="26" data-session="3">
+  <div class="kicker">Lab 3.3, step 4</div>
+  <h2>Three learning rates draw three shapes of loss curve</h2>
+  <div class="cols cols-32">
+    <div class="figure">
+<!--FIG:loss_curves-->
+<svg viewBox="0 0 720 400" role="img" aria-label="Loss against step for three learning rates, on a logarithmic axis: 0.005 falls slowly, 0.3 falls to the floor within ten steps, 1.05 rises without limit">
+<rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
+<line x1="60.0" x2="60.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="60.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">0</text>
+<line x1="273.3" x2="273.3" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="273.3" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">20</text>
+<line x1="486.7" x2="486.7" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="486.7" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">40</text>
+<line x1="700.0" x2="700.0" y1="360" y2="365" stroke="var(--muted)"/>
+<text x="700.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">60</text>
+<line x1="60" x2="700" y1="325.6" y2="325.6" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="330.6" text-anchor="end" font-size="14" fill="var(--muted)">1e0</text>
+<line x1="60" x2="700" y1="256.8" y2="256.8" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="261.8" text-anchor="end" font-size="14" fill="var(--muted)">1e1</text>
+<line x1="60" x2="700" y1="188.0" y2="188.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="193.0" text-anchor="end" font-size="14" fill="var(--muted)">1e2</text>
+<line x1="60" x2="700" y1="119.2" y2="119.2" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="124.2" text-anchor="end" font-size="14" fill="var(--muted)">1e3</text>
+<line x1="60" x2="700" y1="50.4" y2="50.4" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="52" y="55.4" text-anchor="end" font-size="14" fill="var(--muted)">1e4</text>
+<polyline points="60.0,88.9 70.7,89.5 81.3,90.1 92.0,90.7 102.7,91.3 113.3,91.9 124.0,92.5 134.7,93.1 145.3,93.7 156.0,94.3 166.7,94.9 177.3,95.5 188.0,96.1 198.7,96.7 209.3,97.3 220.0,97.9 230.7,98.5 241.3,99.1 252.0,99.7 262.7,100.3 273.3,100.9 284.0,101.5 294.7,102.1 305.3,102.7 316.0,103.3 326.7,103.9 337.3,104.5 348.0,105.1 358.7,105.7 369.3,106.3 380.0,106.9 390.7,107.5 401.3,108.1 412.0,108.7 422.7,109.3 433.3,109.9 444.0,110.5 454.7,111.1 465.3,111.7 476.0,112.3 486.7,112.9 497.3,113.5 508.0,114.1 518.7,114.7 529.3,115.3 540.0,115.9 550.7,116.5 561.3,117.1 572.0,117.7 582.7,118.3 593.3,118.9 604.0,119.5 614.7,120.1 625.3,120.7 636.0,121.3 646.7,121.9 657.3,122.5 668.0,123.1 678.7,123.7 689.3,124.3 700.0,124.9" fill="none" stroke="var(--cyan)" stroke-width="3"/>
+<text x="597.3" y="108.9" text-anchor="start" font-size="17" fill="var(--cyan)">0.005</text>
+<polyline points="60.0,88.9 70.7,143.5 81.3,197.8 92.0,249.5 102.7,290.2 113.3,308.8 124.0,313.2 134.7,314.0 145.3,314.1 156.0,314.1 166.7,314.1 177.3,314.1 188.0,314.1 198.7,314.1 209.3,314.1 220.0,314.1 230.7,314.1 241.3,314.1 252.0,314.1 262.7,314.1 273.3,314.1 284.0,314.1 294.7,314.1 305.3,314.1 316.0,314.1 326.7,314.1 337.3,314.1 348.0,314.1 358.7,314.1 369.3,314.1 380.0,314.1 390.7,314.1 401.3,314.1 412.0,314.1 422.7,314.1 433.3,314.1 444.0,314.1 454.7,314.1 465.3,314.1 476.0,314.1 486.7,314.1 497.3,314.1 508.0,314.1 518.7,314.1 529.3,314.1 540.0,314.1 550.7,314.1 561.3,314.1 572.0,314.1 582.7,314.1 593.3,314.1 604.0,314.1 614.7,314.1 625.3,314.1 636.0,314.1 646.7,314.1 657.3,314.1 668.0,314.1 678.7,314.1 689.3,314.1 700.0,314.1" fill="none" stroke="var(--teal)" stroke-width="3"/>
+<text x="298.7" y="304.1" text-anchor="start" font-size="17" fill="var(--teal)">0.3</text>
+<polyline points="60.0,88.9 70.7,83.2 81.3,77.5 92.0,71.8 102.7,66.1 113.3,60.4 124.0,54.7 134.7,49.0 145.3,43.3 156.0,37.6 166.7,31.9 177.3,26.2 188.0,20.5 198.7,14.8 209.3,14.0 220.0,14.0 230.7,14.0 241.3,14.0 252.0,14.0 262.7,14.0 273.3,14.0 284.0,14.0 294.7,14.0 305.3,14.0 316.0,14.0 326.7,14.0 337.3,14.0 348.0,14.0 358.7,14.0 369.3,14.0 380.0,14.0 390.7,14.0 401.3,14.0 412.0,14.0 422.7,14.0 433.3,14.0 444.0,14.0 454.7,14.0 465.3,14.0 476.0,14.0 486.7,14.0 497.3,14.0 508.0,14.0 518.7,14.0 529.3,14.0 540.0,14.0 550.7,14.0 561.3,14.0 572.0,14.0 582.7,14.0 593.3,14.0 604.0,14.0 614.7,14.0 625.3,14.0 636.0,14.0 646.7,14.0 657.3,14.0 668.0,14.0 678.7,14.0 689.3,14.0 700.0,14.0" fill="none" stroke="var(--coral)" stroke-width="3"/>
+<text x="128.0" y="44.7" text-anchor="start" font-size="17" fill="var(--coral)">1.05</text>
+</svg>
+<!--/FIG:loss_curves-->
+      <div class="caption">Loss against step, 60 steps, logarithmic vertical axis. Energy curve of Al-Marjan, 90 days.</div>
+    </div>
+    <table class="t small">
+      <tr><th class="num">rate</th><th class="num">step 0</th><th class="num">step 10</th><th class="num">step 59</th></tr>
+      <tr><td class="num">0.005</td><td class="num">2,760</td><td class="num">2,258</td><td class="num">844</td></tr>
+      <tr><td class="num">0.3</td><td class="num">2,760</td><td class="num">1.468</td><td class="num">1.468</td></tr>
+      <tr><td class="num">1.05</td><td class="num">2,760</td><td class="num">18,560</td><td class="num">211 million</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Solution run of lab 3.3. This slide is the fourth outcome: participants produce these curves and a reading of each. Do not read them out yet; the next slide does, after the room has tried.</p></aside>
+</section>
+
+<section class="slide" id="reading-curves" data-lo="LO4" data-label="Reading a loss curve" data-n="27" data-session="3">
+  <div class="kicker">Three shapes to recognise</div>
+  <h2>The loss curve tells you what is wrong with the step size</h2>
+  <div class="cols cols-3">
+    <div class="card c-cyan"><h4>Still sloping down</h4><p class="small mb0">Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.</p></div>
+    <div class="card c-teal"><h4>Falls, then flat</h4><p class="small mb0">Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.</p></div>
+    <div class="card c-coral"><h4>Rising</h4><p class="small mb0">Rate 1.05: every step overshoots and lands higher. Too large. Lower it first, ask questions later.</p></div>
+  </div>
+  <div class="callout warn mt"><b>The floor is not zero.</b> A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.</div>
+  <aside class="notes"><p>Plot the loss, always, before looking at anything else about a training run. A fourth shape exists, a noisy plateau, and belongs to later courses where the gradient comes from a sample of the data.</p></aside>
+</section>
+
+<section class="slide" id="same-answer" data-lo="LO4" data-label="Same answer" data-n="28" data-session="3">
+  <div class="kicker">Lab 3.3, step 5</div>
+  <h2>Descent arrives where the normal equations said it would</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">13.77 + 0.3513 q²</div><div class="lbl">fitted by gradient descent at rate 0.3, in the plant's units</div></div>
+    <div class="stat"><div class="big">14 + 0.35 q²</div><div class="lbl">what the synthetic data were made with</div></div>
+  </div>
+  <ul class="bullets mt">
+    <li>This model is linear in a and b, so Day 2's formula gives the same answer in one step.</li>
+    <li>Descent is for the models with no formula: it needs only a loss and its gradient.</li>
+  </ul>
+  <aside class="notes"><p>Gradient descent and least squares agree to six decimals in the lab. Being able to check descent against an exact answer is a luxury of small models; use it.</p></aside>
+</section>
+
+<section class="slide" id="check-loss-curve" data-lo="LO4" data-n="29" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does this curve say?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-loss-curve-q1">
+    <p class="lead">The junior analyst fits the energy curve of another plant. The loss at steps 0, 20, 40 and 60 reads 3,100, 2,400, 1,900 and 1,500, and she knows the floor is near 2. What should she try first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads a falling loss as a diverging one: the loss never rose" data-k="A">A smaller learning rate, because the run is unstable</div>
+      <div class="opt" data-ok data-k="B">A larger learning rate, because the loss is falling slowly and steadily</div>
+      <div class="opt" data-why="Accepts the last value as the result while the curve is still sloping down, far above the floor" data-k="C">Nothing, because the loss is falling</div>
+      <div class="opt" data-why="Blames the model for a slow optimiser: the floor near 2 says the model can fit" data-k="D">A different model, because 1,500 is a poor fit</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A curve that falls steadily without flattening, far above the known floor, is the signature of a step size that is too small.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. More steps would also work, at a cost. If someone says "larger, but how much larger?": multiply by three or ten and watch the curve; the answer is found by trying.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-3" data-auto="lab" data-lab="3.3" data-label="Lab 3.3" data-n="30" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.3 · 25 min</div><h2>Three learning rates, three loss curves</h2><p class="lead small">Take gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows.</p><a class="nb" href="../labs/D3_3_gradient_descent.ipynb">D3_3_gradient_descent.ipynb</a></div><ul class="checklist"><li>By hand: two steps at each of three step sizes <span class="min">6 min</span></li><li>The loss and its gradient for the energy curve <span class="min">5 min</span></li><li>The descent loop <span class="min">5 min</span></li><li>Three learning rates: plot and read each loss curve <span class="min">6 min</span></li><li>Compare with the least-squares answer <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Skip the scaling of the input and find a learning rate that still works</li></ul></div>
+  <aside class="notes"><p>Step 1 on paper; hide the by-hand slide. Typical problems: appending the loss after the update, which shifts the curve by one step; forgetting the factor 2 in the gradient, which the finite-difference check catches. Overflow warnings at rate 1.05 are the lesson, not a bug. The lab loads daily.csv and needs nothing from labs 3.1 or 3.2.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="31">
+  <div class="kicker">Session 4</div>
+  <h1>Penalties and their effect</h1>
+  <ul class="bullets outcomes"><li>Explain what a penalty on coefficient size does to a fit</li><li>Add a penalty to a loss and to its gradient</li><li>Measure the effect of the penalty on the fit and on the coefficients</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="penalty-idea" data-lo="LO4" data-label="A penalty" data-n="32" data-session="4">
+  <div class="kicker">Changing what "best" means</div>
+  <h2>A penalty makes large coefficients cost something</h2>
+  <div class="cols cols-2">
+    <pre class="code l"><code class="language-text">J(w) = fit error + λ × size of w
+
+J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
+    <ul class="bullets">
+      <li>The loss now has two parts that pull against each other.</li>
+      <li>λ (lambda) sets the exchange rate: how much fit you give up for smaller coefficients.</li>
+      <li>λ = 0 is plain least squares.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The intercept is left out of the penalty: it is a level, not an effect. The squared-size penalty is called ridge regression in statistics and weight decay in neural network training.</p></aside>
+</section>
+
+<section class="slide" id="shrinkage-hand" data-lo="LO4" data-label="Shrinkage by hand" data-n="33" data-session="4">
+  <div class="kicker">By hand</div>
+  <h2>With one coefficient, the penalty shrinks 3 to 3 / (1 + λ)</h2>
+  <table class="t">
+    <tr><th class="num">λ</th><th class="num">best w</th><th class="num">fit part (w - 3)²</th></tr>
+    <tr><td class="num">0</td><td class="num">3</td><td class="num">0</td></tr>
+    <tr><td class="num">0.5</td><td class="num">2</td><td class="num">1</td></tr>
+    <tr><td class="num">2</td><td class="num">1</td><td class="num">4</td></tr>
+  </table>
+  <p class="small mt">J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 / (1 + λ).</p>
+  <div class="callout note mt"><b>The trade, in one table.</b> A penalty buys a smaller coefficient and pays in fit.</div>
+  <aside class="notes"><p>Hand answers of lab 3.4, step 1: hide during that step. The slope of the penalty, 2 λ w, is a pull towards zero that grows with the coefficient: that is all a penalty adds to the gradient.</p></aside>
+</section>
+
+<section class="slide" id="penalty-on-meters" data-lo="LO4" data-label="The two meters again" data-n="34" data-session="4">
+  <div class="kicker">Lab 3.4, step 4</div>
+  <h2>A small penalty removes the arbitrary split and costs almost no fit</h2>
+  <table class="t">
+    <tr><th class="num">λ</th><th class="num">meter A</th><th class="num">meter B</th><th class="num">A + B</th><th class="num">fit error, MWh</th></tr>
+    <tr><td class="num">0</td><td class="num">-12.58</td><td class="num">27.42</td><td class="num">14.84</td><td class="num">2.119</td></tr>
+    <tr class="hl"><td class="num">0.01</td><td class="num">7.22</td><td class="num">7.55</td><td class="num">14.77</td><td class="num">2.135</td></tr>
+    <tr><td class="num">0.1</td><td class="num">7.05</td><td class="num">7.08</td><td class="num">14.13</td><td class="num">2.248</td></tr>
+    <tr><td class="num">1</td><td class="num">4.95</td><td class="num">4.95</td><td class="num">9.89</td><td class="num">5.388</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>λ = 0.01: the split becomes even, the sum and the fit barely move. What was removed was noise.</li>
+    <li>λ = 1: the sum itself shrinks by a third and the fit error more than doubles. Now the real effect is being shrunk.</li>
+  </ul>
+  <aside class="notes"><p>Solution run; the two meters are scaled, so the coefficients are per standard deviation of flow and differ from lab 2.2's raw units. Between the two halves of the data, meter A's coefficient moves from -30.86 to 22.07 without a penalty and from 6.77 to 7.30 with λ = 0.1.</p></aside>
+</section>
+
+<section class="slide" id="flat-valley" data-lo="LO4" data-label="A flat valley" data-n="35" data-session="4">
+  <div class="kicker">The same problem as a landscape</div>
+  <h2>Near-copies make a valley with a flat floor; a penalty tilts it</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat along that direction.</li>
+      <li>Least squares picks the lowest point of an almost level floor: wherever the noise put it. Descent crawls along it.</li>
+      <li>A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.</li>
+    </ul>
+    <div class="card c-purple"><h4>Day 2 called it</h4><p class="small mb0">A condition number of 156.6. Day 3 calls it a flat valley. One fact about the inputs, three ways to meet it.</p></div>
+  </div>
+  <aside class="notes"><p>This is why the lab's row for λ = 0 uses the exact least-squares answer and not descent: say so, or a sharp participant will ask. With any penalty of 0.01 or more, 4,000 steps reach the exact penalised minimiser to four decimals.</p></aside>
+</section>
+
+<section class="slide" id="convexity" data-lo="LO4" data-label="Convex or not" data-n="36" data-session="4">
+  <div class="kicker">One valley or several</div>
+  <h2>On a convex loss descent finds the bottom; on others, a bottom</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Convex: one valley</h4><p class="small mb0">Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.</p></div>
+    <div class="card c-coral"><h4>Not convex: several valleys</h4><p class="small mb0">f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a <b>local minimum</b>.</p></div>
+  </div>
+  <p class="small mt">Descent sees only the slope where it stands. The losses of neural networks are not convex: where you start and how you step change where you end.</p>
+  <aside class="notes"><p>Numbers from the stretch of lab 3.4. Keep it to this: one picture of two valleys, drawn on the board, and the sentence that a model's training run is one path through such a landscape. FN-105 takes it from there.</p></aside>
+</section>
+
+<section class="slide" id="choosing-lambda" data-lo="LO4" data-label="Choosing the strength" data-n="37" data-session="4">
+  <div class="kicker">A dial you must defend</div>
+  <h2>The penalty strength is a choice, and the data used to fit cannot make it</h2>
+  <ul class="bullets">
+    <li>On the data you fit, the fit error is always lowest at λ = 0: the table above says so.</li>
+    <li>The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.</li>
+    <li>Choose the λ that predicts the unseen days best, and report how you chose.</li>
+  </ul>
+  <div class="callout tip mt"><b>Carry this forward.</b> Holding data back to choose a setting is the central habit of both badge tracks.</div>
+  <aside class="notes"><p>One slide, no lab step: the entry lists penalties, not validation. It is here so that nobody leaves thinking λ is picked by taste. The two-halves step of the lab is the seed of the idea.</p></aside>
+</section>
+
+<section class="slide" id="check-penalty" data-lo="LO4" data-n="38" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>What did the penalty cost?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-penalty-q1">
+    <p class="lead">Raising λ from 0.1 to 1 moves the two coefficients from 7.05 and 7.08 to 4.95 and 4.95, and the fit error from 2.25 to 5.39 MWh. What happened?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes smaller coefficients are always the better ones: the fit error says what they cost" data-k="A">The model improved, because the coefficients are smaller and equal</div>
+      <div class="opt" data-why="Takes the rise in error for a failure of descent: it reached the exact minimiser of the penalised loss" data-k="B">Gradient descent failed to converge</div>
+      <div class="opt" data-ok data-k="C">The penalty now shrinks the real effect of flow, not only the arbitrary split</div>
+      <div class="opt" data-why="Confuses the penalty with the step size: λ changes the loss, not the size of the steps" data-k="D">The learning rate became too large</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The split was already even at λ = 0.1. Beyond that the penalty can only lower the sum, which the data support, so the fit gets worse.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The room should be able to say what λ = 0.01 removed (noise) and what λ = 1 removed (signal).</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-4" data-auto="lab" data-lab="3.4" data-label="Lab 3.4" data-n="39" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.4 · 25 min</div><h2>A penalty on coefficient size</h2><p class="lead small">Work out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths.</p><a class="nb" href="../labs/D3_4_penalty.ipynb">D3_4_penalty.ipynb</a></div><ul class="checklist"><li>By hand: the minimiser with a penalty, at two strengths <span class="min">5 min</span></li><li>The penalised loss and its gradient <span class="min">5 min</span></li><li>Fit at four penalty strengths <span class="min">6 min</span></li><li>Fit error and coefficients against the penalty: one table <span class="min">5 min</span></li><li>Fit on two halves of the data: does the swing shrink <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Run descent on a loss with two valleys from two starting points</li></ul></div>
+  <aside class="notes"><p>Step 1 on paper. Typical problems: penalising the intercept, which the finite-difference check catches; forgetting the factor 2 on the penalty's slope. The lab rebuilds the two-meter fit itself, so it needs nothing from lab 2.2. The stretch is the two-valley loss of the convexity slide.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-label="Wrap-up" data-n="40" data-session="4">
+  <div class="kicker">Day 3 in three lines</div>
+  <h2>What to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Slopes multiply</h4><p class="small mb0">The chain rule on a graph, walked backward, gives every gradient at once.</p></div>
+    <div class="card c-cyan"><h4>Read the loss curve</h4><p class="small mb0">Still falling, flat at a floor, or rising: the step size is too small, good, or too large.</p></div>
+    <div class="card c-coral"><h4>Check every gradient</h4><p class="small mb0">A central difference is slow and nearly always right. Use it to check the fast way.</p></div>
+  </div>
+  <aside class="notes"><p>Collect or photograph the hand-drawn graphs of lab 3.2: they are the evidence of the third outcome, with the finite-difference check beside them.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="41" data-session="4">
+  <div class="kicker">Tomorrow</div>
+  <h1>Day 4 · Probability and simulation</h1>
+  <p class="lead">An alarm that catches 95% of faults, and is wrong four times in five when it goes off. Then: how to check any calculation by letting the computer roll the dice.</p>
+  <ul class="bullets">
+    <li>Bring paper, once more.</li>
+    <li>The capstone is introduced at the end of the day.</li>
+  </ul>
+  <aside class="notes"><p>The teaser is tomorrow's first lab. Do not explain it; let it bother them overnight.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T14:07:49Z","version":"2027.1.0","commit":"6b858b2"},"course":{"id":"fn-103","code":"FN-103","title":"Mathematics for Machine Learning: Vectors, Gradients and Probability","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-103/","repo":"SDAIAAcademy/fn-103","home":"../index.html"},"deck":{"id":"day3","kind":"day","day":3,"label":"Day 3","title":"Gradients","prev":"day2.html","next":"day4.html","md":"day3.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Derivatives as local slopes","slide":"s1","outcomes":["Compute a derivative by hand and by finite differences","Explain why the step can be too large and too small","Compute the two partial derivatives of a two-parameter model"],"minutes":50,"lab":{"id":"3.1","title":"Analytic against finite-difference derivatives","minutes":25,"href":"../labs/D3_1_finite_differences.ipynb"}},{"n":2,"label":"Session 2","title":"The chain rule on a graph","slide":"s2","outcomes":["Draw a computation as a graph and run it forward","Trace one backward pass by hand","Check a hand gradient against finite differences and automatic differentiation"],"minutes":50,"lab":{"id":"3.2","title":"One backward pass by hand","minutes":25,"href":"../labs/D3_2_backward_pass.ipynb"}},{"n":3,"label":"Session 3","title":"Gradient descent","slide":"s3","outcomes":["Carry out gradient descent steps by hand","Implement gradient descent for a two-parameter model","Identify a step size that is too small or too large from the loss curve"],"minutes":50,"lab":{"id":"3.3","title":"Three learning rates, three loss curves","minutes":25,"href":"../labs/D3_3_gradient_descent.ipynb"}},{"n":4,"label":"Session 4","title":"Penalties and their effect","slide":"s4","outcomes":["Explain what a penalty on coefficient size does to a fit","Add a penalty to a loss and to its gradient","Measure the effect of the penalty on the fit and on the coefficients"],"minutes":50,"lab":{"id":"3.4","title":"A penalty on coefficient size","minutes":25,"href":"../labs/D3_4_penalty.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Gradients","kind":"title","session":0,"hash":"3b7c606e","md":"#### [day3#title] Gradients\n\n*SDAIA Academy · Mathematics for Machine Learning: Vectors, Gradients and Probability*\n\nDay 3: How a model finds its parameters: slopes, the chain rule and many small steps downhill\n\nData & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4 labs · FN-103","notes":"Yesterday a formula gave the best line in one step. Most models have no such formula. Today's question: how do you find good parameters when all you can do is try some, measure the error and ask which way is down? That is how every neural network is trained, and it fits on a sheet of paper.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Gradients","kind":"content","session":0,"hash":"a95702e1","md":"#### [day3#agenda] Gradients\n\n*Today*\n\n- **Session 1 · Derivatives as local slopes**: The derivative as the slope at a point, partial derivatives, and what a computer can measure of them\n- **Session 2 · The chain rule on a graph**: A computation drawn as a graph, and the chain rule applied to it from the end back to the start\n- **Session 3 · Gradient descent**: Repeat a small step against the gradient; the step size decides whether it crawls, converges or blows up\n- **Session 4 · Penalties and their effect**: A penalty on the size of the coefficients, what it buys and costs, and the shape of the loss it leaves","notes":"Slope, slope of a chain, walking along the slope, and a pull on the walk. One model all day: energy = a + b × flow squared, the curve that lab 2.1 found the line could not follow.","minutes":null,"lo":[]},{"id":"review-day2","n":3,"title":"What did the fit leave over?","kind":"quiz","session":0,"hash":"6a2a313c","md":"#### [day3#review-day2] What did the fit leave over?\n\n*Review of Day 2*\n\n**Question:** The junior analyst fitted a straight line of energy against flow by least squares. The residuals average +0.76 at low flow, -1.59 in the middle and +0.83 at high flow. What should she do next?\n\n- A. Rerun the fit, because the solver made an error\n- B. Remove the days with the largest residuals\n- C. Change the model, because the data bend and a line cannot\n- D. Nothing, because the residuals sum to zero","notes":"Answer: C. Today's model is the changed one: a + b q².","minutes":null,"lo":["LO2"]},{"id":"s1","n":4,"title":"Derivatives as local slopes","kind":"section","session":1,"hash":"4faa25a6","md":"#### [day3#s1] Derivatives as local slopes\n\n*Session 1*\n\n- Compute a derivative by hand and by finite differences\n- Explain why the step can be too large and too small\n- Compute the two partial derivatives of a two-parameter model","notes":"","minutes":null,"lo":["LO3"]},{"id":"slope-of-curve","n":5,"title":"A line has one slope; a curve has a slope at every point","kind":"content","session":1,"hash":"f0e9e6f3","md":"#### [day3#slope-of-curve] A line has one slope; a curve has a slope at every point\n\n*From a line to a curve*\n\n- Yesterday's line: about 7 MWh per thousand cubic metres, everywhere.\n- The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.\n- The **derivative** E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.\n\n| flow q | slope E'(q) = 0.7 q |\n| --- | --- |\n| 6 | 4.2 |\n| 10 | 7.0 |\n| 14 | 9.8 |","notes":"The slope of yesterday's line, 6.95, is close to the curve's slope in the middle of the data, 7.0 at q = 10: the line was an average of the slopes. For the plant manager: an extra thousand cubic metres costs 4.2 MWh on a quiet day and 9.8 on a busy one. Units of thousand cubic metres a day and MWh a day.","minutes":null,"lo":["LO3"]},{"id":"three-rules","n":6,"title":"Three rules differentiate every model of this week","kind":"content","session":1,"hash":"e2fc2a9b","md":"#### [day3#three-rules] Three rules differentiate every model of this week\n\n*All the calculus this course needs*\n\n- **Powers.** The derivative of q² is 2q. Of q it is 1. Of a constant, 0.\n- **Sums and factors.** Differentiate term by term; a constant factor stays. So 2 + 1.5 q² gives 3q.\n- **Chains.** A function of a function: multiply the slopes. Session 2.\n\n> **By hand in lab 3.1.** E(q) = 2 + 1.5 q², so E'(q) = 3q and E'(3) = 9.","notes":"Do not prove the power rule. If someone asks why, compute ((q + h)² - q²) / h = 2q + h on the board and let h go to zero: that is also the forward difference of the next slide.","minutes":null,"lo":["LO3"]},{"id":"finite-difference","n":7,"title":"A finite difference estimates the slope from two nearby points","kind":"content","session":1,"hash":"feec5a60","md":"#### [day3#finite-difference] A finite difference estimates the slope from two nearby points\n\n*How a computer measures a slope*\n\n```python\ndef forward(f, q, h):\n    return (f(q + h) - f(q)) / h\n\ndef central(f, q, h):\n    return (f(q + h) - f(q - h)) / (2 * h)\n```\n\n| E(q) = 2 + 1.5 q² at q = 3 | estimate | error |\n| --- | --- | --- |\n| forward, h = 1 | 10.5 | 1.5 |\n| forward, h = 0.1 | 9.15 | 0.15 |\n| exact | 9 | 0 |\n\nTen times smaller step, ten times smaller error. It needs no formula for the derivative: only the function.","notes":"The hand answers of lab 3.1, step 1: hide during that step. The obvious next question, \"so make h as small as you can?\", is the next slide.","minutes":null,"lo":["LO3"]},{"id":"two-errors","n":8,"title":"The step can be too large and too small","kind":"content","session":1,"hash":"a1afeaa7","md":"#### [day3#two-errors] The step can be too large and too small\n\n*Lab 3.1, steps 3 and 4*\n\nFigure: Error of the estimate of E'(10) against the step h. Both axes are logarithmic.\n\n- **Too large**: the curve bends inside the step. Truncation error, shrinks with h.\n- **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise divided by a tiny h.\n- Forward: best near h = 1e-8, error 6e-7.","notes":"The forward errors of the lab at h = 1e-1, 1e-3, 1e-5, 1e-8, 1e-11 are 3.5e-2, 3.5e-4, 3.5e-6, 5.8e-7, 4.4e-4. The figure has more steps than the lab's five so the V shows. The central difference on this parabola is exact up to rounding, which is why its line only rises: on a cubic it shows a V too, with errors 0.010 against 0.610 for the forward one at h = 0.1. This is Day 2's floating-point slide at work.","minutes":null,"lo":["LO3"]},{"id":"partial-derivative","n":9,"title":"A partial derivative moves one input and holds the others still","kind":"content","session":1,"hash":"ee89b906","md":"#### [day3#partial-derivative] A partial derivative moves one input and holds the others still\n\n*More than one input*\n\n- The **loss** of the model is the mean squared residual over the 90 days: L(a, b).\n- It has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.\n- Stacked into a vector they are the **gradient**. It points in the direction in which the loss rises fastest.\n\n| At a = 10, b = 0.30 | value |\n| --- | --- |\n| loss | 89.26 |\n| ∂L/∂a | -18.22 |\n| ∂L/∂b | -2,083 |\n\n> **Read the signs.** Both are negative: raising a or b lowers the loss from here.","notes":"Lab 3.1, step 5, by central differences and by formula. The two numbers differ by a factor of a hundred because b is multiplied by q squared, near 100, before it reaches the loss. That imbalance returns in session 3 as the reason to scale the input.","minutes":null,"lo":["LO3"]},{"id":"what-is-varied","n":10,"title":"To fit a model, differentiate the loss with respect to the parameters","kind":"content","session":1,"hash":"4613cff4","md":"#### [day3#what-is-varied] To fit a model, differentiate the loss with respect to the parameters\n\n*A change of question*\n\n- **The engineer's derivative.** E'(q): how energy changes with **flow**. The parameters a and b are fixed; the flow moves.\n- **The learner's derivative.** ∂L/∂a, ∂L/∂b: how the **error** changes with the parameters. The data are fixed; a and b move.\n\nSame rules, different question. From here to the end of the day, the data stay still and the parameters move.","notes":"This switch confuses beginners more than any formula does. Say it twice. In training, the data are constants and the parameters are the variables.","minutes":null,"lo":["LO3"]},{"id":"check-step-size","n":11,"title":"Why did the smaller step do worse?","kind":"quiz","session":1,"hash":"b92670b3","md":"#### [day3#check-step-size] Why did the smaller step do worse?\n\n*Checkpoint*\n\n**Question:** The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 7.0004 with h = 1e-11. Why is the smaller step worse?\n\n- A. The two function values agree in nearly all their digits, so their difference is mostly rounding\n- B. The curve bends more inside a smaller step\n- C. The forward difference is only valid for steps above 1e-8\n- D. The step is too small to be stored as a float","notes":"Answer: A. The numbers are the lab's. Option D is worth a sentence: 1e-11 is stored without trouble; the trouble is 10.00000000001 squared, where the step uses up the last digits.","minutes":null,"lo":["LO3"]},{"id":"lab-3-1","n":12,"title":"Analytic against finite-difference derivatives","kind":"lab","session":1,"hash":"75d98d2d","md":"#### [day3#lab-3-1] Analytic against finite-difference derivatives\n\nLab 3.1 · 25 min\n\nDifferentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate.\n\n[D3_1_finite_differences.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_1_finite_differences.ipynb)\n\n- [ ] By hand: the derivative at one point and two forward differences (6 min)\n- [ ] The analytic derivative and a forward difference in code (5 min)\n- [ ] Five step sizes: the error table (6 min)\n- [ ] The central difference, and why it is better (5 min)\n- [ ] Partial derivatives of the loss by finite differences (3 min)\n- [ ] ✱ Stretch: Check your hand derivative with a symbolic algebra system","notes":"Step 1 on paper, assistants off; hide the finite-difference slide. Typical problems: writing the error without abs; dividing the central difference by h in place of 2h. The table of step 3 differs in its last digits from machine to machine; the shape does not. The stretch uses a symbolic algebra library to confirm the hand derivative.","minutes":null,"lo":[]},{"id":"s2","n":13,"title":"The chain rule on a graph","kind":"section","session":2,"hash":"8096d88a","md":"#### [day3#s2] The chain rule on a graph\n\n*Session 2*\n\n- Draw a computation as a graph and run it forward\n- Trace one backward pass by hand\n- Check a hand gradient against finite differences and automatic differentiation","notes":"","minutes":null,"lo":["LO3"]},{"id":"computation-as-graph","n":14,"title":"A loss is a chain of small steps, drawn as a graph","kind":"content","session":2,"hash":"d24ef3ce","md":"#### [day3#computation-as-graph] A loss is a chain of small steps, drawn as a graph\n\n*One day of the model, step by step*\n\n1. **u = q²** square the flow\n2. **v = b × u** the part that grows\n3. **p = a + v** predicted energy\n4. **r = p - E** the residual\n5. **L = r²** the loss\n\n- The **leaves** are what goes in: the data q and E, the parameters a and b.\n- Every box is one operation you can differentiate with the three rules.","notes":"Draw it on the board with the leaves a and b entering from above at their boxes: the participants draw the same graph in lab 3.2, and that drawing is the evidence of the third outcome. Nothing here is new mathematics; it is the model written one operation per line.","minutes":null,"lo":["LO3"]},{"id":"forward-pass","n":15,"title":"The forward pass computes each box from the ones before it","kind":"content","session":2,"hash":"190a3cf5","md":"#### [day3#forward-pass] The forward pass computes each box from the ones before it\n\n*Forward*\n\n**u = 9** 3² → **v = 13.5** 1.5 × 9 → **p = 15.5** 2 + 13.5 → **r = -4.5** 15.5 - 20 → **L = 20.25** (-4.5)²\n\nOne day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The model predicts 15.5 where 20 was measured.","notes":"These are hand answers of lab 3.2, step 1: hide this slide and the next during that step. Keep every intermediate value: the backward pass needs them.","minutes":null,"lo":["LO3"]},{"id":"chain-rule","n":16,"title":"Along a chain, slopes multiply","kind":"content","session":2,"hash":"89a38619","md":"#### [day3#chain-rule] Along a chain, slopes multiply\n\n*The rule*\n\n- If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.\n- Each box knows only its **local slope**: how its output moves with each input.\n- The slope of the loss with respect to anything is the product of the local slopes on the path to it.\n\n| Box | Local slopes |\n| --- | --- |\n| L = r² | dL/dr = 2r |\n| r = p - E | dr/dp = 1 |\n| p = a + v | dp/da = 1, dp/dv = 1 |\n| v = b × u | dv/db = u, dv/du = b |","notes":"Gears make a good picture: if one gear turns twice for each turn of the next, and that one three times for the next, the first turns six times for the last. The table is given in the lab; the work is applying it.","minutes":null,"lo":["LO3"]},{"id":"backward-pass","n":17,"title":"The backward pass starts at the loss and multiplies its way to the leaves","kind":"content","session":2,"hash":"bd8df851","md":"#### [day3#backward-pass] The backward pass starts at the loss and multiplies its way to the leaves\n\n*Backward*\n\n**dL/dL = 1** start → **dL/dr = -9** 1 × 2r → **dL/dp = -9** -9 × 1 → **dL/dv = -9** -9 × 1 → **dL/db = -81** -9 × u\n\n- At the box p = a + v the value -9 also goes to the leaf a: **dL/da = -9**.\n- b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.","notes":"Walk it on the board's graph, writing each value next to its arrow. Both gradients are negative: the model predicts too little, so raising either parameter helps. The finite-difference check of the lab gives -9.0000 and -81.0000.","minutes":null,"lo":["LO3"]},{"id":"tape","n":18,"title":"The bookkeeping is mechanical, so a program does it","kind":"content","session":2,"hash":"27c805e6","md":"#### [day3#tape] The bookkeeping is mechanical, so a program does it\n\n*Lab 3.2, step 3*\n\n```python\ndef __mul__(self, other):\n    return Var(self.value * other.value,\n               [(self, other.value), (other, self.value)])\n\ndef backward(self):\n    ...\n    for node in reversed(order):\n        for parent, slope in node.inputs:\n            parent.grad += node.grad * slope\n```\n\n- Each value remembers its inputs and the local slope to each.\n- `backward` walks from the loss to the leaves and multiplies: your arrows.\n- About 30 lines. You write the rule for × and for the square.","notes":"The += matters: a value used in two places collects a contribution from each path, which the stretch shows with two days. The tape returns L = 20.25, dL/da = -9, dL/db = -81 and, without being asked, dL/dq = -81.","minutes":null,"lo":["LO3"]},{"id":"autodiff","n":19,"title":"Automatic differentiation gives every gradient in one backward walk","kind":"content","session":2,"hash":"b0f95e79","md":"#### [day3#autodiff] Automatic differentiation gives every gradient in one backward walk\n\n*The chain rule in code*\n\n```python\nimport jax, jax.numpy as jnp\n\ndef model_loss(w):\n    return (w[0] + w[1] * 3.0 ** 2 - 20.0) ** 2\n\njax.grad(model_loss)(jnp.array([2.0, 1.5]))\n# [ -9. -81.]\n```\n\n| Route | dL/da | dL/db |\n| --- | --- | --- |\n| by hand | -9 | -81 |\n| finite differences | -9.0000 | -81.0000 |\n| your tape | -9.0 | -81.0 |\n| a library | -9.0000 | -81.0000 |\n\n> **Why it matters.** Finite differences cost two loss evaluations per parameter. One backward walk serves a million parameters. Training neural networks rests on it, under the name backpropagation.","notes":"JAX is one such library, PyTorch another; they are interchangeable for this purpose. Library floats are 32-bit by default: about seven digits, so compare with a tolerance. Sources: the JAX guide to automatic differentiation, on the course page.","minutes":null,"lo":["LO3"]},{"id":"check-chain","n":20,"title":"What goes back along the arrow?","kind":"quiz","session":2,"hash":"1f68c631","md":"#### [day3#check-chain] What goes back along the arrow?\n\n*Checkpoint*\n\n**Question:** On another day the forward pass gives u = 16 and r = -4, with the same graph. What is dL/db?\n\n- A. -8\n- B. -64\n- C. -12\n- D. -128","notes":"Answer: D. This is day two of the stretch (q = 4, E = 30, same a and b): r = 2 + 24 - 30 = -4. Ask for dL/da as a follow-up: -8.","minutes":null,"lo":["LO3"]},{"id":"lab-3-2","n":21,"title":"One backward pass by hand","kind":"lab","session":2,"hash":"97604c2d","md":"#### [day3#lab-3-2] One backward pass by hand\n\nLab 3.2 · 25 min\n\nDraw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library.\n\n[D3_2_backward_pass.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_2_backward_pass.ipynb)\n\n- [ ] By hand: draw the graph, forward values, then every partial derivative (9 min)\n- [ ] Check the two gradients with finite differences (4 min)\n- [ ] Complete a small tape: the backward rule of two operations (7 min)\n- [ ] The same gradient from an automatic differentiation library (5 min)\n- [ ] ✱ Stretch: Add a second day to the loss and trace how the gradients add","notes":"Step 1 is nine minutes on paper, assistants off, and the drawing is assessed evidence: ask participants to keep or photograph it. Hide the forward and backward slides. Typical problems: forgetting that dL/dp also flows to a; in the tape, returning the product's value as the local slope. The library step needs the automatic differentiation library, which Colab has and the local environment installs.","minutes":null,"lo":[]},{"id":"s3","n":22,"title":"Gradient descent","kind":"section","session":3,"hash":"c6bf8532","md":"#### [day3#s3] Gradient descent\n\n*Session 3*\n\n- Carry out gradient descent steps by hand\n- Implement gradient descent for a two-parameter model\n- Identify a step size that is too small or too large from the loss curve","notes":"","minutes":null,"lo":["LO4"]},{"id":"downhill","n":23,"title":"The gradient points uphill, so step the other way","kind":"content","session":3,"hash":"89587f58","md":"#### [day3#downhill] The gradient points uphill, so step the other way\n\n*The idea*\n\n- Picture the loss as a landscape over the parameters. You stand somewhere on it, in fog.\n- The gradient tells you which way is up, where you stand.\n- Take a small step the opposite way. Measure the gradient again. Repeat.\n\n```python\nfor _ in range(steps):\n    w = w - rate * gradient(w)\n```\n\n> **That is the whole algorithm.** The number `rate` is the step size, called the learning rate.","notes":"Two lines of code. Everything else in training a model is about making those two lines work: where to start, how big a step, when to stop.","minutes":null,"lo":["LO4"]},{"id":"one-parameter","n":24,"title":"On L(w) = (w - 3)², each step multiplies the distance to 3 by 1 - 2 × rate","kind":"content","session":3,"hash":"e82a1445","md":"#### [day3#one-parameter] On L(w) = (w - 3)², each step multiplies the distance to 3 by 1 - 2 × rate\n\n*By hand*\n\n| Step size | start | after 1 step | after 2 steps | factor |\n| --- | --- | --- | --- | --- |\n| 0.1 | 0 | 0.6 | 1.08 | 0.8: steady |\n| 0.5 | 0 | 3 | 3 | 0: there in one step |\n| 1.1 | 0 | 6.6 | -1.32 | -1.2: overshoots, farther each time |\n\nThe update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.","notes":"Hand answers of lab 3.3, step 1: hide during that step. With rate 1.1 the distance to 3 goes 3, 3.6, 4.32: it grows by a fifth each step and changes side. Above rate 1 this loss diverges; the limit depends on how curved the loss is, which nobody knows in advance for a real model.","minutes":null,"lo":["LO4"]},{"id":"scale-the-input","n":25,"title":"Scale the input, or the valley is too narrow to walk","kind":"content","session":3,"hash":"bf730e76","md":"#### [day3#scale-the-input] Scale the input, or the valley is too narrow to walk\n\n*Before descending*\n\n- Raw q² runs from 30 to 210. The loss is then a hundred times steeper along b than along a.\n- A rate small enough for the steep side crawls along the flat one.\n- Scaled to mean 0 and spread 1, both directions are equally steep.\n\n| Input | rate | steps | loss |\n| --- | --- | --- | --- |\n| raw q² | 0.3 | 5 | 1.7e42 |\n| raw q² | 0.00005 | 200,000 | 1.556 |\n| scaled | 0.3 | 10 | 1.468 |","notes":"The stretch of lab 3.3. With raw inputs, 200,000 steps still have not reached the floor of 1.468. This is Day 1's scaling matrix and Day 2's condition number in a third costume: badly scaled inputs make every method struggle.","minutes":null,"lo":["LO4"]},{"id":"three-curves","n":26,"title":"Three learning rates draw three shapes of loss curve","kind":"content","session":3,"hash":"7cc0f10f","md":"#### [day3#three-curves] Three learning rates draw three shapes of loss curve\n\n*Lab 3.3, step 4*\n\nFigure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of Al-Marjan, 90 days.\n\n| rate | step 0 | step 10 | step 59 |\n| --- | --- | --- | --- |\n| 0.005 | 2,760 | 2,258 | 844 |\n| 0.3 | 2,760 | 1.468 | 1.468 |\n| 1.05 | 2,760 | 18,560 | 211 million |","notes":"Solution run of lab 3.3. This slide is the fourth outcome: participants produce these curves and a reading of each. Do not read them out yet; the next slide does, after the room has tried.","minutes":null,"lo":["LO4"]},{"id":"reading-curves","n":27,"title":"The loss curve tells you what is wrong with the step size","kind":"content","session":3,"hash":"f9acba49","md":"#### [day3#reading-curves] The loss curve tells you what is wrong with the step size\n\n*Three shapes to recognise*\n\n- **Still sloping down.** Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.\n- **Falls, then flat.** Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.\n- **Rising.** Rate 1.05: every step overshoots and lands higher. Too large. Lower it first, ask questions later.\n\n> **The floor is not zero.** A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.","notes":"Plot the loss, always, before looking at anything else about a training run. A fourth shape exists, a noisy plateau, and belongs to later courses where the gradient comes from a sample of the data.","minutes":null,"lo":["LO4"]},{"id":"same-answer","n":28,"title":"Descent arrives where the normal equations said it would","kind":"content","session":3,"hash":"746c4535","md":"#### [day3#same-answer] Descent arrives where the normal equations said it would\n\n*Lab 3.3, step 5*\n\n- **13.77 + 0.3513 q²** fitted by gradient descent at rate 0.3, in the plant's units\n- **14 + 0.35 q²** what the synthetic data were made with\n\n- This model is linear in a and b, so Day 2's formula gives the same answer in one step.\n- Descent is for the models with no formula: it needs only a loss and its gradient.","notes":"Gradient descent and least squares agree to six decimals in the lab. Being able to check descent against an exact answer is a luxury of small models; use it.","minutes":null,"lo":["LO4"]},{"id":"check-loss-curve","n":29,"title":"What does this curve say?","kind":"quiz","session":3,"hash":"469a5aed","md":"#### [day3#check-loss-curve] What does this curve say?\n\n*Checkpoint*\n\n**Question:** The junior analyst fits the energy curve of another plant. The loss at steps 0, 20, 40 and 60 reads 3,100, 2,400, 1,900 and 1,500, and she knows the floor is near 2. What should she try first?\n\n- A. A smaller learning rate, because the run is unstable\n- B. A larger learning rate, because the loss is falling slowly and steadily\n- C. Nothing, because the loss is falling\n- D. A different model, because 1,500 is a poor fit","notes":"Answer: B. More steps would also work, at a cost. If someone says \"larger, but how much larger?\": multiply by three or ten and watch the curve; the answer is found by trying.","minutes":null,"lo":["LO4"]},{"id":"lab-3-3","n":30,"title":"Three learning rates, three loss curves","kind":"lab","session":3,"hash":"9c281a72","md":"#### [day3#lab-3-3] Three learning rates, three loss curves\n\nLab 3.3 · 25 min\n\nTake gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows.\n\n[D3_3_gradient_descent.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_3_gradient_descent.ipynb)\n\n- [ ] By hand: two steps at each of three step sizes (6 min)\n- [ ] The loss and its gradient for the energy curve (5 min)\n- [ ] The descent loop (5 min)\n- [ ] Three learning rates: plot and read each loss curve (6 min)\n- [ ] Compare with the least-squares answer (3 min)\n- [ ] ✱ Stretch: Skip the scaling of the input and find a learning rate that still works","notes":"Step 1 on paper; hide the by-hand slide. Typical problems: appending the loss after the update, which shifts the curve by one step; forgetting the factor 2 in the gradient, which the finite-difference check catches. Overflow warnings at rate 1.05 are the lesson, not a bug. The lab loads daily.csv and needs nothing from labs 3.1 or 3.2.","minutes":null,"lo":[]},{"id":"s4","n":31,"title":"Penalties and their effect","kind":"section","session":4,"hash":"8f9d613d","md":"#### [day3#s4] Penalties and their effect\n\n*Session 4*\n\n- Explain what a penalty on coefficient size does to a fit\n- Add a penalty to a loss and to its gradient\n- Measure the effect of the penalty on the fit and on the coefficients","notes":"","minutes":null,"lo":["LO4"]},{"id":"penalty-idea","n":32,"title":"A penalty makes large coefficients cost something","kind":"content","session":4,"hash":"a1f92d5e","md":"#### [day3#penalty-idea] A penalty makes large coefficients cost something\n\n*Changing what \"best\" means*\n\n```text\nJ(w) = fit error + λ × size of w\n\nJ(w) = mean(r²) + λ (w1² + w2²)\n```\n\n- The loss now has two parts that pull against each other.\n- λ (lambda) sets the exchange rate: how much fit you give up for smaller coefficients.\n- λ = 0 is plain least squares.","notes":"The intercept is left out of the penalty: it is a level, not an effect. The squared-size penalty is called ridge regression in statistics and weight decay in neural network training.","minutes":null,"lo":["LO4"]},{"id":"shrinkage-hand","n":33,"title":"With one coefficient, the penalty shrinks 3 to 3 / (1 + λ)","kind":"content","session":4,"hash":"7b141b3b","md":"#### [day3#shrinkage-hand] With one coefficient, the penalty shrinks 3 to 3 / (1 + λ)\n\n*By hand*\n\n| λ | best w | fit part (w - 3)² |\n| --- | --- | --- |\n| 0 | 3 | 0 |\n| 0.5 | 2 | 1 |\n| 2 | 1 | 4 |\n\nJ(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 / (1 + λ).\n\n> **The trade, in one table.** A penalty buys a smaller coefficient and pays in fit.","notes":"Hand answers of lab 3.4, step 1: hide during that step. The slope of the penalty, 2 λ w, is a pull towards zero that grows with the coefficient: that is all a penalty adds to the gradient.","minutes":null,"lo":["LO4"]},{"id":"penalty-on-meters","n":34,"title":"A small penalty removes the arbitrary split and costs almost no fit","kind":"content","session":4,"hash":"aa8f669e","md":"#### [day3#penalty-on-meters] A small penalty removes the arbitrary split and costs almost no fit\n\n*Lab 3.4, step 4*\n\n| λ | meter A | meter B | A + B | fit error, MWh |\n| --- | --- | --- | --- | --- |\n| 0 | -12.58 | 27.42 | 14.84 | 2.119 |\n| 0.01 | 7.22 | 7.55 | 14.77 | 2.135 |\n| 0.1 | 7.05 | 7.08 | 14.13 | 2.248 |\n| 1 | 4.95 | 4.95 | 9.89 | 5.388 |\n\n- λ = 0.01: the split becomes even, the sum and the fit barely move. What was removed was noise.\n- λ = 1: the sum itself shrinks by a third and the fit error more than doubles. Now the real effect is being shrunk.","notes":"Solution run; the two meters are scaled, so the coefficients are per standard deviation of flow and differ from lab 2.2's raw units. Between the two halves of the data, meter A's coefficient moves from -30.86 to 22.07 without a penalty and from 6.77 to 7.30 with λ = 0.1.","minutes":null,"lo":["LO4"]},{"id":"flat-valley","n":35,"title":"Near-copies make a valley with a flat floor; a penalty tilts it","kind":"content","session":4,"hash":"1724fc0a","md":"#### [day3#flat-valley] Near-copies make a valley with a flat floor; a penalty tilts it\n\n*The same problem as a landscape*\n\n- Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat along that direction.\n- Least squares picks the lowest point of an almost level floor: wherever the noise put it. Descent crawls along it.\n- A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.\n\n- **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley. One fact about the inputs, three ways to meet it.","notes":"This is why the lab's row for λ = 0 uses the exact least-squares answer and not descent: say so, or a sharp participant will ask. With any penalty of 0.01 or more, 4,000 steps reach the exact penalised minimiser to four decimals.","minutes":null,"lo":["LO4"]},{"id":"convexity","n":36,"title":"On a convex loss descent finds the bottom; on others, a bottom","kind":"content","session":4,"hash":"7f6946c9","md":"#### [day3#convexity] On a convex loss descent finds the bottom; on others, a bottom\n\n*One valley or several*\n\n- **Convex: one valley.** Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.\n- **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a **local minimum**.\n\nDescent sees only the slope where it stands. The losses of neural networks are not convex: where you start and how you step change where you end.","notes":"Numbers from the stretch of lab 3.4. Keep it to this: one picture of two valleys, drawn on the board, and the sentence that a model's training run is one path through such a landscape. FN-105 takes it from there.","minutes":null,"lo":["LO4"]},{"id":"choosing-lambda","n":37,"title":"The penalty strength is a choice, and the data used to fit cannot make it","kind":"content","session":4,"hash":"496c6550","md":"#### [day3#choosing-lambda] The penalty strength is a choice, and the data used to fit cannot make it\n\n*A dial you must defend*\n\n- On the data you fit, the fit error is always lowest at λ = 0: the table above says so.\n- The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.\n- Choose the λ that predicts the unseen days best, and report how you chose.\n\n> **Carry this forward.** Holding data back to choose a setting is the central habit of both badge tracks.","notes":"One slide, no lab step: the entry lists penalties, not validation. It is here so that nobody leaves thinking λ is picked by taste. The two-halves step of the lab is the seed of the idea.","minutes":null,"lo":["LO4"]},{"id":"check-penalty","n":38,"title":"What did the penalty cost?","kind":"quiz","session":4,"hash":"e3a42b4a","md":"#### [day3#check-penalty] What did the penalty cost?\n\n*Checkpoint*\n\n**Question:** Raising λ from 0.1 to 1 moves the two coefficients from 7.05 and 7.08 to 4.95 and 4.95, and the fit error from 2.25 to 5.39 MWh. What happened?\n\n- A. The model improved, because the coefficients are smaller and equal\n- B. Gradient descent failed to converge\n- C. The penalty now shrinks the real effect of flow, not only the arbitrary split\n- D. The learning rate became too large","notes":"Answer: C. The room should be able to say what λ = 0.01 removed (noise) and what λ = 1 removed (signal).","minutes":null,"lo":["LO4"]},{"id":"lab-3-4","n":39,"title":"A penalty on coefficient size","kind":"lab","session":4,"hash":"07d44482","md":"#### [day3#lab-3-4] A penalty on coefficient size\n\nLab 3.4 · 25 min\n\nWork out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths.\n\n[D3_4_penalty.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_4_penalty.ipynb)\n\n- [ ] By hand: the minimiser with a penalty, at two strengths (5 min)\n- [ ] The penalised loss and its gradient (5 min)\n- [ ] Fit at four penalty strengths (6 min)\n- [ ] Fit error and coefficients against the penalty: one table (5 min)\n- [ ] Fit on two halves of the data: does the swing shrink (4 min)\n- [ ] ✱ Stretch: Run descent on a loss with two valleys from two starting points","notes":"Step 1 on paper. Typical problems: penalising the intercept, which the finite-difference check catches; forgetting the factor 2 on the penalty's slope. The lab rebuilds the two-meter fit itself, so it needs nothing from lab 2.2. The stretch is the two-valley loss of the convexity slide.","minutes":null,"lo":[]},{"id":"wrap-up","n":40,"title":"What to keep","kind":"content","session":4,"hash":"cd079e75","md":"#### [day3#wrap-up] What to keep\n\n*Day 3 in three lines*\n\n- **Slopes multiply.** The chain rule on a graph, walked backward, gives every gradient at once.\n- **Read the loss curve.** Still falling, flat at a floor, or rising: the step size is too small, good, or too large.\n- **Check every gradient.** A central difference is slow and nearly always right. Use it to check the fast way.","notes":"Collect or photograph the hand-drawn graphs of lab 3.2: they are the evidence of the third outcome, with the finite-difference check beside them.","minutes":null,"lo":[]},{"id":"next","n":41,"title":"Day 4 · Probability and simulation","kind":"content","session":4,"hash":"535c0936","md":"#### [day3#next] Day 4 · Probability and simulation\n\n*Tomorrow*\n\nAn alarm that catches 95% of faults, and is wrong four times in five when it goes off. Then: how to check any calculation by letting the computer roll the dice.\n\n- Bring paper, once more.\n- The capstone is introduced at the end of the day.","notes":"The teaser is tomorrow's first lab. Do not explain it; let it bother them overnight.","minutes":null,"lo":[]}],"activities":[{"id":"review-day2-q1","slide":"review-day2","type":"single","prompt":"The junior analyst fitted a straight line of energy against flow by least squares. The residuals average +0.76 at low flow, -1.59 in the middle and +0.83 at high flow. What should she do next?","options":[{"key":"A","text":"Rerun the fit, because the solver made an error"},{"key":"B","text":"Remove the days with the largest residuals"},{"key":"C","text":"Change the model, because the data bend and a line cannot"},{"key":"D","text":"Nothing, because the residuals sum to zero"}],"correct":[2],"explanation":"Residuals that are positive at both ends and negative in the middle are the signature of a curve fitted with a line.","misconceptions":["Thinks a pattern means the solver failed: the line is the correct least-squares line","Treats the pattern as a few bad days: it runs through all 90 days","","Assumes least-squares residuals must be patternless once they sum to zero"],"lo":["LO2"]},{"id":"check-step-size-q1","slide":"check-step-size","type":"single","prompt":"The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 7.0004 with h = 1e-11. Why is the smaller step worse?","options":[{"key":"A","text":"The two function values agree in nearly all their digits, so their difference is mostly rounding"},{"key":"B","text":"The curve bends more inside a smaller step"},{"key":"C","text":"The forward difference is only valid for steps above 1e-8"},{"key":"D","text":"The step is too small to be stored as a float"}],"correct":[0],"explanation":"A float has about 16 digits. Subtracting two nearly equal values keeps only the last few, and dividing by 1e-11 magnifies that noise.","misconceptions":["","Applies the truncation argument in the wrong direction: the bend inside the step shrinks with h","Blames the formula: the forward difference is correct for any positive h in exact arithmetic","Thinks a float cannot hold 1e-11: it can, and far smaller numbers too"],"lo":["LO3"]},{"id":"check-chain-q1","slide":"check-chain","type":"single","prompt":"On another day the forward pass gives u = 16 and r = -4, with the same graph. What is dL/db?","options":[{"key":"A","text":"-8"},{"key":"B","text":"-64"},{"key":"C","text":"-12"},{"key":"D","text":"-128"}],"correct":[3],"explanation":"dL/dr = 2r = -8 travels unchanged through r = p - E and p = a + v, then is multiplied by the local slope dv/db = u = 16.","misconceptions":["Stops at the residual: this is dL/dr = 2r, before the path through v = b × u","Multiplies r by u and forgets the factor 2 from the square","Uses b in place of u as the local slope of v with respect to b",""],"lo":["LO3"]},{"id":"check-loss-curve-q1","slide":"check-loss-curve","type":"single","prompt":"The junior analyst fits the energy curve of another plant. The loss at steps 0, 20, 40 and 60 reads 3,100, 2,400, 1,900 and 1,500, and she knows the floor is near 2. What should she try first?","options":[{"key":"A","text":"A smaller learning rate, because the run is unstable"},{"key":"B","text":"A larger learning rate, because the loss is falling slowly and steadily"},{"key":"C","text":"Nothing, because the loss is falling"},{"key":"D","text":"A different model, because 1,500 is a poor fit"}],"correct":[1],"explanation":"A curve that falls steadily without flattening, far above the known floor, is the signature of a step size that is too small.","misconceptions":["Reads a falling loss as a diverging one: the loss never rose","","Accepts the last value as the result while the curve is still sloping down, far above the floor","Blames the model for a slow optimiser: the floor near 2 says the model can fit"],"lo":["LO4"]},{"id":"check-penalty-q1","slide":"check-penalty","type":"single","prompt":"Raising λ from 0.1 to 1 moves the two coefficients from 7.05 and 7.08 to 4.95 and 4.95, and the fit error from 2.25 to 5.39 MWh. What happened?","options":[{"key":"A","text":"The model improved, because the coefficients are smaller and equal"},{"key":"B","text":"Gradient descent failed to converge"},{"key":"C","text":"The penalty now shrinks the real effect of flow, not only the arbitrary split"},{"key":"D","text":"The learning rate became too large"}],"correct":[2],"explanation":"The split was already even at λ = 0.1. Beyond that the penalty can only lower the sum, which the data support, so the fit gets worse.","misconceptions":["Assumes smaller coefficients are always the better ones: the fit error says what they cost","Takes the rise in error for a failure of descent: it reached the exact minimiser of the penalised loss","","Confuses the penalty with the step size: λ changes the loss, not the size of the steps"],"lo":["LO4"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day3.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

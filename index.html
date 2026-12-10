@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="page" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics for Machine Learning: Vectors, Gradients and Probability · SDAIA Academy</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<meta name="description" content="Compute the mathematics that machine learning rests on twice, by hand and in array code, and trust the code because the two agree">
+<link rel="icon" href="_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo" id="logo"></div><nav><a href="slides/day1.html">Slides</a><a href="practice.html">Practice</a><a href="index.md" type="text/markdown">Markdown</a></nav></div>
+<div class="kicker">Data &amp; AI Foundations Track · SDAIA Academy · FN-103</div>
+<h1>Mathematics for Machine Learning: Vectors, Gradients and Probability<span class="sub ar" lang="ar" dir="rtl">الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمالات</span></h1>
+<p>Compute the mathematics that machine learning rests on twice, by hand and in array code, and trust the code because the two agree</p>
+<div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>4 teaching days + capstone day</span><span>26 hours</span><span>Level 100</span><span>Foundations badge</span></div>
+</div>
+</header>
+<main class="wrap">
+<h2>About the course</h2>
+<p>Participants learn the minimum mathematics both badges assume and compute every idea twice: by hand on a small case and in array code. The case is a fictional desalination plant with synthetic pump and sensor readings. Vectors and matrices describe the readings and their similarity; least squares and principal components find structure; derivatives, the chain rule and gradient descent fit an energy curve; conditional probability, distributions and seeded simulation explain alarm rates and the uncertainty of an estimate. The capstone ties the three strands into one short analysis.</p>
+<p><b>Who it is for:</b> Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.</p>
+<p><b>Format:</b> Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
+<h2>The case study</h2>
+<div class="note info"><b>Al-Marjan Desalination Plant.</b> Al-Marjan is a fictional reverse-osmosis desalination plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second plant, Al-Sadaf.</div>
+<h2>The course</h2>
+<div class="day">
+<div class="day-head c-teal"><div><div class="t">Day 1 · 4 sessions · 4 labs</div><h3>Data as vectors</h3></div><a class="btn" href="slides/day1.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Vectors and similarity</b><br>A pump profile as a vector; the dot product, the norm and the cosine between two profiles<ul><li>Compute a dot product, a norm and a cosine by hand</li><li>Explain why cosine ignores length and distance does not</li><li>Compute every pairwise cosine of 40 profiles with one matrix product</li></ul></td><td><a href="labs/D1_1_cosine_similarity.ipynb">Lab 1.1 · Cosine similarity, by hand and for 40 pumps</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_1_cosine_similarity.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Matrices as transformations</b><br>A matrix as a rule that turns one vector into another: scaling, rotation and their product<ul><li>Compute a matrix times a vector by hand</li><li>Predict the shape of a product before running it</li><li>Apply scaling and rotation matrices to a table of readings</li></ul></td><td><a href="labs/D1_2_scaling_rotation.ipynb">Lab 1.2 · Scaling and rotation, shape first</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_2_scaling_rotation.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Loops versus vectorised code</b><br>The same product written as a loop and as one array expression: what it costs and why the times differ<ul><li>Count the multiplications and additions of a matrix product</li><li>Explain why an array expression runs faster than the same loop</li><li>Predict the shape that broadcasting gives</li></ul></td><td><a href="labs/D1_3_loop_vs_vectorised.ipynb">Lab 1.3 · A loop against a vectorised product</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_3_loop_vs_vectorised.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Rank and redundant sensors</b><br>When a column of readings adds nothing: linear combinations, independence and rank<ul><li>Explain rank as the number of independent columns</li><li>Compute the rank of a small matrix by hand</li><li>Find which sensor tags are combinations of others, and which</li></ul></td><td><a href="labs/D1_4_rank_redundant_sensors.ipynb">Lab 1.4 · The two redundant sensors</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_4_rank_redundant_sensors.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-cyan"><div><div class="t">Day 2 · 4 sessions · 4 labs</div><h3>Structure and fit</h3></div><a class="btn" href="slides/day2.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Projection and least squares</b><br>The best line through points as a projection, and the normal equations that find it<ul><li>Solve the normal equations for a line through four points by hand</li><li>Fit energy against flow with array code</li><li>Check that the residuals are orthogonal to every input column</li></ul></td><td><a href="labs/D2_1_normal_equations.ipynb">Lab 2.1 · Energy against flow by the normal equations</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_1_normal_equations.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>When least squares misbehaves</b><br>Two inputs that say almost the same thing, the condition number, and the limits of floating-point numbers<ul><li>Explain why nearly collinear inputs make coefficients unstable</li><li>Measure a condition number and say what it predicts</li><li>Show that the prediction stays stable while the coefficients swing</li></ul></td><td><a href="labs/D2_2_collinear_sensors.ipynb">Lab 2.2 · Two flow meters that agree too well</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_2_collinear_sensors.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Covariance and principal components</b><br>Covariance as a table of how channels move together, and the directions that carry most of the variation<ul><li>Compute a covariance matrix and its principal directions by hand for a small case</li><li>Reduce eight channels to two components with array code</li><li>Read a component plot: groups, and a point that fits none</li></ul></td><td><a href="labs/D2_3_principal_components.ipynb">Lab 2.3 · Eight channels to two components</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_3_principal_components.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Language models use the same algebra</b><br>A sentence as a vector of 384 numbers, and retrieval as the cosine of Day 1 applied to it<ul><li>Rank texts against a query with one matrix product</li><li>Explain what an embedding is, without the model</li><li>Measure one way embeddings carry the habits of their training text</li></ul></td><td><a href="labs/D2_4_embedding_ranking.ipynb">Lab 2.4 · Ranking maintenance notes with supplied embeddings</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_4_embedding_ranking.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-coral"><div><div class="t">Day 3 · 4 sessions · 4 labs</div><h3>Gradients</h3></div><a class="btn" href="slides/day3.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Derivatives as local slopes</b><br>The derivative as the slope at a point, partial derivatives, and what a computer can measure of them<ul><li>Compute a derivative by hand and by finite differences</li><li>Explain why the step can be too large and too small</li><li>Compute the two partial derivatives of a two-parameter model</li></ul></td><td><a href="labs/D3_1_finite_differences.ipynb">Lab 3.1 · Analytic against finite-difference derivatives</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_1_finite_differences.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>The chain rule on a graph</b><br>A computation drawn as a graph, and the chain rule applied to it from the end back to the start<ul><li>Draw a computation as a graph and run it forward</li><li>Trace one backward pass by hand</li><li>Check a hand gradient against finite differences and automatic differentiation</li></ul></td><td><a href="labs/D3_2_backward_pass.ipynb">Lab 3.2 · One backward pass by hand</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_2_backward_pass.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Gradient descent</b><br>Repeat a small step against the gradient; the step size decides whether it crawls, converges or blows up<ul><li>Carry out gradient descent steps by hand</li><li>Implement gradient descent for a two-parameter model</li><li>Identify a step size that is too small or too large from the loss curve</li></ul></td><td><a href="labs/D3_3_gradient_descent.ipynb">Lab 3.3 · Three learning rates, three loss curves</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Penalties and their effect</b><br>A penalty on the size of the coefficients, what it buys and costs, and the shape of the loss it leaves<ul><li>Explain what a penalty on coefficient size does to a fit</li><li>Add a penalty to a loss and to its gradient</li><li>Measure the effect of the penalty on the fit and on the coefficients</li></ul></td><td><a href="labs/D3_4_penalty.ipynb">Lab 3.4 · A penalty on coefficient size</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-purple"><div><div class="t">Day 4 · 4 sessions · 4 labs</div><h3>Probability and simulation</h3></div><a class="btn" href="slides/day4.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Conditional probability and base rates</b><br>What an alarm tells you depends on how rare the fault is: conditional probability and Bayes rule<ul><li>Compute the probability that an alarm means a fault by counting and by Bayes rule</li><li>Confirm the result with a seeded simulation and its error</li><li>State in plain words what the alarm can and cannot support</li></ul></td><td><a href="labs/D4_1_alarm_bayes.ipynb">Lab 4.1 · What an alarm means, by hand and by simulation</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Distributions for counts and measurements</b><br>Four distributions and what each one models: binomial, Poisson, normal and categorical<ul><li>Compute Poisson and binomial probabilities by hand</li><li>Match observed counts and measurement noise to a candidate distribution</li><li>Check a candidate by simulating from it with a seed</li></ul></td><td><a href="labs/D4_2_distributions.ipynb">Lab 4.2 · Which distribution fits</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Expectation and Monte Carlo error</b><br>The expected value of a quantity, an estimate of it by simulation, and how wrong that estimate can be<ul><li>Compute an expectation and a variance by hand</li><li>Estimate an expectation by simulation with its Monte Carlo error</li><li>Show that the error shrinks with the square root of the sample size</li></ul></td><td><a href="labs/D4_3_monte_carlo_downtime.ipynb">Lab 4.3 · Expected monthly downtime with error bars</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Probability inside models</b><br>Where probability sits inside a model: the loss that training lowers and the draw that generates a token<ul><li>Compute a cross-entropy by hand</li><li>Compare sets of predicted probabilities by their cross-entropy</li><li>Sample from a distribution at two temperatures with a seed and compare the frequencies</li></ul></td><td><a href="labs/D4_4_cross_entropy_sampling.ipynb">Lab 4.4 · Cross-entropy and sampling at two temperatures</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-amber"><div><div class="t">Capstone</div><h3>Capstone: a second plant and the oral check</h3></div><a class="btn" href="slides/capstone.html">Open the slides</a></div>
+<div class="scroll"><table><tr><td>Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check</td></tr></table></div>
+</div>
+<h2>Capstone</h2>
+<div class="two">
+<div><p>A short analysis of a second synthetic plant: principal components of its sensors, a gradient-descent fit of its energy curve and a simulated alarm-rate estimate with its error, submitted as a notebook in a public repository and defended in a ten-minute oral check in which the participant reworks one step with new numbers</p><p><b>What you submit:</b> A link to a public GitHub repository with the notebook on Al-Sadaf (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.</p><p><b>Format:</b> 10 min talk and demo</p></div>
+<div><h3>Rubric</h3><div class="bar c-teal"><span>Correctness<i style="--w:100%"></i></span><b>35%</b></div><div class="bar c-cyan"><span>Hand checks<i style="--w:57%"></i></span><b>20%</b></div><div class="bar c-coral"><span>Interpretation<i style="--w:71%"></i></span><b>25%</b></div><div class="bar c-purple"><span>Reproducibility<i style="--w:57%"></i></span><b>20%</b></div></div>
+</div>
+<h2>Outcomes</h2>
+<p>By the end of the course, participants can:</p>
+<div class="day"><div class="scroll"><table>
+<tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
+<tr><td><b>LO1</b></td><td>Explain dot products, norms, matrix products and rank as operations on data, and predict the shape of each result, given six small hand problems and their array-code versions</td><td>Awareness</td><td>worked answers and shapes, at least five of six correct, confirmed by running the code</td></tr>
+<tr><td><b>LO2</b></td><td>Compute cosine similarity, a least-squares fit and principal components with array code, checking each against a hand calculation, given synthetic readings from 40 pumps</td><td>Applied</td><td>a notebook in which every computed result agrees with its hand check within a stated tolerance</td></tr>
+<tr><td><b>LO3</b></td><td>Describe derivatives, gradients and the chain rule on a computational graph, and trace one backward pass by hand, given a two-parameter model of energy use</td><td>Awareness</td><td>a hand-drawn graph with each partial derivative, matching a finite-difference check</td></tr>
+<tr><td><b>LO4</b></td><td>Implement gradient descent for a small model and identify step-size problems from the loss curve, given the plant's energy and flow data</td><td>Applied</td><td>loss curves for three step sizes with a short reading of each</td></tr>
+<tr><td><b>LO5</b></td><td>Compute the probability that an alarm signals a real fault with Bayes rule, and confirm it by seeded simulation, given the alarm's stated detection rate, false-alarm rate and fault rate</td><td>Applied</td><td>a hand calculation and a simulation that agree within the simulation's error</td></tr>
+<tr><td><b>LO6</b></td><td>Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures</td><td>Applied</td><td>estimates with error bars at three sample sizes beside the analytic value</td></tr>
+</table></div></div>
+<h2>Tools</h2>
+<div class="grid">
+<div class="card c-teal"><h3>Array computing and automatic differentiation</h3><p>NumPy with SciPy · JAX · PyTorch</p></div>
+<div class="card c-cyan"><h3>Notebook environment</h3><p>JupyterLab · marimo · a free hosted notebook service</p></div>
+<div class="card c-coral"><h3>Symbolic algebra for checking</h3><p>SymPy · Maxima</p></div>
+<div class="card c-purple"><h3>Plotting</h3><p>Matplotlib · Plotly</p></div>
+<div class="card c-green"><h3>Problem-set checking</h3><p>nbgrader · pytest</p></div>
+<div class="card c-teal"><h3>Hint-only tutor</h3><p>an open-weight model behind a tutor instruction · an approved assistant with a tutor instruction</p></div>
+</div>
+<h2>Before you start</h2>
+<h3>Prerequisites</h3>
+<ul><li>FN-101 Python for Data and AI Work</li><li>Solves a linear equation and reads a function graph at secondary-school level</li><li>Pre-work: the algebra and functions refresher labs/P0_prework_refresher.ipynb, which ends in an entry quiz</li><li>Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.</li></ul>
+<div class="note tip">The labs are notebooks. Open each one in Google Colab from the table above, or clone the repository and run them locally.</div>
+<h2>Sources</h2>
+<h3>National references</h3>
+<ul><li><a href="https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Academic-Programs-Standards-Framework-Q3.pdf">Academic Programs Standards Framework (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf">AI Ethics Principles (SDAIA)</a></li></ul>
+<h3>Libraries used in the labs</h3>
+<ul><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy: broadcasting</a></li><li><a href="https://numpy.org/doc/stable/reference/routines.linalg.html">NumPy: linear algebra (numpy.linalg)</a></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html">NumPy: random generators and seeds</a></li><li><a href="https://docs.jax.dev/en/latest/automatic-differentiation.html">JAX: automatic differentiation</a></li><li><a href="https://docs.sympy.org/latest/tutorials/intro-tutorial/calculus.html">SymPy: calculus</a></li><li><a href="https://docs.pytest.org/en/stable/getting-started.html">pytest: getting started</a></li></ul>
+<h3>The embedding model behind lab 2.4</h3>
+<ul><li><a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2">sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (model card, Apache 2.0)</a></li><li><a href="https://qdrant.github.io/fastembed/">FastEmbed (the library the trainer's tool uses to compute the supplied embeddings)</a></li></ul>
+<h3>Further reading</h3>
+<ul><li><a href="https://mml-book.github.io/">Deisenroth, Faisal and Ong: Mathematics for Machine Learning (free book)</a></li><li><a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">Goldberg (1991): What every computer scientist should know about floating-point arithmetic</a></li></ul>
+<h2>Files and links</h2>
+<div class="files">
+<a href="practice.html"><b>practice.html</b><span>Practice questions with feedback</span></a>
+<a href="index.md"><b>index.md</b><span>This page as Markdown, for an AI assistant</span></a>
+<a href="llms.txt"><b>llms.txt</b><span>The course for AI assistants (llms.txt)</span></a>
+<a href="https://github.com/SDAIAAcademy/fn-103"><b>SDAIAAcademy/fn-103</b><span>The course repository</span></a>
+</div>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Mathematics for Machine Learning: Vectors, Gradients and Probability<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 6b858b2</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T14:07:49Z","version":"2027.1.0","commit":"6b858b2"},"course":{"id":"fn-103","code":"FN-103","title":"Mathematics for Machine Learning: Vectors, Gradients and Probability","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-103/","repo":"SDAIAAcademy/fn-103","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="_engine/academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "failures_per_day": 0.8,
+  "days": 30,
+  "repair_hours": [
+    2,
+    6,
+    12
+  ],
+  "repair_probabilities": [
+    0.5,
+    0.3,
+    0.2
+  ],
+  "note": "Failures per day are Poisson; each failure takes one of three repair times. Synthetic."
+}

@@ -1,0 +1,223 @@
+{
+  "notes": [
+    {
+      "id": "N01",
+      "lang": "en",
+      "topic": "bearing",
+      "text": "High vibration on the high-pressure pump bearing; grease replaced and alignment checked."
+    },
+    {
+      "id": "N02",
+      "lang": "ar",
+      "topic": "bearing",
+      "text": "اهتزاز مرتفع في محمل مضخة الضغط العالي؛ تم تبديل الشحم وفحص المحاذاة."
+    },
+    {
+      "id": "N03",
+      "lang": "en",
+      "topic": "seal",
+      "text": "Mechanical seal leaking on the intake pump; seal replaced."
+    },
+    {
+      "id": "N04",
+      "lang": "ar",
+      "topic": "seal",
+      "text": "تسريب من مانع التسرب الميكانيكي في مضخة السحب؛ تم استبدال المانع."
+    },
+    {
+      "id": "N05",
+      "lang": "en",
+      "topic": "membrane",
+      "text": "Reverse-osmosis membranes fouled; chemical cleaning carried out."
+    },
+    {
+      "id": "N06",
+      "lang": "ar",
+      "topic": "membrane",
+      "text": "انسداد أغشية التناضح العكسي؛ تم إجراء التنظيف الكيميائي."
+    },
+    {
+      "id": "N07",
+      "lang": "en",
+      "topic": "filter",
+      "text": "Cartridge filters clogged; differential pressure high; filters changed."
+    },
+    {
+      "id": "N08",
+      "lang": "ar",
+      "topic": "filter",
+      "text": "انسداد الفلاتر الخرطوشية وارتفاع فرق الضغط؛ تم تغيير الفلاتر."
+    },
+    {
+      "id": "N09",
+      "lang": "en",
+      "topic": "motor",
+      "text": "Motor winding temperature too high; cooling fan cleaned."
+    },
+    {
+      "id": "N10",
+      "lang": "ar",
+      "topic": "motor",
+      "text": "ارتفاع حرارة ملفات المحرك؛ تم تنظيف مروحة التبريد."
+    },
+    {
+      "id": "N11",
+      "lang": "en",
+      "topic": "flowmeter",
+      "text": "Flow meter reading drifts against the second meter; recalibrated."
+    },
+    {
+      "id": "N12",
+      "lang": "ar",
+      "topic": "flowmeter",
+      "text": "قراءة عداد التدفق تنحرف عن العداد الثاني؛ تمت إعادة المعايرة."
+    },
+    {
+      "id": "N13",
+      "lang": "en",
+      "topic": "pressure",
+      "text": "Pressure transmitter reads low against the reference gauge; transmitter replaced."
+    },
+    {
+      "id": "N14",
+      "lang": "ar",
+      "topic": "pressure",
+      "text": "مرسل الضغط يقرأ أقل من مقياس المرجع؛ تم استبدال المرسل."
+    },
+    {
+      "id": "N15",
+      "lang": "en",
+      "topic": "dosing",
+      "text": "Antiscalant dosing pump stopped; air removed from the suction line."
+    },
+    {
+      "id": "N16",
+      "lang": "ar",
+      "topic": "dosing",
+      "text": "توقفت مضخة حقن مانع الترسبات؛ تمت إزالة الهواء من خط السحب."
+    },
+    {
+      "id": "N17",
+      "lang": "en",
+      "topic": "valve",
+      "text": "Control valve stuck half open; actuator serviced."
+    },
+    {
+      "id": "N18",
+      "lang": "ar",
+      "topic": "valve",
+      "text": "صمام التحكم عالق نصف مفتوح؛ تمت صيانة المشغل."
+    },
+    {
+      "id": "N19",
+      "lang": "en",
+      "topic": "power",
+      "text": "Power supply tripped during the night; breaker reset and load checked."
+    },
+    {
+      "id": "N20",
+      "lang": "ar",
+      "topic": "power",
+      "text": "انقطعت التغذية الكهربائية ليلاً؛ تمت إعادة القاطع وفحص الحمل."
+    },
+    {
+      "id": "N21",
+      "lang": "en",
+      "topic": "conductivity",
+      "text": "Product water conductivity rising; one pressure vessel isolated."
+    },
+    {
+      "id": "N22",
+      "lang": "ar",
+      "topic": "conductivity",
+      "text": "ارتفاع موصلية المياه المنتجة؛ تم عزل أحد أوعية الضغط."
+    },
+    {
+      "id": "N23",
+      "lang": "en",
+      "topic": "intake",
+      "text": "Seaweed blocking the intake screen; screen cleaned by divers."
+    },
+    {
+      "id": "N24",
+      "lang": "ar",
+      "topic": "intake",
+      "text": "أعشاب بحرية تسد مصفاة المأخذ؛ نظف الغواصون المصفاة."
+    },
+    {
+      "id": "N25",
+      "lang": "en",
+      "topic": "oil",
+      "text": "Oil level low in the gearbox; oil topped up and leak traced."
+    },
+    {
+      "id": "N26",
+      "lang": "ar",
+      "topic": "oil",
+      "text": "انخفاض مستوى الزيت في علبة التروس؛ تمت إضافة الزيت وتتبع التسريب."
+    },
+    {
+      "id": "N27",
+      "lang": "en",
+      "topic": "alarm",
+      "text": "Vibration alarm raised with no fault found; alarm threshold reviewed."
+    },
+    {
+      "id": "N28",
+      "lang": "ar",
+      "topic": "alarm",
+      "text": "صدر إنذار الاهتزاز دون وجود عطل؛ تمت مراجعة حد الإنذار."
+    },
+    {
+      "id": "N29",
+      "lang": "en",
+      "topic": "energy",
+      "text": "Energy use per cubic metre higher than last month; energy recovery device inspected."
+    },
+    {
+      "id": "N30",
+      "lang": "ar",
+      "topic": "energy",
+      "text": "استهلاك الطاقة لكل متر مكعب أعلى من الشهر الماضي؛ تم فحص جهاز استرجاع الطاقة."
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q1",
+      "lang": "en",
+      "topic": "bearing",
+      "text": "Which notes are about a pump that shakes too much?"
+    },
+    {
+      "id": "Q2",
+      "lang": "en",
+      "topic": "membrane",
+      "text": "membrane cleaning"
+    },
+    {
+      "id": "Q3",
+      "lang": "en",
+      "topic": "flowmeter",
+      "text": "two meters that disagree about the flow"
+    },
+    {
+      "id": "Q4",
+      "lang": "ar",
+      "topic": "seal",
+      "text": "تسريب ماء من المضخة"
+    },
+    {
+      "id": "Q5",
+      "lang": "ar",
+      "topic": "power",
+      "text": "انقطاع الكهرباء"
+    },
+    {
+      "id": "Q6",
+      "lang": "ar",
+      "topic": "conductivity",
+      "text": "ملوحة الماء المنتج مرتفعة"
+    }
+  ],
+  "note": "Synthetic maintenance notes. Embeddings: notes_embeddings.npz, written by _tools/make_embeddings.py."
+}

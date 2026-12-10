@@ -1,0 +1,5 @@
+numpy>=2.0
+sympy>=1.13
+matplotlib>=3.9
+jax>=0.4.30
+pytest>=8.0

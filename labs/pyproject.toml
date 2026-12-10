@@ -1,0 +1,16 @@
+[project]
+name = "fn-103-labs"
+version = "2027.1.0"
+description = "Lab notebooks for the SDAIA Academy course FN-103 Mathematics for Machine Learning"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "sympy>=1.13",
+    "matplotlib>=3.9",
+    "jax>=0.4.30",
+    "pytest>=8.0",
+    "jupyterlab>=4.4",
+]
+
+[tool.uv]
+package = false
