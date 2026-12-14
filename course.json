@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-103",
   "code": "FN-103",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "Mathematics for Machine Learning: Vectors, Gradients and Probability",
@@ -60,9 +60,9 @@
     },
     {
       "id": "LO6",
-      "text": "Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures",
+      "text": "Check independence in a log and compute \"at least one\" by the complement, and use simulation to estimate an expectation and its Monte Carlo error, showing how the error shrinks with sample size, given a model of daily pump failures",
       "level": "Applied",
-      "evidence": "estimates with error bars at three sample sizes beside the analytic value"
+      "evidence": "an independence check, and estimates with error bars at three sample sizes beside the analytic value"
     }
   ],
   "case_study": {
@@ -648,12 +648,12 @@
           }
         },
         {
-          "title": "Distributions for counts and measurements",
-          "summary": "Four distributions and what each one models: binomial, Poisson, normal and categorical",
+          "title": "Independence and distributions",
+          "summary": "When probabilities multiply, \"at least one\" as one minus \"none\", and four distributions: binomial, Poisson, normal and categorical",
           "outcomes": [
-            "Compute Poisson and binomial probabilities by hand",
-            "Match observed counts and measurement noise to a candidate distribution",
-            "Check a candidate by simulating from it with a seed"
+            "Check in a log whether two events are independent before multiplying their probabilities",
+            "Compute \"at least one\" by the complement, and Poisson and binomial probabilities by hand",
+            "Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed"
           ],
           "lo": [
             "LO6"
@@ -662,16 +662,16 @@
             "id": "4.2",
             "title": "Which distribution fits",
             "minutes": 25,
-            "summary": "Compute three Poisson probabilities by hand, then match a year of daily failure counts and 2,000 readings of sensor noise to candidate distributions, and check each match by simulating from the candidate.",
+            "summary": "Check two pumps on one feed for independence, compute \"at least one\" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation.",
             "href": "D4_2_distributions.ipynb",
             "steps": [
               {
-                "text": "By hand: three Poisson probabilities and one binomial",
-                "minutes": 6
+                "text": "By hand: independence, \"at least one\", three Poisson probabilities",
+                "minutes": 7
               },
               {
-                "text": "Failure counts: mean, variance and the share of days with none",
-                "minutes": 4
+                "text": "The fingerprint, and \"at least one\" at the plant",
+                "minutes": 5
               },
               {
                 "text": "Three candidates for the counts, compared with the data",
@@ -679,11 +679,11 @@
               },
               {
                 "text": "Sensor noise: normal or uniform",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "Simulate a year from the chosen model and compare",
-                "minutes": 4
+                "minutes": 3
               }
             ],
             "stretch": "Fault types as a categorical distribution: simulate a year of them"

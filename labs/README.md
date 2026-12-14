@@ -42,7 +42,7 @@ Run `00_setup_check.ipynb` once before Day 1.
 | Day 3 | Session 3 · Gradient descent | [`D3_3_gradient_descent.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb) |
 | Day 3 | Session 4 · Penalties and their effect | [`D3_4_penalty.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb) |
 | Day 4 | Session 1 · Conditional probability and base rates | [`D4_1_alarm_bayes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb) |
-| Day 4 | Session 2 · Distributions for counts and measurements | [`D4_2_distributions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb) |
+| Day 4 | Session 2 · Independence and distributions | [`D4_2_distributions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb) |
 | Day 4 | Session 3 · Expectation and Monte Carlo error | [`D4_3_monte_carlo_downtime.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb) |
 | Day 4 | Session 4 · Probability inside models | [`D4_4_cross_entropy_sampling.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb) |
 | Capstone | A short analysis of a second plant, Al-Sadaf | [`capstone_starter.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/capstone_starter.ipynb) |

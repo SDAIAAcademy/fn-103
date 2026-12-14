@@ -249,7 +249,7 @@ def central(f, q, h):
     <ul class="bullets">
       <li>If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.</li>
       <li>Each box knows only its <b>local slope</b>: how its output moves with each input.</li>
-      <li>The slope of the loss with respect to anything is the product of the local slopes on the path to it.</li>
+      <li>The slope of the loss for anything is the product of the local slopes on the path to it.</li>
     </ul>
     <table class="t small">
       <tr><th>Box</th><th>Local slopes</th></tr>
@@ -451,7 +451,7 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
   <div class="cols cols-3">
     <div class="card c-cyan"><h4>Still sloping down</h4><p class="small mb0">Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.</p></div>
     <div class="card c-teal"><h4>Falls, then flat</h4><p class="small mb0">Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.</p></div>
-    <div class="card c-coral"><h4>Rising</h4><p class="small mb0">Rate 1.05: every step overshoots and lands higher. Too large. Lower it first, ask questions later.</p></div>
+    <div class="card c-coral"><h4>Rising</h4><p class="small mb0">Rate 1.05: every step overshoots and lands higher. Too large: lower it first.</p></div>
   </div>
   <div class="callout warn mt"><b>The floor is not zero.</b> A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.</div>
   <aside class="notes"><p>Plot the loss, always, before looking at anything else about a training run. A fourth shape exists, a noisy plateau, and belongs to later courses where the gradient comes from a sample of the data.</p></aside>
@@ -546,11 +546,11 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <h2>Near-copies make a valley with a flat floor; a penalty tilts it</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat along that direction.</li>
-      <li>Least squares picks the lowest point of an almost level floor: wherever the noise put it. Descent crawls along it.</li>
+      <li>Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat that way.</li>
+      <li>Least squares picks the lowest point of an almost level floor, wherever the noise put it. Descent crawls.</li>
       <li>A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.</li>
     </ul>
-    <div class="card c-purple"><h4>Day 2 called it</h4><p class="small mb0">A condition number of 156.6. Day 3 calls it a flat valley. One fact about the inputs, three ways to meet it.</p></div>
+    <div class="card c-purple"><h4>Day 2 called it</h4><p class="small mb0">A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.</p></div>
   </div>
   <aside class="notes"><p>This is why the lab's row for λ = 0 uses the exact least-squares answer and not descent: say so, or a sharp participant will ask. With any penalty of 0.01 or more, 4,000 steps reach the exact penalised minimiser to four decimals.</p></aside>
 </section>
@@ -562,7 +562,7 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
     <div class="card c-teal"><h4>Convex: one valley</h4><p class="small mb0">Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.</p></div>
     <div class="card c-coral"><h4>Not convex: several valleys</h4><p class="small mb0">f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a <b>local minimum</b>.</p></div>
   </div>
-  <p class="small mt">Descent sees only the slope where it stands. The losses of neural networks are not convex: where you start and how you step change where you end.</p>
+  <p class="small mt">Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.</p>
   <aside class="notes"><p>Numbers from the stretch of lab 3.4. Keep it to this: one picture of two valleys, drawn on the board, and the sentence that a model's training run is one path through such a landscape. FN-105 takes it from there.</p></aside>
 </section>
 

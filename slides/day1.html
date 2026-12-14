@@ -14,7 +14,7 @@
     <div class="card c-coral"><h4>16 high-pressure pumps</h4><p class="small mb0">Push water through the membranes at about 62 bar and 2,980 rpm.</p></div>
     <div class="card c-cyan"><h4>12 transfer pumps</h4><p class="small mb0">Move the product water on. Medium flow, about 9 bar.</p></div>
   </div>
-  <p class="small mt">You work as <b>the junior analyst</b>, alongside the plant manager, the maintenance lead and the instrumentation engineer who looks after the instruments. Everything is synthetic and generated with a fixed seed.</p>
+  <p class="small mt">You work as <b>the junior analyst</b>, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic, generated with a fixed seed.</p>
   <aside class="notes"><p>The plant is fictional and so are its people. Say it once and clearly: no real plant, no real readings. The synthetic log has planted problems, and each lab finds one. Do not list them now.</p></aside>
 </section>
 
@@ -118,7 +118,7 @@
     <div class="card c-teal"><h4>Cosine: the same kind of behaviour?</h4><p class="small mb0">cos(A, B) = 1.000. B has the same proportions as A, at twice the size.</p></div>
     <div class="card c-coral"><h4>Distance: the same readings?</h4><p class="small mb0">|A - B| = 3 and |A - C| = 3.16. By distance, B is nearly as far from A as C is.</p></div>
   </div>
-  <div class="callout warn mt"><b>Neither is the right one.</b> A pump that behaves like its neighbours, only more so, is alike by cosine and far by distance. The stretch of lab 1.1 finds that pump.</div>
+  <div class="callout warn mt"><b>Neither is the right one.</b> A pump like its neighbours, only more so, is alike by cosine and far by distance.</div>
   <aside class="notes"><p>The stretch answer, for you: P22 and P28, cosine 0.804, distance 4.52 in scaled units. P22 is the worn high-pressure pump; it returns in lab 2.3. Do not name it now. The practical rule: use cosine when size is not the question (text embeddings, session 4 of Day 2), distance when it is.</p></aside>
 </section>
 
@@ -188,7 +188,6 @@ S v = [ 2×3 + 0×4   ] = [ 6 ]
     <ul class="bullets">
       <li>Two rows, so two dot products, so two entries.</li>
       <li>The matrix is a <b>rule</b>: a vector goes in, another comes out.</li>
-      <li>Session 1 in disguise: nothing new but the bookkeeping.</li>
     </ul>
   </div>
   <aside class="notes"><p>This is hand problem H3. Write the two dot products out slowly; the row-times-vector habit is what the rest of the day rests on.</p></aside>
@@ -199,10 +198,9 @@ S v = [ 2×3 + 0×4   ] = [ 6 ]
   <h2>A scaling matrix multiplies each channel by its own number</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Non-zero entries on the diagonal only.</li>
-      <li>S doubled the first channel and halved the second.</li>
+      <li>Non-zero entries on the diagonal only. S doubled the first channel and halved the second.</li>
       <li>A change of units is a scaling: bar to kilopascal is a factor of 100 on one channel.</li>
-      <li>So is the scaling of lab 1.1: one over each channel's standard deviation.</li>
+      <li>So is lab 1.1's scaling: one over each channel's standard deviation.</li>
     </ul>
     <pre class="code"><code class="language-python">D = np.diag(1 / X.std(axis=0))    # (8, 8)
 Z = (X - X.mean(axis=0)) @ D      # (40, 8)</code></pre>
@@ -244,7 +242,7 @@ M v = [ -2 ]   the same as R (S v)
       <li><b>The order matters.</b> S R is a different matrix.</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Swapping the order runs without an error whenever the shapes allow it, and gives a different answer.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A swapped order runs without error when the shapes allow it, and gives another answer.</div>
   <aside class="notes"><p>Hand problem H4. Compute S R on the board to show it differs: it is [[0, -2], [0.5, 0]]. Lab 1.2 step 5 checks the same thing on the vibration data.</p></aside>
 </section>
 
@@ -258,7 +256,7 @@ M v = [ -2 ]   the same as R (S v)
     <tr><td><code>X.T @ X</code></td><td>(8, 40) @ (40, 8)</td><td>(8, 8)</td><td>channel against channel</td></tr>
     <tr><td><code>R @ V</code></td><td>(2, 2) @ (240, 2)</td><td>error</td><td>2 is not 240</td></tr>
   </table>
-  <div class="callout tip mt"><b>The habit.</b> Write the shapes under the product before you run it. Most array bugs are shape bugs.</div>
+  <div class="callout tip mt"><b>The habit.</b> Write the shapes under the product before you run it.</div>
   <aside class="notes"><p>Cover the result column and ask the room row by row. The lab has five of these; four are here, so the room still has one to predict alone. A vector of shape (n,) on the right uses up the last axis.</p></aside>
 </section>
 
@@ -343,8 +341,8 @@ M v = [ -2 ]   the same as R (S v)
   <div class="kicker">Who runs the loop</div>
   <h2>Vectorising moves the loop out of Python; it does not remove it</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>A Python loop</h4><p class="small mb0">Every step looks up an object, checks its type, creates a new number object and stores it. The arithmetic is a small part of the work.</p></div>
-    <div class="card c-teal"><h4>An array expression</h4><p class="small mb0">The numbers sit side by side in memory, all of one type. A compiled loop walks over them and may use several processor cores.</p></div>
+    <div class="card c-coral"><h4>A Python loop</h4><p class="small mb0">Every step looks up an object, checks its type and creates a new number. The arithmetic is a small part of the work.</p></div>
+    <div class="card c-teal"><h4>An array expression</h4><p class="small mb0">The numbers sit side by side in memory, all of one type. A compiled loop walks over them.</p></div>
   </div>
   <div class="callout tip mt"><b>The rule.</b> If you are writing <code>for</code> over the entries of an array, look for the array expression that says the same thing.</div>
   <aside class="notes"><p>Keep this plain: no talk of caches or instruction sets. The stretch of the lab writes a product with one loop over rows, between the two extremes, and it is already close to the array speed: the fewer steps Python takes, the better.</p></aside>
@@ -377,8 +375,7 @@ Xc = X - X.mean(axis=0)  # (40, 8)</code></pre>
 X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
     <ul class="bullets">
       <li>One mean per pump has shape (40,). Lined up from the last axis, 40 meets 8.</li>
-      <li><code>keepdims=True</code> keeps the axis with length 1: (40, 1) against (40, 8) broadcasts.</li>
-      <li>An axis of length 1 always stretches.</li>
+      <li><code>keepdims=True</code> keeps an axis of length 1, and an axis of length 1 always stretches.</li>
     </ul>
   </div>
   <div class="callout warn mt"><b>Worse than an error.</b> With a square table, the wrong axis broadcasts silently and subtracts the wrong means.</div>
@@ -417,7 +414,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
       <li>A differential pressure is one: <code>dp = 1 × discharge - 1 × suction</code>.</li>
       <li>So is a unit conversion: a column in kilopascal is 100 times the column in bar.</li>
     </ul>
-    <div class="card c-purple"><h4>Why it matters</h4><p class="small mb0">A column that is a combination of others carries no information of its own. A model given both learns nothing extra and, as Day 2 shows, may behave worse.</p></div>
+    <div class="card c-purple"><h4>Why it matters</h4><p class="small mb0">A column that is a combination of others carries no information of its own. A model given both may behave worse (Day 2).</p></div>
   </div>
   <aside class="notes"><p>Tie it to session 2: X @ w is a linear combination of the columns of X with the weights w. The same operation, read by columns.</p></aside>
 </section>
@@ -489,11 +486,11 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
   <h2>On a computer, "zero" is a number smaller than a tolerance</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A float carries about 16 significant digits. An exact relation leaves a leftover near 0.0000000000001, not 0.</li>
+      <li>A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13, not 0.</li>
       <li>Round the log to two decimals and the rank reports <b>10</b>.</li>
       <li>The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.</li>
     </ul>
-    <div class="card c-purple"><h4>Singular values, in one line</h4><p class="small mb0">Ten numbers that say how much the table stretches along ten independent directions. A value near zero is a direction the table does not really have. Day 2 uses them again.</p></div>
+    <div class="card c-purple"><h4>Singular values, in one line</h4><p class="small mb0">How much the table stretches along each of ten independent directions. A value near zero is a direction the table does not really have.</p></div>
   </div>
   <aside class="notes"><p>Numbers from the stretch of lab 1.4: after rounding the singular values end 5.12, 4.10, 0.081, 0.079. This is the bridge to Day 2 session 2, where two inputs are nearly, not exactly, a combination of each other.</p></aside>
 </section>

@@ -41,8 +41,8 @@
   <div class="kicker">Which way round</div>
   <h2>The data sheet answers one question; the manager asks the other</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>P(alarm | fault) = 95%</h4><p class="small mb0">Given a fault, how often is there an alarm? The supplier measured this on pumps known to be faulty.</p></div>
-    <div class="card c-coral"><h4>P(fault | alarm) = ?</h4><p class="small mb0">Given an alarm, how often is there a fault? This is what the plant manager needs before she sends a crew.</p></div>
+    <div class="card c-teal"><h4>P(alarm | fault) = 95%</h4><p class="small mb0">Given a fault, how often is there an alarm? Measured on pumps known to be faulty.</p></div>
+    <div class="card c-coral"><h4>P(fault | alarm) = ?</h4><p class="small mb0">Given an alarm, how often is there a fault? What the manager needs before she sends a crew.</p></div>
   </div>
   <ul class="bullets mt">
     <li>The bar reads "given": a <b>conditional probability</b> is a share within a group.</li>
@@ -74,8 +74,7 @@
     hit = detection * fault_rate                        # 0.0095
     return hit / (hit + false_alarm * (1 - fault_rate)) # 0.0095 / 0.0491</code></pre>
   <ul class="bullets mt">
-    <li>Top: the share of pump-days with a fault <b>and</b> an alarm.</li>
-    <li>Bottom: the share with an alarm at all, real or false.</li>
+    <li>Top: pump-days with a fault <b>and</b> an alarm. Bottom: all pump-days with an alarm.</li>
     <li>Result: <b>0.1935</b>. The same division as 95 by 491.</li>
   </ul>
   <aside class="notes"><p>Nothing beyond the table: rates in place of counts. Participants who find the formula hard should always go back to 10,000 cases; the count is the method, the formula its shorthand.</p></aside>
@@ -152,7 +151,7 @@
     <div class="card c-purple"><h4>Normal</h4><p class="small mb0">A measurement that is the sum of many small effects. Sensor noise.</p></div>
     <div class="card c-coral"><h4>Categorical</h4><p class="small mb0">One of several named outcomes. The type of a fault; the next token.</p></div>
   </div>
-  <p class="small mt">To simulate the plant you need one of these for each uncertain quantity. Choosing it is modelling; checking it is this session.</p>
+  <p class="small mt">Choosing one for each uncertain quantity is modelling; checking it is this session.</p>
   <aside class="notes"><p>Four is enough for this course and for most of the first courses of both tracks. Each has one or two numbers that fix it completely: n and p; λ; mean and standard deviation; the list of probabilities.</p></aside>
 </section>
 
@@ -163,8 +162,44 @@
     <div class="card c-teal"><h4>Binomial: 3 pumps, each fails with probability 0.1</h4><p class="small mb0">None fails: 0.9 × 0.9 × 0.9 = <b>0.729</b><br>At least one fails: 1 - 0.729 = <b>0.271</b></p></div>
     <div class="card c-cyan"><h4>Poisson: 0.8 failures a day on average</h4><p class="small mb0">P(k) = e^(-0.8) × 0.8^k / k!<br>P(0) = <b>0.449</b>, P(1) = <b>0.359</b>, P(2) = <b>0.144</b></p></div>
   </div>
-  <div class="callout note mt"><b>Independence.</b> Multiplying 0.9 three times assumes one pump's failure tells nothing about the next. A shared power cut breaks that assumption, and the model with it.</div>
-  <aside class="notes"><p>Hand answers of lab 4.2: hide during step 1. "At least one" by the complement, one minus "none", is a trick worth naming. The independence remark is the honest footnote of every probability model in this course.</p></aside>
+  <p class="small mt">Multiplying 0.9 three times assumes the pumps fail independently. The next slide checks that assumption in a log.</p>
+  <aside class="notes"><p>Hand answers of lab 4.2: hide during step 1. "At least one" by the complement, one minus "none", is named here and computed for the whole plant two slides on.</p></aside>
+</section>
+
+<section class="slide" id="independence-check" data-lo="LO6" data-label="Independence">
+  <div class="kicker">Before you multiply</div>
+  <h2>Independent events multiply; a log can show that two are not</h2>
+  <div class="cols cols-2">
+    <table class="t">
+      <tr><th>400 days, pumps P07 and P08 on one power feed</th><th class="num">days</th><th class="num">share</th></tr>
+      <tr><td>P07 tripped</td><td class="num">40</td><td class="num">0.10</td></tr>
+      <tr><td>P08 tripped</td><td class="num">40</td><td class="num">0.10</td></tr>
+      <tr><td>both, if independent: 0.10 × 0.10</td><td class="num">4</td><td class="num">0.01</td></tr>
+      <tr class="hl"><td>both, in the log</td><td class="num">16</td><td class="num">0.04</td></tr>
+    </table>
+    <ul class="bullets">
+      <li><b>Independent</b>: P(A and B) = P(A) × P(B). Knowing A says nothing about B.</li>
+      <li>Here P(P08 | P07) = 16 / 40 = 0.40, not 0.10: a shared cause, the feed.</li>
+      <li>A spare pump on the same feed protects far less than the multiplication says.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Hand answers of lab 4.2, step 1: hide during that step. Two readings of one test: the observed joint share against the product of the two shares, or the conditional probability of Session 1 against the plain one. Every "assume independence" in this course and in the tracks that follow can be checked this way when a log exists. The numbers are the course's own.</p></aside>
+</section>
+
+<section class="slide" id="at-least-one" data-lo="LO6" data-label="At least one">
+  <div class="kicker">Lab 4.2, step 2</div>
+  <h2>"At least one" is one minus "none"; adding the chances overcounts</h2>
+  <table class="t">
+    <tr><th>Days with at least one failure among 40 pumps</th><th class="num">share</th></tr>
+    <tr class="hl"><td>observed in the plant's year</td><td class="num">0.556</td></tr>
+    <tr><td>1 - (1 - p)<sup>40</sup>, with p = 0.822 / 40 for each pump</td><td class="num">0.564</td></tr>
+    <tr><td>40 × p, adding the forty chances</td><td class="num">0.822</td></tr>
+  </table>
+  <ul class="bullets mt">
+    <li>"None fails" needs every pump to survive: (1 - p)<sup>40</sup>, if the pumps are independent.</li>
+    <li>Adding counts a day with two failures twice; with 50 pumps the sum would pass 1.</li>
+  </ul>
+  <aside class="notes"><p>Solution run on failures_daily.csv. The complement is the only easy route to "at least one": the direct route sums the chances of exactly one, exactly two and so on. The model's 0.564 sits close to the observed 0.556, a first sign that independence is a fair assumption for the plant as a whole, though not for two pumps on one feed.</p></aside>
 </section>
 
 <section class="slide" id="fingerprint" data-lo="LO6" data-label="A fingerprint">
@@ -193,8 +228,8 @@
     <tr><td class="num">3</td><td class="num">0.033</td><td class="num">0.041</td><td class="num">0.040</td><td class="num">0.032</td></tr>
   </table>
   <ul class="bullets mt">
-    <li>Forty pumps that each fail rarely <b>is</b> a count of rare events: the two models agree to two decimals.</li>
-    <li>The normal curve has the right mean and spread, the wrong shape, and puts 7.5% of days below zero failures.</li>
+    <li>Forty pumps that each fail rarely <b>is</b> a count of rare events: the two agree to two decimals.</li>
+    <li>The normal curve has the right mean and spread, the wrong shape, and 7.5% of days below zero.</li>
   </ul>
   <aside class="notes"><p>Solution run. Total gap to the observed shares: 0.032 for Poisson, 0.039 for binomial, 0.262 for normal. The lesson about the normal curve matters: matching a mean and a standard deviation is not fitting a distribution.</p></aside>
 </section>
@@ -229,24 +264,24 @@
   <aside class="notes"><p>This is the idea the rest of the day runs on: use the model to produce many worlds and see whether ours is an ordinary one. If the plant had 60% of days without failure, the Poisson model with this mean would be wrong, however good the mean looked.</p></aside>
 </section>
 
-<section class="slide" id="check-distribution" data-lo="LO6">
+<section class="slide" id="check-at-least-one" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
-  <h2>Which model first?</h2>
+  <h2>How often is at least one down?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The instrumentation engineer counts membrane leaks per week over two years: mean 1.3, variance 1.4, and 29% of weeks with none. Which model does the junior analyst try first, and how does she check it?</p>
+    <p class="lead">Six dosing pumps are each down on a given day with probability 0.05, independently. On what share of days is at least one of them down?</p>
     <div class="opts">
-      <div class="opt" data-why="Matches the mean and spread only: a count this small is skewed and cannot be negative">Normal with mean 1.3; compare the means</div>
-      <div class="opt" data-ok>Poisson with mean 1.3; compare simulated weeks with the real ones</div>
-      <div class="opt" data-why="Picks the model for named outcomes: a count is a number, not a category">Categorical; compare the most common value</div>
-      <div class="opt" data-why="Assumes every count is equally likely, which the 29% of zero weeks already contradicts">Uniform from 0 to 3; compare the ranges</div>
+      <div class="opt" data-why="Adds the six chances, which counts days with two pumps down twice">0.30</div>
+      <div class="opt" data-why="This is the share of days with none down, 0.95 to the sixth">0.735</div>
+      <div class="opt" data-ok>0.265</div>
+      <div class="opt" data-why="This is the chance that all six are down on one day">0.05 to the sixth</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A count of rare events with variance close to its mean points to a Poisson. It predicts 27% of weeks with none, and a simulation shows whether 29% is within its ordinary range.</div>
+    <div class="callout tip why"><b>Why.</b> None down: 0.95<sup>6</sup> = 0.735. At least one down is the complement: 1 - 0.735 = 0.265.</div>
   </div>
-  <aside class="notes"><p>Answer: B. e to the power -1.3 is 0.273: participants can check with the formula of the lab.</p></aside>
+  <aside class="notes"><p>Answer: C. Then ask what changes if the six pumps share one chemical supply: independence fails, days with several pumps down become more common, and the share with at least one down falls below 0.265.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>Step 1 on paper, with the value of e to the -0.8 given. Typical problems: forgetting that 0! is 1; comparing a simulated year with the real one day by day. Quick mode simulates 200 years in place of 1,000. The lab loads its two files and needs no earlier lab.</p></aside>
+  <aside class="notes"><p>Step 1 on paper, with the value of e to the -0.8 given. Typical problems: multiplying the two shares when the question asks what the log shows; adding the forty chances for "at least one"; forgetting that 0! is 1; comparing a simulated year with the real one day by day. Quick mode simulates 200 years in place of 1,000. The lab loads its two files and needs no earlier lab.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -393,10 +428,10 @@ estimate = np.mean(months)</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>One month's downtime is lumpy and skewed.</li>
-      <li>The <b>mean</b> of 100 months, computed again and again, piles up in a normal curve around the truth: the <b>central limit theorem</b>.</li>
-      <li>So 95% of estimates land within 1.96 standard errors: Session 2's "95% within 2".</li>
+      <li>The <b>mean</b> of 100 months, computed again and again, piles up in a normal curve: the <b>central limit theorem</b>.</li>
+      <li>So 95% of estimates land within 1.96 standard errors.</li>
     </ul>
-    <div class="card c-teal"><h4>The stretch checks it</h4><p class="small mb0">500 repeated estimates from 100 months each: their spread is 3.28; the average standard error they reported is 3.15. The bar contained 124.8 in 93.8% of the runs.</p></div>
+    <div class="card c-teal"><h4>The stretch checks it</h4><p class="small mb0">500 estimates from 100 months each: spread 3.28, average reported standard error 3.15. The bar contained 124.8 in 93.8% of runs.</p></div>
   </div>
   <aside class="notes"><p>The stretch of lab 4.3. The error bar is honest: what each run claims about its own uncertainty matches how the runs actually scatter. That is the property that makes a standard error worth reporting.</p></aside>
 </section>
@@ -448,10 +483,9 @@ estimate = np.mean(months)</code></pre>
   <div class="kicker">Scoring a model that predicts probabilities</div>
   <h2>Likelihood asks how probable the model made what actually happened</h2>
   <ul class="bullets">
-    <li>A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing. The model gave the truth <b>0.70</b>.</li>
+    <li>A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing: the truth got <b>0.70</b>.</li>
     <li>Over many cases, multiply those probabilities: the <b>likelihood</b> of the data under the model.</li>
-    <li>Products of many small numbers vanish, so take the logarithm: the product becomes a sum.</li>
-    <li>Flip the sign and average: a <b>loss</b> to make small. Its name is cross-entropy.</li>
+    <li>Take the logarithm so the product becomes a sum; flip the sign and average: a <b>loss</b>, cross-entropy.</li>
   </ul>
   <aside class="notes"><p>The logarithm of a product is the sum of the logarithms: that is the only property of logarithms needed. A product of a thousand probabilities near 0.5 underflows a float; their logarithms add up without trouble. Day 2's floating-point slide once more.</p></aside>
 </section>
@@ -513,51 +547,35 @@ estimate = np.mean(months)</code></pre>
   <aside class="notes"><p>The hand case: 7.389 divided by 11.107. The scores before the softmax are called logits in the literature; participants will meet the word in FN-105.</p></aside>
 </section>
 
-<section class="slide" id="temperature" data-lo="LO5" data-label="Temperature">
-  <div class="kicker">Lab 4.4, step 4</div>
-  <h2>Temperature divides the scores: low sharpens, high flattens</h2>
+<section class="slide" id="temperature" data-lo="LO5" data-label="Temperature and sampling">
+  <div class="kicker">Lab 4.4, steps 4 and 5</div>
+  <h2>Temperature divides the scores; then one token is drawn</h2>
   <table class="t">
-    <tr><th>Next token after "The bearing on pump P22 is"</th><th class="num">score</th><th class="num">T = 0.5</th><th class="num">T = 1</th><th class="num">T = 1.5</th></tr>
-    <tr><td>worn</td><td class="num">3.0</td><td class="num">0.767</td><td class="num">0.526</td><td class="num">0.414</td></tr>
-    <tr><td>hot</td><td class="num">2.2</td><td class="num">0.155</td><td class="num">0.236</td><td class="num">0.243</td></tr>
-    <tr><td>noisy</td><td class="num">1.8</td><td class="num">0.070</td><td class="num">0.159</td><td class="num">0.186</td></tr>
-    <tr><td>blue</td><td class="num">-2.0</td><td class="num">0.000</td><td class="num">0.004</td><td class="num">0.015</td></tr>
+    <tr><th>After "The bearing on pump P22 is"</th><th class="num">score</th><th class="num">T = 0.5</th><th class="num">T = 1</th><th class="num">T = 1.5</th><th class="num">drawn in 1,000 at T = 1.5</th></tr>
+    <tr><td>worn</td><td class="num">3.0</td><td class="num">0.767</td><td class="num">0.526</td><td class="num">0.414</td><td class="num">393</td></tr>
+    <tr><td>hot</td><td class="num">2.2</td><td class="num">0.155</td><td class="num">0.236</td><td class="num">0.243</td><td class="num">266</td></tr>
+    <tr><td>noisy</td><td class="num">1.8</td><td class="num">0.070</td><td class="num">0.159</td><td class="num">0.186</td><td class="num"></td></tr>
+    <tr><td>blue</td><td class="num">-2.0</td><td class="num">0.000</td><td class="num">0.004</td><td class="num">0.015</td><td class="num">12</td></tr>
   </table>
-  <p class="small mt">Four of the lab's six tokens. The scores were written by hand for the lab; no model produced them. Temperature changes nothing the model knows, only how its scores become a draw.</p>
-  <aside class="notes"><p>With T = 2 the hand case goes from 0.665 to 0.506 for the top option. At a temperature near zero the top token is certain to be drawn; that is what "deterministic" settings of a language model approximate.</p></aside>
-</section>
-
-<section class="slide" id="sampling" data-lo="LO5" data-label="Sampling">
-  <div class="kicker">Lab 4.4, step 5</div>
-  <h2>A language model draws its next token; a seed makes the draw repeatable</h2>
-  <div class="cols cols-2">
-    <table class="t">
-      <tr><th>1,000 draws</th><th class="num">T = 0.5</th><th class="num">expected</th><th class="num">T = 1.5</th><th class="num">expected</th></tr>
-      <tr><td>worn</td><td class="num">761</td><td class="num">767</td><td class="num">393</td><td class="num">414</td></tr>
-      <tr><td>hot</td><td class="num">153</td><td class="num">155</td><td class="num">266</td><td class="num">243</td></tr>
-      <tr><td>blue</td><td class="num">0</td><td class="num">0</td><td class="num">12</td><td class="num">15</td></tr>
-    </table>
-    <ul class="bullets">
-      <li>The counts match the probabilities within the sampling error of 1,000 draws: session 3, on tokens.</li>
-      <li>At T = 1.5 the bearing is "blue" 12 times in 1,000.</li>
-      <li>The same prompt can give different answers. That is the design, not a fault.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Solution run, seed 103. This is the hand-over to FN-105 and to the fluency of everyday use: variation between runs, the meaning of a temperature setting and why a rare wrong token can appear are all one categorical draw. The stretch finds the temperature at which "worn" is drawn half the time: 1.09.</p></aside>
+  <ul class="bullets mt">
+    <li>Low T sharpens, high T flattens. The model's knowledge does not change, only the draw.</li>
+    <li>Draws match the probabilities within sampling error; a seed makes them repeatable.</li>
+  </ul>
+  <aside class="notes"><p>Four of the lab's six tokens; the scores were written by hand for the lab and no model produced them. With T = 2 the hand case of the softmax slide goes from 0.665 to 0.506 for the top option; near zero the top token is certain. Solution run, seed 103: at T = 0.5, worn 761 against 767 expected. The stretch finds the temperature at which "worn" is drawn half the time: 1.09. What temperature does to a language model's answers, measured over many runs, is FN-105's subject.</p></aside>
 </section>
 
 <section class="slide" id="check-cross-entropy" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Which model would you rather have?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B is right on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?</p>
+    <p class="lead">On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?</p>
     <div class="opts">
       <div class="opt" data-ok>B: its probabilities can be trusted; A is badly wrong when it is wrong</div>
       <div class="opt" data-why="Ranks by accuracy alone, though the crews will act on the probabilities">A: it is right more often, and that is what counts</div>
       <div class="opt" data-why="Reads a higher loss as more information, when lower cross-entropy is better">A: a higher cross-entropy shows more confident predictions</div>
       <div class="opt" data-why="Thinks the two measures must agree and one test must be faulty">Neither: the two numbers contradict each other</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A cross-entropy of 1.9 at 90% accuracy means the mistakes were made with near-certainty. When decisions use the probabilities, honest ones matter more than four points of accuracy.</div>
+    <div class="callout tip why"><b>Why.</b> A cross-entropy of 1.9 at 90% accuracy means the mistakes were made with near-certainty. When decisions use the probabilities, honest ones matter more.</div>
   </div>
   <aside class="notes"><p>Answer: A, the option that names model B. If the model's top choice were all that was used, the answer could differ: the measure must fit the use. That sentence is the bridge to the evaluation courses of both tracks.</p></aside>
 </section>
@@ -575,7 +593,7 @@ estimate = np.mean(months)</code></pre>
     <div class="card c-coral"><h4>3 · An alarm</h4><p class="small mb0">What its alarm means, by Bayes rule and by seeded simulation with its error.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>Each result beside a hand check, within a stated tolerance. Data in <code>labs/data/capstone</code>, starter <code>capstone_starter.ipynb</code>.</li>
+    <li>Each result beside a hand check, within a stated tolerance. Starter: <code>capstone_starter.ipynb</code>.</li>
     <li>Then a ten-minute oral check: you rework one step with new numbers, without an assistant.</li>
   </ul>
   <aside class="notes"><p>Walk through labs/capstone_starter.ipynb. An assistant may be used freely for the capstone code; the hand checks and the oral are the participant's own. Scoring: correctness 35, hand checks 20, interpretation 25, reproducibility 20. Al-Sadaf has its own seed and its own numbers, so nothing can be copied from this week's labs but the method.</p></aside>

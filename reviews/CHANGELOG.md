@@ -1,0 +1,15 @@
+# Changes
+
+## 2027.2.0 (2026-12-14)
+
+Source: the alignment of the AI Engineering and Data Science tracks (one owner per concept, exam-style practice items, pace).
+
+- Re-aimed: Day 4 Session 2 is now "Independence and distributions". This course owns independence, "at least one" by the complement and conditional probability; later courses build on them.
+- Added: `independence-check` (day 4): two pumps on one feed, the observed joint share against the product of the shares, and P(P08 given P07).
+- Added: `at-least-one` (day 4): one minus "none" at the plant (0.564 against 0.556 observed), and why adding the chances (0.822) overcounts.
+- Changed: Lab 4.2 step 1 adds the independence check by hand; step 2 adds "at least one" at the plant; steps re-timed to 7, 5, 6, 4 and 3 minutes. Reference results and the answer key updated.
+- Changed: the Session 2 checkpoint is `check-at-least-one`; the former distribution checkpoint is covered by the practice questions.
+- Merged: `temperature` and `sampling` (day 4) into one slide: this course keeps the softmax with a temperature and the draw; what temperature does to a language model's answers is FN-105's.
+- Changed: outcome LO6 (adds the independence check and "at least one"); the outcomes of Day 4 Session 2.
+- Tightened: on-slide text of all four days (pace).
+- Added: twenty exam-style practice questions, at least one per teaching session; `q-gd-04`, `q-pen-02` and `q-pen-03` now have four options, and `q-pen-02` chooses the penalty on unseen days.

@@ -23,7 +23,7 @@ Participants learn the minimum mathematics both badges assume and compute every 
 | LO3 | Describe derivatives, gradients and the chain rule on a computational graph, and trace one backward pass by hand, given a two-parameter model of energy use | Awareness | a hand-drawn graph with each partial derivative, matching a finite-difference check |
 | LO4 | Implement gradient descent for a small model and identify step-size problems from the loss curve, given the plant's energy and flow data | Applied | loss curves for three step sizes with a short reading of each |
 | LO5 | Compute the probability that an alarm signals a real fault with Bayes rule, and confirm it by seeded simulation, given the alarm's stated detection rate, false-alarm rate and fault rate | Applied | a hand calculation and a simulation that agree within the simulation's error |
-| LO6 | Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures | Applied | estimates with error bars at three sample sizes beside the analytic value |
+| LO6 | Check independence in a log and compute "at least one" by the complement, and use simulation to estimate an expectation and its Monte Carlo error, showing how the error shrinks with sample size, given a model of daily pump failures | Applied | an independence check, and estimates with error bars at three sample sizes beside the analytic value |
 
 <!-- academy:units -->
 ## Units
@@ -33,7 +33,7 @@ Participants learn the minimum mathematics both badges assume and compute every 
 | Day 1 | Data as vectors | Vectors and similarity; Matrices as transformations; Loops versus vectorised code; Rank and redundant sensors | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Structure and fit | Projection and least squares; When least squares misbehaves; Covariance and principal components; Language models use the same algebra | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Gradients | Derivatives as local slopes; The chain rule on a graph; Gradient descent; Penalties and their effect | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Probability and simulation | Conditional probability and base rates; Distributions for counts and measurements; Expectation and Monte Carlo error; Probability inside models | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Probability and simulation | Conditional probability and base rates; Independence and distributions; Expectation and Monte Carlo error; Probability inside models | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: a second plant and the oral check |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
