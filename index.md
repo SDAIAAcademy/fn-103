@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/fn-103/index.html"
 
 # Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمالات
+الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمال
 
 Data & AI Foundations Track · 4 teaching days + capstone day · 26 hours · Level 100
 
@@ -199,4 +199,4 @@ A short analysis of a second synthetic plant: principal components of its sensor
 
 SDAIA Academy · Data & AI Foundations Track · Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit b0eb0d4
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 02acbb0

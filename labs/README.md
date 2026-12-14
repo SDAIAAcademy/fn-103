@@ -1,6 +1,6 @@
 # Mathematics for Machine Learning: labs
 
-Hands-on notebooks for the SDAIA Academy course **FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability (الرياضيات لتعلّم الآلة: المتجهات والتدرّجات والاحتمالات)**. Every lab works on the synthetic log of **Al-Marjan Desalination Plant**, a fictional reverse-osmosis plant with 40 pumps. Every lab computes its idea twice: step 1 by hand on paper, the rest in array code that is checked against the hand value. Each lab starts from supplied files, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability (الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمال)**. Every lab works on the synthetic log of **Al-Marjan Desalination Plant**, a fictional reverse-osmosis plant with 40 pumps. Every lab computes its idea twice: step 1 by hand on paper, the rest in array code that is checked against the hand value. Each lab starts from supplied files, so none depends on an earlier one.
 
 **Nothing here calls or downloads a model, and no key is needed.** A laptop processor or a free Colab runtime is enough.
 
