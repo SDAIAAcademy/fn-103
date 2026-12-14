@@ -50,22 +50,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Cosine similarity, by hand and for 40 pumps | [`D1_1_cosine_similarity.ipynb`](labs/D1_1_cosine_similarity.ipynb) |
-| 1.2 | Day 1 · Session 2 | Scaling and rotation, shape first | [`D1_2_scaling_rotation.ipynb`](labs/D1_2_scaling_rotation.ipynb) |
-| 1.3 | Day 1 · Session 3 | A loop against a vectorised product | [`D1_3_loop_vs_vectorised.ipynb`](labs/D1_3_loop_vs_vectorised.ipynb) |
-| 1.4 | Day 1 · Session 4 | The two redundant sensors | [`D1_4_rank_redundant_sensors.ipynb`](labs/D1_4_rank_redundant_sensors.ipynb) |
-| 2.1 | Day 2 · Session 1 | Energy against flow by the normal equations | [`D2_1_normal_equations.ipynb`](labs/D2_1_normal_equations.ipynb) |
-| 2.2 | Day 2 · Session 2 | Two flow meters that agree too well | [`D2_2_collinear_sensors.ipynb`](labs/D2_2_collinear_sensors.ipynb) |
-| 2.3 | Day 2 · Session 3 | Eight channels to two components | [`D2_3_principal_components.ipynb`](labs/D2_3_principal_components.ipynb) |
-| 2.4 | Day 2 · Session 4 | Ranking maintenance notes with supplied embeddings | [`D2_4_embedding_ranking.ipynb`](labs/D2_4_embedding_ranking.ipynb) |
-| 3.1 | Day 3 · Session 1 | Analytic against finite-difference derivatives | [`D3_1_finite_differences.ipynb`](labs/D3_1_finite_differences.ipynb) |
-| 3.2 | Day 3 · Session 2 | One backward pass by hand | [`D3_2_backward_pass.ipynb`](labs/D3_2_backward_pass.ipynb) |
-| 3.3 | Day 3 · Session 3 | Three learning rates, three loss curves | [`D3_3_gradient_descent.ipynb`](labs/D3_3_gradient_descent.ipynb) |
-| 3.4 | Day 3 · Session 4 | A penalty on coefficient size | [`D3_4_penalty.ipynb`](labs/D3_4_penalty.ipynb) |
-| 4.1 | Day 4 · Session 1 | What an alarm means, by hand and by simulation | [`D4_1_alarm_bayes.ipynb`](labs/D4_1_alarm_bayes.ipynb) |
-| 4.2 | Day 4 · Session 2 | Which distribution fits | [`D4_2_distributions.ipynb`](labs/D4_2_distributions.ipynb) |
-| 4.3 | Day 4 · Session 3 | Expected monthly downtime with error bars | [`D4_3_monte_carlo_downtime.ipynb`](labs/D4_3_monte_carlo_downtime.ipynb) |
-| 4.4 | Day 4 · Session 4 | Cross-entropy and sampling at two temperatures | [`D4_4_cross_entropy_sampling.ipynb`](labs/D4_4_cross_entropy_sampling.ipynb) |
+| 1.1 | Day 1 · Session 1 | Cosine similarity, by hand and for 40 pumps | [`D1_1_cosine_similarity.ipynb`](labs/D1_1_cosine_similarity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_1_cosine_similarity.ipynb) |
+| 1.2 | Day 1 · Session 2 | Scaling and rotation, shape first | [`D1_2_scaling_rotation.ipynb`](labs/D1_2_scaling_rotation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_2_scaling_rotation.ipynb) |
+| 1.3 | Day 1 · Session 3 | A loop against a vectorised product | [`D1_3_loop_vs_vectorised.ipynb`](labs/D1_3_loop_vs_vectorised.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_3_loop_vs_vectorised.ipynb) |
+| 1.4 | Day 1 · Session 4 | The two redundant sensors | [`D1_4_rank_redundant_sensors.ipynb`](labs/D1_4_rank_redundant_sensors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_4_rank_redundant_sensors.ipynb) |
+| 2.1 | Day 2 · Session 1 | Energy against flow by the normal equations | [`D2_1_normal_equations.ipynb`](labs/D2_1_normal_equations.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_1_normal_equations.ipynb) |
+| 2.2 | Day 2 · Session 2 | Two flow meters that agree too well | [`D2_2_collinear_sensors.ipynb`](labs/D2_2_collinear_sensors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_2_collinear_sensors.ipynb) |
+| 2.3 | Day 2 · Session 3 | Eight channels to two components | [`D2_3_principal_components.ipynb`](labs/D2_3_principal_components.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_3_principal_components.ipynb) |
+| 2.4 | Day 2 · Session 4 | Ranking maintenance notes with supplied embeddings | [`D2_4_embedding_ranking.ipynb`](labs/D2_4_embedding_ranking.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_4_embedding_ranking.ipynb) |
+| 3.1 | Day 3 · Session 1 | Analytic against finite-difference derivatives | [`D3_1_finite_differences.ipynb`](labs/D3_1_finite_differences.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_1_finite_differences.ipynb) |
+| 3.2 | Day 3 · Session 2 | One backward pass by hand | [`D3_2_backward_pass.ipynb`](labs/D3_2_backward_pass.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_2_backward_pass.ipynb) |
+| 3.3 | Day 3 · Session 3 | Three learning rates, three loss curves | [`D3_3_gradient_descent.ipynb`](labs/D3_3_gradient_descent.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb) |
+| 3.4 | Day 3 · Session 4 | A penalty on coefficient size | [`D3_4_penalty.ipynb`](labs/D3_4_penalty.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb) |
+| 4.1 | Day 4 · Session 1 | What an alarm means, by hand and by simulation | [`D4_1_alarm_bayes.ipynb`](labs/D4_1_alarm_bayes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb) |
+| 4.2 | Day 4 · Session 2 | Which distribution fits | [`D4_2_distributions.ipynb`](labs/D4_2_distributions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb) |
+| 4.3 | Day 4 · Session 3 | Expected monthly downtime with error bars | [`D4_3_monte_carlo_downtime.ipynb`](labs/D4_3_monte_carlo_downtime.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb) |
+| 4.4 | Day 4 · Session 4 | Cross-entropy and sampling at two temperatures | [`D4_4_cross_entropy_sampling.ipynb`](labs/D4_4_cross_entropy_sampling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
