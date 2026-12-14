@@ -192,7 +192,7 @@ Lab 1.1 · 25 min
 
 Compute the cosine between three small pump profiles by hand, then between all 40 pumps with one matrix product, and see why the channels are scaled first.
 
-[D1_1_cosine_similarity.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_1_cosine_similarity.ipynb)
+[D1_1_cosine_similarity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_1_cosine_similarity.ipynb)
 
 - [ ] By hand: dot products, norms and cosines of three profiles (H1, H2) (7 min)
 - [ ] The same three in array code, checked against your hand values (4 min)
@@ -324,7 +324,7 @@ Lab 1.2 · 25 min
 
 Scale and rotate a small vector by hand, predict the shape of five products before running them, standardise the pump table with one diagonal matrix and rotate a misaligned vibration sensor back into place.
 
-[D1_2_scaling_rotation.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_2_scaling_rotation.ipynb)
+[D1_2_scaling_rotation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_2_scaling_rotation.ipynb)
 
 - [ ] By hand: a scaling and a rotation applied to one vector (H3, H4) (6 min)
 - [ ] Predict five shapes, then run them (5 min)
@@ -436,7 +436,7 @@ Lab 1.3 · 25 min
 
 Count the floating-point operations of a small product by hand, write the product as three loops, time it against the array operator and confirm that both do the same number of operations.
 
-[D1_3_loop_vs_vectorised.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_3_loop_vs_vectorised.ipynb)
+[D1_3_loop_vs_vectorised.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_3_loop_vs_vectorised.ipynb)
 
 - [ ] By hand: the operations of one small product, and a broadcast shape (H5) (5 min)
 - [ ] The product as three loops, with an operation counter (7 min)
@@ -541,7 +541,7 @@ Lab 1.4 · 25 min
 
 Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten of the hourly log that are linear combinations of others and write each relation as an equation.
 
-[D1_4_rank_redundant_sensors.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_4_rank_redundant_sensors.ipynb)
+[D1_4_rank_redundant_sensors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_4_rank_redundant_sensors.ipynb)
 
 - [ ] By hand: the rank of a 3 by 3 matrix (H6) (5 min)
 - [ ] The rank of the hourly log: ten columns, how many independent (4 min)
@@ -723,7 +723,7 @@ Lab 2.1 · 25 min
 
 Fit a line through four points by hand, fit the plant's 90 days of energy against flow with the normal equations, and check that the residuals are orthogonal to the inputs.
 
-[D2_1_normal_equations.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_1_normal_equations.ipynb)
+[D2_1_normal_equations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_1_normal_equations.ipynb)
 
 - [ ] By hand: the normal equations for four points (8 min)
 - [ ] The design matrix and the normal equations in code (6 min)
@@ -846,7 +846,7 @@ Lab 2.2 · 25 min
 
 Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meters that nearly agree, on two halves of the data, and record how far the coefficients swing.
 
-[D2_2_collinear_sensors.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_2_collinear_sensors.ipynb)
+[D2_2_collinear_sensors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_2_collinear_sensors.ipynb)
 
 - [ ] By hand: one system, two right-hand sides, two very different answers (6 min)
 - [ ] Fit on the two meters, first half and second half (7 min)
@@ -972,7 +972,7 @@ Lab 2.3 · 25 min
 
 Find the principal directions of four points by hand, then reduce the eight channels of the 40 pumps to two components, plot the pumps and name what the plot shows.
 
-[D2_3_principal_components.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_3_principal_components.ipynb)
+[D2_3_principal_components.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_3_principal_components.ipynb)
 
 - [ ] By hand: covariance, two directions and the share each explains (8 min)
 - [ ] Covariance of the eight scaled channels (4 min)
@@ -1086,7 +1086,7 @@ Lab 2.4 · 25 min
 
 Rank three toy notes against a query by hand, then rank 30 short Arabic and English maintenance notes against six queries with supplied embeddings, and measure how much the language of a note moves its score.
 
-[D2_4_embedding_ranking.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_4_embedding_ranking.ipynb)
+[D2_4_embedding_ranking.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_4_embedding_ranking.ipynb)
 
 - [ ] By hand: rank three notes against a query in two dimensions (5 min)
 - [ ] Load the embeddings: shapes and norms (3 min)
@@ -1250,7 +1250,7 @@ Lab 3.1 · 25 min
 
 Differentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate.
 
-[D3_1_finite_differences.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_1_finite_differences.ipynb)
+[D3_1_finite_differences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_1_finite_differences.ipynb)
 
 - [ ] By hand: the derivative at one point and two forward differences (6 min)
 - [ ] The analytic derivative and a forward difference in code (5 min)
@@ -1374,7 +1374,7 @@ Lab 3.2 · 25 min
 
 Draw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library.
 
-[D3_2_backward_pass.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_2_backward_pass.ipynb)
+[D3_2_backward_pass.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_2_backward_pass.ipynb)
 
 - [ ] By hand: draw the graph, forward values, then every partial derivative (9 min)
 - [ ] Check the two gradients with finite differences (4 min)
@@ -1482,7 +1482,7 @@ Lab 3.3 · 25 min
 
 Take gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows.
 
-[D3_3_gradient_descent.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_3_gradient_descent.ipynb)
+[D3_3_gradient_descent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb)
 
 - [ ] By hand: two steps at each of three step sizes (6 min)
 - [ ] The loss and its gradient for the energy curve (5 min)
@@ -1589,7 +1589,7 @@ Lab 3.4 · 25 min
 
 Work out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths.
 
-[D3_4_penalty.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D3_4_penalty.ipynb)
+[D3_4_penalty.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb)
 
 - [ ] By hand: the minimiser with a penalty, at two strengths (5 min)
 - [ ] The penalised loss and its gradient (5 min)
@@ -1755,7 +1755,7 @@ Lab 4.1 · 25 min
 
 Compute the chance that an alarm means a real fault from the alarm's three stated rates, by counting 10,000 pump-days and by Bayes rule, confirm it with a seeded simulation, and write two sentences for the plant manager.
 
-[D4_1_alarm_bayes.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D4_1_alarm_bayes.ipynb)
+[D4_1_alarm_bayes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb)
 
 - [ ] By hand: 10,000 pump-days in four boxes, then Bayes rule (7 min)
 - [ ] Bayes rule as a function (3 min)
@@ -1862,7 +1862,7 @@ Lab 4.2 · 25 min
 
 Compute three Poisson probabilities by hand, then match a year of daily failure counts and 2,000 readings of sensor noise to candidate distributions, and check each match by simulating from the candidate.
 
-[D4_2_distributions.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D4_2_distributions.ipynb)
+[D4_2_distributions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
 
 - [ ] By hand: three Poisson probabilities and one binomial (6 min)
 - [ ] Failure counts: mean, variance and the share of days with none (4 min)
@@ -1992,7 +1992,7 @@ Lab 4.3 · 25 min
 
 Compute the expected repair time and the expected monthly downtime by hand, then estimate the monthly downtime by simulation at three sample sizes, with error bars, beside the analytic value.
 
-[D4_3_monte_carlo_downtime.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D4_3_monte_carlo_downtime.ipynb)
+[D4_3_monte_carlo_downtime.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb)
 
 - [ ] By hand: expected repair time, its variance, expected monthly downtime (7 min)
 - [ ] Simulate one month of failures and repairs (5 min)
@@ -2123,7 +2123,7 @@ Lab 4.4 · 25 min
 
 Compute the cross-entropy of three predictions by hand, compute it for three sets of predicted fault probabilities, then turn a given set of next-token scores into probabilities at two temperatures and sample tokens from each with a seed.
 
-[D4_4_cross_entropy_sampling.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D4_4_cross_entropy_sampling.ipynb)
+[D4_4_cross_entropy_sampling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb)
 
 - [ ] By hand: three cross-entropies, and a softmax at two temperatures (7 min)
 - [ ] Cross-entropy as a function (4 min)

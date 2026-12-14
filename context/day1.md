@@ -176,7 +176,7 @@ Lab 1.1 · 25 min
 
 Compute the cosine between three small pump profiles by hand, then between all 40 pumps with one matrix product, and see why the channels are scaled first.
 
-[D1_1_cosine_similarity.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_1_cosine_similarity.ipynb)
+[D1_1_cosine_similarity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_1_cosine_similarity.ipynb)
 
 - [ ] By hand: dot products, norms and cosines of three profiles (H1, H2) (7 min)
 - [ ] The same three in array code, checked against your hand values (4 min)
@@ -308,7 +308,7 @@ Lab 1.2 · 25 min
 
 Scale and rotate a small vector by hand, predict the shape of five products before running them, standardise the pump table with one diagonal matrix and rotate a misaligned vibration sensor back into place.
 
-[D1_2_scaling_rotation.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_2_scaling_rotation.ipynb)
+[D1_2_scaling_rotation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_2_scaling_rotation.ipynb)
 
 - [ ] By hand: a scaling and a rotation applied to one vector (H3, H4) (6 min)
 - [ ] Predict five shapes, then run them (5 min)
@@ -420,7 +420,7 @@ Lab 1.3 · 25 min
 
 Count the floating-point operations of a small product by hand, write the product as three loops, time it against the array operator and confirm that both do the same number of operations.
 
-[D1_3_loop_vs_vectorised.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_3_loop_vs_vectorised.ipynb)
+[D1_3_loop_vs_vectorised.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_3_loop_vs_vectorised.ipynb)
 
 - [ ] By hand: the operations of one small product, and a broadcast shape (H5) (5 min)
 - [ ] The product as three loops, with an operation counter (7 min)
@@ -525,7 +525,7 @@ Lab 1.4 · 25 min
 
 Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten of the hourly log that are linear combinations of others and write each relation as an equation.
 
-[D1_4_rank_redundant_sensors.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D1_4_rank_redundant_sensors.ipynb)
+[D1_4_rank_redundant_sensors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_4_rank_redundant_sensors.ipynb)
 
 - [ ] By hand: the rank of a 3 by 3 matrix (H6) (5 min)
 - [ ] The rank of the hourly log: ten columns, how many independent (4 min)

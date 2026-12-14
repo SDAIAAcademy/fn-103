@@ -165,7 +165,7 @@ Lab 2.1 · 25 min
 
 Fit a line through four points by hand, fit the plant's 90 days of energy against flow with the normal equations, and check that the residuals are orthogonal to the inputs.
 
-[D2_1_normal_equations.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_1_normal_equations.ipynb)
+[D2_1_normal_equations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_1_normal_equations.ipynb)
 
 - [ ] By hand: the normal equations for four points (8 min)
 - [ ] The design matrix and the normal equations in code (6 min)
@@ -288,7 +288,7 @@ Lab 2.2 · 25 min
 
 Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meters that nearly agree, on two halves of the data, and record how far the coefficients swing.
 
-[D2_2_collinear_sensors.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_2_collinear_sensors.ipynb)
+[D2_2_collinear_sensors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_2_collinear_sensors.ipynb)
 
 - [ ] By hand: one system, two right-hand sides, two very different answers (6 min)
 - [ ] Fit on the two meters, first half and second half (7 min)
@@ -414,7 +414,7 @@ Lab 2.3 · 25 min
 
 Find the principal directions of four points by hand, then reduce the eight channels of the 40 pumps to two components, plot the pumps and name what the plot shows.
 
-[D2_3_principal_components.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_3_principal_components.ipynb)
+[D2_3_principal_components.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_3_principal_components.ipynb)
 
 - [ ] By hand: covariance, two directions and the share each explains (8 min)
 - [ ] Covariance of the eight scaled channels (4 min)
@@ -528,7 +528,7 @@ Lab 2.4 · 25 min
 
 Rank three toy notes against a query by hand, then rank 30 short Arabic and English maintenance notes against six queries with supplied embeddings, and measure how much the language of a note moves its score.
 
-[D2_4_embedding_ranking.ipynb](https://sdaiaacademy.github.io/fn-103/labs/D2_4_embedding_ranking.ipynb)
+[D2_4_embedding_ranking.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_4_embedding_ranking.ipynb)
 
 - [ ] By hand: rank three notes against a query in two dimensions (5 min)
 - [ ] Load the embeddings: shapes and norms (3 min)

@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/fn-103/slides/day1.md
   - Compute a dot product, a norm and a cosine by hand
   - Explain why cosine ignores length and distance does not
   - Compute every pairwise cosine of 40 profiles with one matrix product
-  - [Lab 1.1: Cosine similarity, by hand and for 40 pumps (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D1_1_cosine_similarity.ipynb)
+  - [Lab 1.1: Cosine similarity, by hand and for 40 pumps (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_1_cosine_similarity.ipynb)
 - **Session 2: Matrices as transformations**
   - Compute a matrix times a vector by hand
   - Predict the shape of a product before running it
   - Apply scaling and rotation matrices to a table of readings
-  - [Lab 1.2: Scaling and rotation, shape first (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D1_2_scaling_rotation.ipynb)
+  - [Lab 1.2: Scaling and rotation, shape first (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_2_scaling_rotation.ipynb)
 - **Session 3: Loops versus vectorised code**
   - Count the multiplications and additions of a matrix product
   - Explain why an array expression runs faster than the same loop
   - Predict the shape that broadcasting gives
-  - [Lab 1.3: A loop against a vectorised product (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D1_3_loop_vs_vectorised.ipynb)
+  - [Lab 1.3: A loop against a vectorised product (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_3_loop_vs_vectorised.ipynb)
 - **Session 4: Rank and redundant sensors**
   - Explain rank as the number of independent columns
   - Compute the rank of a small matrix by hand
   - Find which sensor tags are combinations of others, and which
-  - [Lab 1.4: The two redundant sensors (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D1_4_rank_redundant_sensors.ipynb)
+  - [Lab 1.4: The two redundant sensors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D1_4_rank_redundant_sensors.ipynb)
 
 ### Day 2: Structure and fit
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/fn-103/slides/day2.md
   - Solve the normal equations for a line through four points by hand
   - Fit energy against flow with array code
   - Check that the residuals are orthogonal to every input column
-  - [Lab 2.1: Energy against flow by the normal equations (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D2_1_normal_equations.ipynb)
+  - [Lab 2.1: Energy against flow by the normal equations (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_1_normal_equations.ipynb)
 - **Session 2: When least squares misbehaves**
   - Explain why nearly collinear inputs make coefficients unstable
   - Measure a condition number and say what it predicts
   - Show that the prediction stays stable while the coefficients swing
-  - [Lab 2.2: Two flow meters that agree too well (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D2_2_collinear_sensors.ipynb)
+  - [Lab 2.2: Two flow meters that agree too well (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_2_collinear_sensors.ipynb)
 - **Session 3: Covariance and principal components**
   - Compute a covariance matrix and its principal directions by hand for a small case
   - Reduce eight channels to two components with array code
   - Read a component plot: groups, and a point that fits none
-  - [Lab 2.3: Eight channels to two components (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D2_3_principal_components.ipynb)
+  - [Lab 2.3: Eight channels to two components (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_3_principal_components.ipynb)
 - **Session 4: Language models use the same algebra**
   - Rank texts against a query with one matrix product
   - Explain what an embedding is, without the model
   - Measure one way embeddings carry the habits of their training text
-  - [Lab 2.4: Ranking maintenance notes with supplied embeddings (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D2_4_embedding_ranking.ipynb)
+  - [Lab 2.4: Ranking maintenance notes with supplied embeddings (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D2_4_embedding_ranking.ipynb)
 
 ### Day 3: Gradients
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/fn-103/slides/day3.md
   - Compute a derivative by hand and by finite differences
   - Explain why the step can be too large and too small
   - Compute the two partial derivatives of a two-parameter model
-  - [Lab 3.1: Analytic against finite-difference derivatives (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D3_1_finite_differences.ipynb)
+  - [Lab 3.1: Analytic against finite-difference derivatives (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_1_finite_differences.ipynb)
 - **Session 2: The chain rule on a graph**
   - Draw a computation as a graph and run it forward
   - Trace one backward pass by hand
   - Check a hand gradient against finite differences and automatic differentiation
-  - [Lab 3.2: One backward pass by hand (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D3_2_backward_pass.ipynb)
+  - [Lab 3.2: One backward pass by hand (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_2_backward_pass.ipynb)
 - **Session 3: Gradient descent**
   - Carry out gradient descent steps by hand
   - Implement gradient descent for a two-parameter model
   - Identify a step size that is too small or too large from the loss curve
-  - [Lab 3.3: Three learning rates, three loss curves (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D3_3_gradient_descent.ipynb)
+  - [Lab 3.3: Three learning rates, three loss curves (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb)
 - **Session 4: Penalties and their effect**
   - Explain what a penalty on coefficient size does to a fit
   - Add a penalty to a loss and to its gradient
   - Measure the effect of the penalty on the fit and on the coefficients
-  - [Lab 3.4: A penalty on coefficient size (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D3_4_penalty.ipynb)
+  - [Lab 3.4: A penalty on coefficient size (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb)
 
 ### Day 4: Probability and simulation
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/fn-103/slides/day4.md
   - Compute the probability that an alarm means a fault by counting and by Bayes rule
   - Confirm the result with a seeded simulation and its error
   - State in plain words what the alarm can and cannot support
-  - [Lab 4.1: What an alarm means, by hand and by simulation (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D4_1_alarm_bayes.ipynb)
+  - [Lab 4.1: What an alarm means, by hand and by simulation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb)
 - **Session 2: Distributions for counts and measurements**
   - Compute Poisson and binomial probabilities by hand
   - Match observed counts and measurement noise to a candidate distribution
   - Check a candidate by simulating from it with a seed
-  - [Lab 4.2: Which distribution fits (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D4_2_distributions.ipynb)
+  - [Lab 4.2: Which distribution fits (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
 - **Session 3: Expectation and Monte Carlo error**
   - Compute an expectation and a variance by hand
   - Estimate an expectation by simulation with its Monte Carlo error
   - Show that the error shrinks with the square root of the sample size
-  - [Lab 4.3: Expected monthly downtime with error bars (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D4_3_monte_carlo_downtime.ipynb)
+  - [Lab 4.3: Expected monthly downtime with error bars (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb)
 - **Session 4: Probability inside models**
   - Compute a cross-entropy by hand
   - Compare sets of predicted probabilities by their cross-entropy
   - Sample from a distribution at two temperatures with a seed and compare the frequencies
-  - [Lab 4.4: Cross-entropy and sampling at two temperatures (25 min)](https://sdaiaacademy.github.io/fn-103/labs/D4_4_cross_entropy_sampling.ipynb)
+  - [Lab 4.4: Cross-entropy and sampling at two temperatures (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb)
 
 ### Capstone: Capstone: a second plant and the oral check
 
@@ -199,4 +199,4 @@ A short analysis of a second synthetic plant: principal components of its sensor
 
 SDAIA Academy · Data & AI Foundations Track · Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 6b858b2
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit b0eb0d4
