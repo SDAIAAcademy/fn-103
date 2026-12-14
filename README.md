@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمالات
+الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمال
 
 Data & AI Foundations Track · SDAIA Academy · FN-103 · Level 100
 
