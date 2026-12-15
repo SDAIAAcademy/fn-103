@@ -208,22 +208,22 @@
     {
       "id": "q-mat-04",
       "type": "single",
-      "prompt": "The instrumentation engineer stores 500 readings of a three-axis vibration sensor one per row, in a matrix V of shape (500, 3). A rotation matrix R of shape (3, 3) turns one reading, written as a column, into the pump's own axes. The junior analyst must rotate every reading and keep one row per reading. Which expression does this, and what shape does it return?",
+      "prompt": "The instrumentation engineer stores 500 readings of a three-axis vibration sensor one per row, in a matrix V of shape (500, 3). A rotation matrix R of shape (3, 3) rotates one reading, written as a column v, into the pump's own axes as R @ v. The junior analyst must rotate every reading at once and keep one row per reading. Which expression does this?",
       "options": [
-        "R @ V, which turns every reading into the pump's axes and returns a (500, 3) matrix",
-        "V @ R.T, which turns every reading into the pump's axes and returns a (500, 3) matrix",
-        "V @ R, which turns every reading into the pump's axes and returns a (500, 3) matrix",
-        "R @ V.T, which turns every reading into the pump's axes and returns a (500, 3) matrix"
+        "R @ V, which returns the 500 rotated readings as a (500, 3) matrix",
+        "R @ V.T, which returns the 500 rotated readings as a (3, 500) matrix",
+        "V @ R, which returns the 500 rotated readings as a (500, 3) matrix",
+        "V @ R.T, which returns the 500 rotated readings as a (500, 3) matrix"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "A column reading turns as R v. A row reading turns as v R.T, so all rows at once are V @ R.T: (500, 3) @ (3, 3) gives (500, 3). R @ V fails because the inner numbers 3 and 500 differ, V @ R turns the readings the opposite way, and R @ V.T returns (3, 500).",
+      "explanation": "A column reading rotates as R @ v. Written as a row, the same rotation is v @ R.T, so all rows at once are V @ R.T: (500, 3) @ (3, 3) gives (500, 3), one row per reading. R @ V fails, because the inner sizes 3 and 500 differ. R @ V.T rotates every reading correctly but gives (3, 500), one column per reading. V @ R rotates the readings the opposite way, by the inverse of R.",
       "misconceptions": [
-        "Puts the matrix on the left as for one column vector; the inner numbers 3 and 500 do not agree, so it fails",
-        "",
-        "Forgets the transpose: with readings in rows, V @ R turns them the opposite way, by R's inverse",
-        "Predicts the wrong shape: (3, 3) @ (3, 500) gives (3, 500), one column per reading"
+        "Puts the matrix on the left as for one column; the inner sizes 3 and 500 do not match, so it fails",
+        "Rotates the readings correctly but forgets the layout: (3, 500) holds one column per reading, not one row",
+        "Forgets the transpose: with readings in rows, V @ R rotates them the opposite way, by the inverse of R",
+        ""
       ],
       "lo": [
         "LO1"
@@ -1243,19 +1243,19 @@
       "prompt": "A model a + b z is fitted by gradient descent, with z = flow² between 50 and 170. The loss rises at every rate above 0.00005, and below that rate the intercept a hardly moves. Which change helps most?",
       "options": [
         "Collect more days of data before fitting",
-        "Scale z to mean 0 and spread 1 before fitting",
         "Start from larger values of a and b",
-        "Lower the rate further and run many more steps"
+        "Lower the rate further and run many more steps",
+        "Scale z to mean 0 and spread 1 before fitting"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "With z in the hundreds the loss is very steep along b and almost flat along a, so no single rate suits both. Scaling the input makes the two directions alike.",
       "misconceptions": [
         "Treats a problem of the method as a problem of the data",
-        "",
         "Hopes a new starting point changes the shape of the loss",
-        "Fights the shape of the loss with the rate, which then crawls along a"
+        "Fights the shape of the loss with the rate, which then crawls along a",
+        ""
       ],
       "lo": [
         "LO4"
@@ -1954,19 +1954,19 @@
       "type": "single",
       "prompt": "Two fault classifiers are scored on the same four failures. For each failure, the junior analyst lists the probability each model gave to the true fault type. Model A gave 0.8, 0.8, 0.8 and 0.8. Model B gave 0.99, 0.99, 0.99 and 0.05. Which model has the lower mean cross-entropy, and why?",
       "options": [
+        "Model A, about 0.22 against 0.76, because one confident miss costs B about 3.0",
         "Model B, about 0.01 against 0.22, since three of its four answers are nearly certain",
         "They are about equal, since both give the truth a mean probability near 0.8",
-        "Model A, about 0.22 against 0.76, because one confident miss costs B about 3.0",
         "Model A, because cross-entropy rewards any model that is never above 0.8"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Cross-entropy is the mean of -ln(p). Model A: -ln 0.8 = 0.223 on each failure, mean 0.22. Model B: three times -ln 0.99 = 0.010 and once -ln 0.05 = 3.00, mean (0.03 + 3.00) / 4 = 0.76. One confident miss outweighs three near-certain hits.",
       "misconceptions": [
+        "",
         "Looks at the typical case and ignores the one confident miss that dominates the mean",
         "Averages the probabilities instead of the losses; -ln(p) punishes a probability of 0.05 heavily",
-        "",
         "Thinks the loss punishes confidence itself; it punishes confidence in the wrong answer"
       ],
       "lo": [
