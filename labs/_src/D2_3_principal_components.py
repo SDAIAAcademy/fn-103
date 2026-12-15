@@ -145,7 +145,8 @@ print("share of the variance per component:", np.round(share, 3))
 print(f"the first two together: {share[:2].sum():.1%}")
 U.check(np.all(np.diff(values) <= 1e-12), "eigenvalues sorted from largest to smallest")
 U.check(np.allclose(C @ V[:, 0], values[0] * V[:, 0]), "C @ v = eigenvalue × v for the first direction, as in step 1")
-U.check(abs(V[:, 0] @ V[:, 1]) < 1e-10 and abs(V[:, 0] @ V[:, 0] - 1) < 1e-10, "the directions have length 1 and are orthogonal")
+# The tolerance 1e-6 also covers the reference directions, which are stored rounded to 8 decimals
+U.check(abs(V[:, 0] @ V[:, 1]) < 1e-6 and abs(V[:, 0] @ V[:, 0] - 1) < 1e-6, "the directions have length 1 and are orthogonal")
 for c in range(2):
     print(f"component {c + 1}:", {ch: round(float(v), 2) for ch, v in zip(U.CHANNELS, V[:, c])})
 
