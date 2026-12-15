@@ -80,7 +80,7 @@
   <aside class="notes"><p>Press 1: what the top and bottom count. Press 2: the result. Nothing beyond the table: rates in place of counts. Participants who find the formula hard should always go back to 10,000 cases; the count is the method, the formula its shorthand.</p></aside>
 </section>
 
-<section class="slide" id="base-rate" data-lo="LO5" data-label="The base rate">
+<section class="slide" id="base-rate" data-lo="LO5" data-label="Commoner faults">
   <div class="kicker">What moves the answer</div>
   <h2>What does the same alarm mean where faults are more common?</h2>
   <div class="bars">
@@ -160,7 +160,7 @@
   <div class="kicker">By hand</div>
   <h2>Counting failures: three pumps, then a day at the plant</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Binomial: 3 pumps, each fails with probability 0.1</h4><p class="small mb0">None fails: 0.9 × 0.9 × 0.9 = <b>0.729</b><br>At least one fails, the <dfn>complement</dfn> of none: 1 - 0.729 = <b>0.271</b></p></div>
+    <div class="card c-teal"><h4>Binomial: 3 pumps, each fails with probability 0.1</h4><p class="small mb0">None fails: 0.9 × 0.9 × 0.9 = <b>0.729</b><br>At least one fails, the <dfn>complement</dfn> of none, every other case: 1 - 0.729 = <b>0.271</b></p></div>
     <div class="card c-cyan frag" data-frag="pois"><h4>Poisson: 0.8 failures a day on average</h4><p class="small mb0">P(k) = e^(-0.8) × 0.8^k / k!<br>P(0) = <b>0.449</b>, P(1) = <b>0.359</b>, P(2) = <b>0.144</b></p></div>
   </div>
   <div class="callout recap mt frag" data-frag="pois"><b>Recap.</b> <b>e</b> is a constant, about 2.718. <b>k!</b>, k factorial, is 1 × 2 × … × k, and 0! = 1.</div>
@@ -168,7 +168,7 @@
   <aside class="notes"><p>Hand answers of lab 4.2: hide during step 1. Press 1: the Poisson case, with the recap line for e and k!. Press 2: the assumption behind the multiplication. "At least one" by the complement, one minus "none", is named here and computed for the whole plant two slides on.</p></aside>
 </section>
 
-<section class="slide" id="independence-check" data-lo="LO6" data-label="Independence">
+<section class="slide" id="independence-check" data-lo="LO6" data-label="Two pumps">
   <div class="kicker">Before you multiply</div>
   <h2>Does one pump's trip say anything about another's?</h2>
   <div class="cols cols-2">
@@ -214,14 +214,14 @@
   </div>
   <ul class="bullets mt">
     <li class="frag">Mean and variance nearly equal: the fingerprint of a Poisson count.</li>
-    <li class="frag">A variance far above the mean means failures come in bursts; far below, that they are rationed.</li>
+    <li class="frag">A variance far above the mean means failures come in bursts; far below, that they are spread evenly.</li>
   </ul>
   <aside class="notes"><p>Lab 4.2, step 2. Press 1: the variance. Press 2: the fingerprint. Press 3: what other values would mean. From the plant's year in failures_daily.csv. Two numbers before any plot: mean and variance. It takes ten seconds and rules distributions in or out.</p></aside>
 </section>
 
 <section class="slide" id="counts-table" data-lo="LO6" data-label="Three candidates">
   <div class="kicker">Three candidates</div>
-  <h2>Poisson and binomial fit the counts; the normal curve does not</h2>
+  <h2>Which model matches the observed days?</h2>
   <table class="t">
     <tr><th class="num">failures in a day</th><th class="num">observed</th><th class="num">Poisson</th><th class="num">binomial, 40 pumps</th><th class="num">normal</th></tr>
     <tr><td class="num">0</td><td class="num">0.444</td><td class="num">0.440</td><td class="num">0.436</td><td class="num">0.288</td></tr>
@@ -243,7 +243,7 @@
     <tr><th>2,000 errors of a pressure transmitter</th><th class="num">within 1 standard deviation</th><th class="num">within 2</th></tr>
     <tr class="hl"><td>observed</td><td class="num">69.1%</td><td class="num">95.2%</td></tr>
     <tr class="frag" data-frag="m"><td>normal curve</td><td class="num">68.3%</td><td class="num">95.4%</td></tr>
-    <tr class="frag" data-frag="m"><td>uniform band</td><td class="num">57.7%</td><td class="num">100%</td></tr>
+    <tr class="frag" data-frag="m"><td>uniform band: any error equally likely</td><td class="num">57.7%</td><td class="num">100%</td></tr>
   </table>
   <ul class="bullets mt">
     <li class="frag">Standard deviation 0.12 bar, mean error -0.002: no offset.</li>
@@ -326,7 +326,7 @@
 
 <section class="slide" id="monthly-downtime" data-lo="LO6" data-label="Monthly downtime">
   <div class="kicker">From one repair to a month</div>
-  <h2>Expected monthly downtime is 124.8 hours; no month is obliged to deliver it</h2>
+  <h2>Expected monthly downtime is 124.8 hours; no single month delivers it</h2>
   <div class="cols cols-2">
     <pre class="code l"><code class="language-text">30 days × 0.8 failures × 5.2 hours
 = 124.8 hours</code></pre>

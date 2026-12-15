@@ -45,11 +45,11 @@
   <h2>What this course assumes</h2>
   <ul class="bullets">
     <li>In Python a <b>list</b> holds values in order, a <b>for loop</b> repeats a step for each, a <b>function</b> returns an output.</li>
-    <li class="frag">The <b>mean</b> is the sum of n numbers divided by n; <b>Σ</b> means "add them all up".</li>
+    <li class="frag">The <b>mean</b> is the sum of n numbers divided by n.</li>
     <li class="frag">A <b>square root</b> undoes a square. <b>Pythagoras</b>: a right triangle's long side is √(a² + b²) for short sides a and b.</li>
   </ul>
   <p class="xsmall muted mt">More in FN-101 and the pre-work notebook.</p>
-  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they are used: lists and loops in session 3 (a loop against an array), functions in every lab; the mean in the next slides, where each channel is scaled; the square root and Pythagoras on the norm slide, later this session. If several people cannot say a line back, the line is still all the course needs; point them to the pre-work notebook and its entry quiz.</p></aside>
+  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they are used: lists and loops in session 3 (a loop against an array), functions in every lab; the mean in the next slides, where each channel is scaled (Σ, "add them all up", is recapped on Day 2 where it is first used); the square root and Pythagoras on the norm slide, later this session. If several people cannot say a line back, the line is still all the course needs; point them to the pre-work notebook and its entry quiz.</p></aside>
 </section>
 
 <section class="slide" id="reading-is-vector" data-lo="LO1" data-label="A vector">
@@ -86,7 +86,7 @@
       <div class="card c-coral frag"><h4>A · C</h4><p class="mb0">2×2 + 2×(-1) + 1×2 = <b>4</b></p></div>
     </div>
   </div>
-  <div class="callout tip mt frag"><b>Two vectors in, one number out:</b> large when big entries share places and signs.</div>
+  <div class="callout tip mt frag"><b>Two vectors in, one number out:</b> large when big entries line up in place and sign.</div>
   <aside class="notes"><p>The three profiles are the hand case of lab 1.1. Work A·B on the board with the room; press 1 shows it. Then let them do A·C alone in 30 seconds; press 2 shows it. Press 3: the summary. Point at the negative entry of C: a product of opposite signs pulls the sum down. In code this is a @ b.</p></aside>
 </section>
 
@@ -126,7 +126,7 @@
 
 <section class="slide" id="cosine-vs-distance" data-lo="LO1" data-label="Cosine or distance">
   <div class="kicker">Two questions, two measures</div>
-  <h2>Is B like A? Cosine and distance answer differently</h2>
+  <h2>Is B like A? Two measures, two answers</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Cosine: the same kind of behaviour?</h4><p class="small mb0">cos(A, B) = 1.000. B has the same proportions as A, at twice the size.</p></div>
     <div class="card c-coral frag"><h4>Distance: the same readings?</h4><p class="small mb0">The norm of the difference: |A - B| = 3, |A - C| = 3.16. B is nearly as far from A as C is.</p></div>
@@ -135,8 +135,8 @@
   <aside class="notes"><p>Ask the room: is B like A? Take both answers. Press 1: by cosine, identical. Press 2: by distance, the norm of A - B, B is nearly as far from A as C is. Press 3: neither measure is the right one; the question decides. The stretch answer, for you: P22 and P28, cosine 0.804, distance 4.52 in scaled units. P22 is the worn high-pressure pump; it returns in lab 2.3. Do not name it now. The practical rule: use cosine when size is not the question (text embeddings, session 4 of Day 2), distance when it is.</p></aside>
 </section>
 
-<section class="slide" id="scale-first" data-lo="LO1 LO2" data-label="Scale first">
-  <div class="kicker">Scaling channels</div>
+<section class="slide" id="scale-first" data-lo="LO1 LO2" data-label="Raw units">
+  <div class="kicker">Comparing pumps</div>
   <h2>In raw units every pump looks like every other pump</h2>
   <div class="cols cols-2 mid">
     <div class="stat"><div class="big">0.787 to 1.000</div><div class="lbl">cosines of the 40 pumps in raw units</div></div>
@@ -152,7 +152,7 @@
 
 <section class="slide" id="all-pairs" data-lo="LO1 LO2" data-label="All pairs">
   <div class="kicker">From two pumps to forty</div>
-  <h2>One matrix product computes all 1,600 cosines</h2>
+  <h2>One line of code computes all 1,600 cosines</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">R = Z / np.sqrt((Z * Z).sum(axis=1, keepdims=True))
 S = R @ R.T        # (40, 8) @ (8, 40)</code></pre>
@@ -325,9 +325,9 @@ M v = [ -2 ]   the same as R (S v)
   <aside class="notes"><p>Hand problem of lab 1.3, step 1. Have the room count for (2, 3) @ (3, 2) before press 1, which shows the count. Presses 2 and 3: the same count for any shapes. Press 4: the total, m × n × p, and the name of the unit. The loop in the lab carries a counter that must print 12 and 8.</p></aside>
 </section>
 
-<section class="slide" id="cubic-growth" data-lo="LO1" data-label="Cubic growth">
+<section class="slide" id="cubic-growth" data-lo="LO1" data-label="Bigger products">
   <div class="kicker">Growth</div>
-  <h2>How much more work is a square product of twice the size?</h2>
+  <h2>How much more work when both matrices double in size?</h2>
   <div class="bars">
     <div class="row"><span>n = 40</span><div class="bar c-teal" style="--w:1.6%"></div><span class="val">64,000</span></div>
     <div class="row frag"><span>n = 80</span><div class="bar c-cyan" style="--w:12.5%"></div><span class="val">512,000</span></div>
@@ -358,7 +358,7 @@ M v = [ -2 ]   the same as R (S v)
     <div class="card c-teal frag"><h4>An array expression</h4><p class="small mb0">The numbers sit side by side in memory, all of one type. A compiled loop walks over them.</p></div>
   </div>
   <div class="callout tip mt frag"><b>The rule.</b> If you are writing <code>for</code> over the entries of an array, look for the array expression that says the same thing.</div>
-  <aside class="notes"><p>Ask where the time went, if the count of operations is the same. Press 1: what a Python loop spends its time on. Press 2: what the array expression does instead. Press 3: the rule. Keep this plain: no talk of caches or instruction sets. The stretch of the lab writes a product with one loop over rows, between the two extremes, and it is already close to the array speed: the fewer steps Python takes, the better.</p></aside>
+  <aside class="notes"><p>Before press 1, ask what a Python loop spends its time on; press 1 shows it. Press 2: what the array expression does instead. Press 3: the rule. Keep this plain: no talk of caches or instruction sets. The stretch of the lab writes a product with one loop over rows, between the two extremes, and it is already close to the array speed: the fewer steps Python takes, the better.</p></aside>
 </section>
 
 <section class="slide" id="broadcasting" data-lo="LO1" data-label="Broadcasting">
@@ -374,7 +374,7 @@ Xc = X - X.mean(axis=0)  # (40, 8)</code></pre>
       <li class="frag">One line replaces a double loop over 320 entries.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask how (40, 8) minus (8,) can work at all. Press 1: shapes line up from the last axis. Press 2: the missing axis is repeated. Press 3: what the one line saves. Lab 1.3 step 4 checks the broadcast against the double loop. Stress "from the last axis": it is the whole rule at this level. Sources: the NumPy guide on broadcasting, listed on the course page.</p></aside>
+  <aside class="notes"><p>Press 1: shapes line up from the last axis. Ask which axis gets repeated before press 2, which shows it. Press 3: what the one line saves. Lab 1.3 step 4 checks the broadcast against the double loop. Stress "from the last axis": it is the whole rule at this level. Sources: the NumPy guide on broadcasting, listed on the course page.</p></aside>
 </section>
 
 <section class="slide" id="broadcast-fails" data-lo="LO1" data-label="When it fails">
@@ -432,7 +432,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
   <aside class="notes"><p>Press 1: the definition in words. Presses 2 and 3: two on the plant. Press 4: why it matters. Tie it to session 2: X @ w is a linear combination of the columns of X with the weights w. The same operation, read by columns.</p></aside>
 </section>
 
-<section class="slide" id="independence" data-lo="LO1" data-label="Independence">
+<section class="slide" id="independence" data-lo="LO1" data-label="Independent columns">
   <div class="kicker">Does this column add anything?</div>
   <h2>Columns are <dfn data-term="independent columns|linearly independent">independent</dfn> when none is a combination of the others</h2>
   <div class="cols cols-2">
@@ -454,7 +454,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
   <div class="cols cols-3">
     <div class="stat frag"><div class="big">2</div><div class="lbl">rank of T: three columns, one relation</div></div>
     <div class="stat frag"><div class="big">10</div><div class="lbl">the most a (720, 10) log can have</div></div>
-    <div class="stat frag"><div class="big">8</div><div class="lbl">rank of the hourly log of train A</div></div>
+    <div class="stat frag"><div class="big">8</div><div class="lbl">rank of the hourly log of train A, one process line</div></div>
   </div>
   <ul class="bullets mt">
     <li class="frag">Counting independent rows gives the same number.</li>
@@ -468,7 +468,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
   <h2>The rank says how many columns are redundant, not which</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li class="frag">Try to write each tag as a combination of the other nine.</li>
+      <li class="frag">Try to write each tag (a column) as a combination of the other nine.</li>
       <li class="frag">Look at the <b>leftover</b>: the tag minus its best combination.</li>
       <li class="frag">A leftover of zero: the tag is in an exact relation.</li>
     </ul>
@@ -499,7 +499,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works</code></pre>
   <h2>On a computer, "zero" is any number smaller than a <dfn>tolerance</dfn> you choose</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li class="frag">A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13, not 0.</li>
+      <li class="frag">A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13 (10⁻¹³), not 0.</li>
       <li class="frag">Round the log to two decimals and the rank reports <b>10</b>.</li>
       <li class="frag" data-frag="sv">The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.</li>
     </ul>

@@ -76,7 +76,7 @@ def central(f, q, h):
   <aside class="notes"><p>The hand answers of lab 3.1, step 1: hide during that step. Press 1: a smaller step. Press 2: the exact value. Press 3: the pattern. Ask "so make h as small as you can?" and let the room answer before the next slide.</p></aside>
 </section>
 
-<section class="slide" id="two-errors" data-lo="LO3" data-label="Two errors">
+<section class="slide" id="two-errors" data-lo="LO3" data-label="Step size">
   <div class="kicker">Choosing the step</div>
   <h2>How small should the step be?</h2>
   <div class="cols cols-32">
@@ -154,7 +154,7 @@ def central(f, q, h):
   <h2>A <dfn>partial derivative</dfn> moves one input and holds the others still</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The model's <dfn data-term="parameter">parameters</dfn> a and b set its curve. Its <dfn>loss</dfn> L(a, b) is the mean squared residual over the 90 days.</li>
+      <li>The model's <dfn data-term="parameter">parameters</dfn> a and b set its curve: a + b q². Its <dfn>loss</dfn> L(a, b) is the mean squared residual over the 90 days.</li>
       <li class="frag">L has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.</li>
       <li class="frag">Stacked into a vector they are the <dfn>gradient</dfn>. It points where the loss rises fastest.</li>
     </ul>
@@ -226,7 +226,7 @@ def central(f, q, h):
 
 <section class="slide" id="forward-pass" data-lo="LO3" data-label="Forward">
   <div class="kicker">Forward</div>
-  <h2>The forward pass computes each box from the ones before it</h2>
+  <h2>The <dfn>forward pass</dfn> computes each box from the ones before it</h2>
   <div class="flow">
     <div class="step c-teal"><b>u = 9</b>3²</div>
     <div class="arrow frag" data-frag="v">→</div>
@@ -279,12 +279,12 @@ def central(f, q, h):
   </div>
   <ul class="bullets mt">
     <li class="frag">At the box p = a + v the value -9 also goes to the leaf a: <b>dL/da = -9</b>.</li>
-    <li class="frag">b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.</li>
+    <li class="frag">b is nine times as large as a, because it is multiplied by u = 9 on its way to the loss.</li>
   </ul>
   <aside class="notes"><p>Press 1: through r and p. Press 2: through v to b. Press 3: the branch to a. Press 4: why b is louder. Walk it on the board's graph, writing each value next to its arrow. Both gradients are negative: the model predicts too little, so raising either parameter helps. The finite-difference check of the lab gives -9.0000 and -81.0000.</p></aside>
 </section>
 
-<section class="slide" id="tape" data-lo="LO3" data-label="A tape">
+<section class="slide" id="tape" data-lo="LO3" data-label="A program does it">
   <div class="kicker">Gradients in code</div>
   <h2>The bookkeeping is mechanical, so a program does it</h2>
   <div class="cols cols-2">
@@ -321,11 +321,11 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
       <tr><th>Route</th><th class="num">dL/da</th><th class="num">dL/db</th></tr>
       <tr><td>by hand</td><td class="num">-9</td><td class="num">-81</td></tr>
       <tr class="frag"><td>finite differences</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
-      <tr class="frag" data-frag="lib"><td>your tape</td><td class="num">-9.0</td><td class="num">-81.0</td></tr>
+      <tr class="frag" data-frag="lib"><td>your code</td><td class="num">-9.0</td><td class="num">-81.0</td></tr>
       <tr class="frag" data-frag="lib"><td>a library</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
     </table>
   </div>
-  <div class="callout tip mt frag"><b>Why it matters.</b> Finite differences cost two loss evaluations per parameter; one backward walk serves a million. Training a <b>neural network</b>, a model of many layers, rests on it, as <dfn>backpropagation</dfn>.</div>
+  <div class="callout tip mt frag"><b>Why it matters.</b> Finite differences cost two loss evaluations per parameter; one backward walk serves a million. Training a <b>neural network</b>, a model of many layers, rests on this backward walk, there called <dfn>backpropagation</dfn>.</div>
   <aside class="notes"><p>Press 1: finite differences agree with the hand values. Press 2: the tape and a library agree too. Press 3: why it matters. JAX is one such library, PyTorch another; they are interchangeable for this purpose. Library floats are 32-bit by default: about seven digits, so compare with a tolerance. Sources: the JAX guide to automatic differentiation, on the course page.</p></aside>
 </section>
 
@@ -556,7 +556,7 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <aside class="notes"><p>Press 1: what least squares and descent do on a flat floor. Press 2: what the penalty does. Press 3: the same fact in Day 2's words. This is why the lab's row for λ = 0 uses the exact least-squares answer and not descent: say so, or a sharp participant will ask. With any penalty of 0.01 or more, 4,000 steps reach the exact penalised minimiser to four decimals.</p></aside>
 </section>
 
-<section class="slide" id="convexity" data-lo="LO4" data-label="Convex or not">
+<section class="slide" id="convexity" data-lo="LO4" data-label="Lowest point">
   <div class="kicker">One valley or several</div>
   <h2>Does descent always find the lowest point?</h2>
   <div class="cols cols-2">
@@ -571,12 +571,12 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <div class="kicker">A dial you must defend</div>
   <h2>The penalty strength is a choice, and the data used to fit cannot make it</h2>
   <ul class="bullets">
-    <li>On the data you fit, the fit error is always lowest at λ = 0: the table above says so.</li>
+    <li>On the data you fit, the fit error is always lowest at λ = 0: the two-meter table says so.</li>
     <li class="frag">The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.</li>
     <li class="frag">Choose the λ that predicts the unseen days best, and report how you chose.</li>
   </ul>
-  <div class="callout tip mt frag"><b>Carry this forward.</b> Holding data back to choose a setting is the central habit of both badge tracks.</div>
-  <aside class="notes"><p>Ask how to choose λ, if not on the fitted data, before press 1. Press 2: the rule. Press 3: the habit. One slide, no lab step: the entry lists penalties, not validation. It is here so that nobody leaves thinking λ is picked by taste. The two-halves step of the lab is the seed of the idea.</p></aside>
+  <div class="callout tip mt frag"><b>Carry this forward.</b> Holding data back to choose a setting is a central habit of building models.</div>
+  <aside class="notes"><p>Ask how to choose λ, if not on the fitted data, before press 1. Press 2: the rule. Press 3: the habit. One slide, no lab step: this course teaches penalties, not validation. It is here so that nobody leaves thinking λ is picked by taste. The two-halves step of the lab is the seed of the idea.</p></aside>
 </section>
 
 <section class="slide" id="check-penalty" data-lo="LO4">

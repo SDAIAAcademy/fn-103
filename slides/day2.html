@@ -75,6 +75,7 @@
       <div class="card c-cyan frag"><h4>Intercept</h4><p class="mb0">w0 = <b>-12</b></p></div>
     </div>
   </div>
+  <div class="callout recap mt"><b>Recap.</b> <b>Σ</b> means "add them all up".</div>
   <aside class="notes"><p>These are the hand answers of lab 2.1: do not leave the slide up during step 1. Solve on the board first; press 1 shows the slope, press 2 the intercept. On the board, eliminate w0: nine times the first equation is 36 w0 + 324 w1 = 1593; subtract to get 20 w1 = 125. They are called normal equations because "normal" is an old word for "at a right angle", which the next slides explain.</p></aside>
 </section>
 
@@ -299,10 +300,10 @@ w = np.linalg.solve(X.T @ X, X.T @ y)</code></pre>
   <h2>What do two nearly equal equations pin down?</h2>
   <div class="cols cols-2">
     <pre class="code l"><code class="language-text">w1 +      w2 = 2
-w1 + 1.01 w2 = 2.01     ->  (1, 1)
+w1 + 1.01 w2 = 2.01
 
 w1 +      w2 = 2
-w1 + 1.01 w2 = 2.02     ->  (0, 2)</code></pre>
+w1 + 1.01 w2 = 2.02</code></pre>
     <ul class="bullets">
       <li class="frag">One number moved by half a percent.</li>
       <li class="frag">The answer moved from (1, 1) to (0, 2).</li>
@@ -312,7 +313,7 @@ w1 + 1.01 w2 = 2.02     ->  (0, 2)</code></pre>
   <aside class="notes"><p>The hand case of lab 2.2; hide during step 1. Press 1: what changed in the data. Press 2: what changed in the answer. Press 3: what did not change, the sum and not the split. Subtract the equations: 0.01 w2 equals the difference of the right-hand sides, so any small change there is multiplied by 100.</p></aside>
 </section>
 
-<section class="slide" id="coefficients-swing" data-lo="LO2" data-label="The swing">
+<section class="slide" id="coefficients-swing" data-lo="LO2" data-label="Two halves">
   <div class="kicker">Two halves of the data</div>
   <h2>The two meters' coefficients, fitted on each half of the data</h2>
   <table class="t">
@@ -458,7 +459,7 @@ C (1, -1) = 1.33 × (1, -1)</code></pre>
       <li class="frag">Along (1, 1): 5.33 of a total of 6.67, or <b>80%</b>.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The two products show first: read what C does to (1, 1) and to (1, -1). Press 1: the names. Press 2: what the eigenvalue measures. Press 3: the share along (1, 1). The hand case of lab 2.3: points (2, 2), (-2, -2), (1, -1), (-1, 1). Hide during step 1. Draw the four points: they stretch along the diagonal, and (1, 1) is that diagonal. "In brief" is the entry's word for eigenvectors: one hand case, one library call, no characteristic polynomial.</p></aside>
+  <aside class="notes"><p>The two products show first: read what C does to (1, 1) and to (1, -1). Press 1: the names. Press 2: what the eigenvalue measures. Press 3: the share along (1, 1). The hand case of lab 2.3: points (2, 2), (-2, -2), (1, -1), (-1, 1). Hide during step 1. Draw the four points: they stretch along the diagonal, and (1, 1) is that diagonal. This course keeps eigenvectors to one hand case and one library call, no characteristic polynomial.</p></aside>
 </section>
 
 <section class="slide" id="principal-components" data-lo="LO2" data-label="Principal components">
@@ -495,7 +496,7 @@ C (1, -1) = 1.33 × (1, -1)</code></pre>
 
 <section class="slide" id="pca-plot" data-lo="LO2" data-label="The plot">
   <div class="kicker">Reading the plot</div>
-  <h2>Forty pumps on two components: one group apart, one pump alone</h2>
+  <h2>Forty pumps on the first two components</h2>
   <div class="cols cols-32">
     <div class="figure">
 <!--FIG:pca-->
@@ -557,7 +558,7 @@ C (1, -1) = 1.33 × (1, -1)</code></pre>
 <path d="M143.6 295.4 L150.1 307.4 L137.1 307.4 Z" fill="var(--teal)" fill-opacity="0.8"/>
 <path d="M208.4 166.3 L214.9 178.3 L201.9 178.3 Z" fill="var(--teal)" fill-opacity="0.8"/>
 <path d="M196.1 216.2 L202.6 228.2 L189.6 228.2 Z" fill="var(--teal)" fill-opacity="0.8"/>
-<text x="603.7" y="54.7" text-anchor="start" font-size="17" fill="var(--ink)">P22</text>
+<text class="frag" data-frag="p22" x="603.7" y="54.7" text-anchor="start" font-size="17" fill="var(--ink)">P22</text>
 </svg>
 <!--/FIG:pca-->
       <div class="caption">Component 1 across, component 2 up. Squares: high-pressure. Circles: intake. Triangles: transfer.</div>
@@ -565,7 +566,7 @@ C (1, -1) = 1.33 × (1, -1)</code></pre>
     <ul class="bullets">
       <li class="frag"><b>Component 1</b> separates the high-pressure pumps: pressure, power and speed against flow.</li>
       <li class="frag"><b>Component 2</b> is wear: running hours and vibration.</li>
-      <li class="frag"><b>P22</b> is a high-pressure pump far up the wear axis: 41 thousand hours, 7.1 mm/s.</li>
+      <li class="frag" data-frag="p22"><b>P22</b> is a high-pressure pump far up the wear axis: 41 thousand hours, 7.1 mm/s.</li>
     </ul>
   </div>
   <aside class="notes"><p>Lab 2.3, step 4. Let the room read the plot first. Press 1: what the horizontal direction separates. Press 2: what the vertical one measures. Press 3: the pump alone. P22 is the planted worn pump: the one the stretch of lab 1.1 called "alike by cosine, far by distance". Ask the room where intake and transfer pumps are: mixed together on the left. That is the next slide.</p></aside>
@@ -691,7 +692,7 @@ order = np.argsort(-S[1])</code></pre>
     </ul>
     <div class="card c-coral frag"><h4>What to do</h4><p class="small mb0">Measure before you rely on it: pairs that should be close and pairs that should not, in every language your users write.</p></div>
   </div>
-  <aside class="notes"><p>Press 1 and 2: two habits the vectors inherit. Press 3: what to do. The catalog asks this lab to note that embeddings carry the biases of their training text. Keep it concrete: a maintenance search that favours English notes hides the work of technicians who write in Arabic. The embedding model is the perishable part of this session and is named in the sources so it can be replaced.</p></aside>
+  <aside class="notes"><p>Press 1 and 2: two habits the vectors inherit. Press 3: what to do. This lab notes that embeddings carry the biases of their training text. Keep it concrete: a maintenance search that favours English notes hides the work of technicians who write in Arabic. The embedding model is the perishable part of this session and is named in the sources so it can be replaced.</p></aside>
 </section>
 
 <section class="slide" id="same-algebra" data-lo="LO2" data-label="The same algebra">
@@ -699,11 +700,10 @@ order = np.argsort(-S[1])</code></pre>
   <h2>Inside a language model the work is the same: matrix products on vectors</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Tokens as vectors</h4><p class="small mb0">Each <dfn>token</dfn>, a piece of text, is looked up as a row of a large matrix.</p></div>
-    <div class="card c-cyan frag"><h4>Layers as matrices</h4><p class="small mb0">Each layer multiplies, adds and compares with dot products.</p></div>
+    <div class="card c-cyan frag"><h4>Layers as matrices</h4><p class="small mb0">Each layer, one stage of the model, multiplies, adds and compares with dot products.</p></div>
     <div class="card c-coral frag"><h4>Scores as dot products</h4><p class="small mb0">The score of each possible next token is one more dot product. Day 4 turns scores into probabilities.</p></div>
   </div>
-  <p class="small mt">FN-105 opens the model; this course supplies the mathematics it runs on.</p>
-  <aside class="notes"><p>One slide of orientation, no detail: the hand-over to FN-105. Presses 1 and 2: layers, then scores. The count of yesterday's session 3 is why these models need the hardware they need.</p></aside>
+  <aside class="notes"><p>One slide of orientation, no detail: the hand-over to FN-105, which opens the model; this course supplies the mathematics it runs on. Presses 1 and 2: layers, then scores. The count of yesterday's session 3 is why these models need the hardware they need.</p></aside>
 </section>
 
 <section class="slide" id="check-embeddings" data-lo="LO2">
