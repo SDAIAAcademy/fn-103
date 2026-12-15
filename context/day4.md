@@ -150,7 +150,7 @@ Lab 4.1 · 25 min
 
 Compute the chance that an alarm means a real fault from the alarm's three stated rates, by counting 10,000 pump-days and by Bayes rule, confirm it with a seeded simulation, and write two sentences for the plant manager.
 
-[D4_1_alarm_bayes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb)
 
 - [ ] By hand: 10,000 pump-days in four boxes, then Bayes rule (7 min)
 - [ ] Bayes rule as a function (3 min)
@@ -285,7 +285,7 @@ Lab 4.2 · 25 min
 
 Check two pumps on one feed for independence, compute "at least one" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation.
 
-[D4_2_distributions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
 
 - [ ] By hand: independence, "at least one", three Poisson probabilities (7 min)
 - [ ] The fingerprint, and "at least one" at the plant (5 min)
@@ -415,7 +415,7 @@ Lab 4.3 · 25 min
 
 Compute the expected repair time and the expected monthly downtime by hand, then estimate the monthly downtime by simulation at three sample sizes, with error bars, beside the analytic value.
 
-[D4_3_monte_carlo_downtime.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb)
 
 - [ ] By hand: expected repair time, its variance, expected monthly downtime (7 min)
 - [ ] Simulate one month of failures and repairs (5 min)
@@ -532,7 +532,7 @@ Lab 4.4 · 25 min
 
 Compute the cross-entropy of three predictions by hand, compute it for three sets of predicted fault probabilities, then turn a given set of next-token scores into probabilities at two temperatures and sample tokens from each with a seed.
 
-[D4_4_cross_entropy_sampling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb)
 
 - [ ] By hand: three cross-entropies, and a softmax at two temperatures (7 min)
 - [ ] Cross-entropy as a function (4 min)

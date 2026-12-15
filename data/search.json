@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.6",
   "build": {
     "at": "2026-12-15T08:42:35Z",
     "version": "2027.2.0",
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 1,
       "title": "Cosine similarity, by hand and for 40 pumps",
-      "text": "Lab 1.1 · 25 min Cosine similarity, by hand and for 40 pumps Compute the cosine between three small pump profiles by hand, then between all 40 pumps with one matrix product, and see why the channels are scaled first. D1_1_cosine_similarity.ipynb By hand: dot products, norms and cosines of three profiles (H1, H2) 7 min The same three in array code, checked against your hand values 4 min A cosine function for any two vectors 4 min All 40 pumps: a 40 by 40 similarity matrix in one product 6 min Raw units against scaled channels: which pumps look alike 4 min ✱ Stretch: Find the pair that cosine calls identical and distance calls far apart",
+      "text": "Lab 1.1 · 25 min Cosine similarity, by hand and for 40 pumps Compute the cosine between three small pump profiles by hand, then between all 40 pumps with one matrix product, and see why the channels are scaled first. Open in Colab By hand: dot products, norms and cosines of three profiles (H1, H2) 7 min The same three in array code, checked against your hand values 4 min A cosine function for any two vectors 4 min All 40 pumps: a 40 by 40 similarity matrix in one product 6 min Raw units against scaled channels: which pumps look alike 4 min ✱ Stretch: Find the pair that cosine calls identical and distance calls far apart",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Scaling and rotation, shape first",
-      "text": "Lab 1.2 · 25 min Scaling and rotation, shape first Scale and rotate a small vector by hand, predict the shape of five products before running them, standardise the pump table with one diagonal matrix and rotate a misaligned vibration sensor back into place. D1_2_scaling_rotation.ipynb By hand: a scaling and a rotation applied to one vector (H3, H4) 6 min Predict five shapes, then run them 5 min A diagonal scaling matrix that standardises eight channels 6 min A rotation matrix that undoes a sensor mounted at an angle 6 min Scale then rotate, as one matrix 2 min ✱ Stretch: Find the mount angle yourself from the readings",
+      "text": "Lab 1.2 · 25 min Scaling and rotation, shape first Scale and rotate a small vector by hand, predict the shape of five products before running them, standardise the pump table with one diagonal matrix and rotate a misaligned vibration sensor back into place. Open in Colab By hand: a scaling and a rotation applied to one vector (H3, H4) 6 min Predict five shapes, then run them 5 min A diagonal scaling matrix that standardises eight channels 6 min A rotation matrix that undoes a sensor mounted at an angle 6 min Scale then rotate, as one matrix 2 min ✱ Stretch: Find the mount angle yourself from the readings",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "A loop against a vectorised product",
-      "text": "Lab 1.3 · 25 min A loop against a vectorised product Count the floating-point operations of a small product by hand, write the product as three loops, time it against the array operator and confirm that both do the same number of operations. D1_3_loop_vs_vectorised.ipynb By hand: the operations of one small product, and a broadcast shape (H5) 5 min The product as three loops, with an operation counter 7 min Time the loop against the array operator at three sizes 7 min Broadcasting: centre eight channels without a loop 6 min ✱ Stretch: Time a loop over rows only, between the two extremes",
+      "text": "Lab 1.3 · 25 min A loop against a vectorised product Count the floating-point operations of a small product by hand, write the product as three loops, time it against the array operator and confirm that both do the same number of operations. Open in Colab By hand: the operations of one small product, and a broadcast shape (H5) 5 min The product as three loops, with an operation counter 7 min Time the loop against the array operator at three sizes 7 min Broadcasting: centre eight channels without a loop 6 min ✱ Stretch: Time a loop over rows only, between the two extremes",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -375,7 +375,7 @@
       "n": 41,
       "session": 4,
       "title": "The two redundant sensors",
-      "text": "Lab 1.4 · 25 min The two redundant sensors Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten of the hourly log that are linear combinations of others and write each relation as an equation. D1_4_rank_redundant_sensors.ipynb By hand: the rank of a 3 by 3 matrix (H6) 5 min The rank of the hourly log: ten columns, how many independent 4 min Regress each tag on the other nine: which have no residual 8 min Read the two relations from the coefficients 5 min Drop the two derived tags and check the rank again 3 min ✱ Stretch: Round the log to two decimals and see what the rank reports",
+      "text": "Lab 1.4 · 25 min The two redundant sensors Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten of the hourly log that are linear combinations of others and write each relation as an equation. Open in Colab By hand: the rank of a 3 by 3 matrix (H6) 5 min The rank of the hourly log: ten columns, how many independent 4 min Regress each tag on the other nine: which have no residual 8 min Read the two relations from the coefficients 5 min Drop the two derived tags and check the rank again 3 min ✱ Stretch: Round the log to two decimals and see what the rank reports",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -510,7 +510,7 @@
       "n": 13,
       "session": 1,
       "title": "Energy against flow by the normal equations",
-      "text": "Lab 2.1 · 25 min Energy against flow by the normal equations Fit a line through four points by hand, fit the plant's 90 days of energy against flow with the normal equations, and check that the residuals are orthogonal to the inputs. D2_1_normal_equations.ipynb By hand: the normal equations for four points 8 min The design matrix and the normal equations in code 6 min Residuals: orthogonal to the ones column and to flow 5 min Look at the residuals against flow: what the line misses 6 min ✱ Stretch: Add a squared-flow column and fit again",
+      "text": "Lab 2.1 · 25 min Energy against flow by the normal equations Fit a line through four points by hand, fit the plant's 90 days of energy against flow with the normal equations, and check that the residuals are orthogonal to the inputs. Open in Colab By hand: the normal equations for four points 8 min The design matrix and the normal equations in code 6 min Residuals: orthogonal to the ones column and to flow 5 min Look at the residuals against flow: what the line misses 6 min ✱ Stretch: Add a squared-flow column and fit again",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -600,7 +600,7 @@
       "n": 23,
       "session": 2,
       "title": "Two flow meters that agree too well",
-      "text": "Lab 2.2 · 25 min Two flow meters that agree too well Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meters that nearly agree, on two halves of the data, and record how far the coefficients swing. D2_2_collinear_sensors.ipynb By hand: one system, two right-hand sides, two very different answers 6 min Fit on the two meters, first half and second half 7 min Record the swing of each coefficient and of their sum 4 min The condition number, and what squaring it costs 5 min Floating point: three sums that are not what they seem 3 min ✱ Stretch: Fit on the average and the difference of the two meters",
+      "text": "Lab 2.2 · 25 min Two flow meters that agree too well Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meters that nearly agree, on two halves of the data, and record how far the coefficients swing. Open in Colab By hand: one system, two right-hand sides, two very different answers 6 min Fit on the two meters, first half and second half 7 min Record the swing of each coefficient and of their sum 4 min The condition number, and what squaring it costs 5 min Floating point: three sums that are not what they seem 3 min ✱ Stretch: Fit on the average and the difference of the two meters",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -690,7 +690,7 @@
       "n": 33,
       "session": 3,
       "title": "Eight channels to two components",
-      "text": "Lab 2.3 · 25 min Eight channels to two components Find the principal directions of four points by hand, then reduce the eight channels of the 40 pumps to two components, plot the pumps and name what the plot shows. D2_3_principal_components.ipynb By hand: covariance, two directions and the share each explains 8 min Covariance of the eight scaled channels 4 min Eigenvectors, sorted, and the share explained 5 min Project and plot the 40 pumps on two components 5 min Which pump fits no group, and which channels say so 3 min ✱ Stretch: Get the same components from the singular value decomposition",
+      "text": "Lab 2.3 · 25 min Eight channels to two components Find the principal directions of four points by hand, then reduce the eight channels of the 40 pumps to two components, plot the pumps and name what the plot shows. Open in Colab By hand: covariance, two directions and the share each explains 8 min Covariance of the eight scaled channels 4 min Eigenvectors, sorted, and the share explained 5 min Project and plot the 40 pumps on two components 5 min Which pump fits no group, and which channels say so 3 min ✱ Stretch: Get the same components from the singular value decomposition",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -780,7 +780,7 @@
       "n": 43,
       "session": 4,
       "title": "Ranking maintenance notes with supplied embeddings",
-      "text": "Lab 2.4 · 25 min Ranking maintenance notes with supplied embeddings Rank three toy notes against a query by hand, then rank 30 short Arabic and English maintenance notes against six queries with supplied embeddings, and measure how much the language of a note moves its score. D2_4_embedding_ranking.ipynb By hand: rank three notes against a query in two dimensions 5 min Load the embeddings: shapes and norms 3 min Rank all notes for one query with one product 6 min Six queries: is the right note in the top three 5 min The language gap: a note against its own translation 6 min ✱ Stretch: Project the 30 notes on two principal components and colour by language",
+      "text": "Lab 2.4 · 25 min Ranking maintenance notes with supplied embeddings Rank three toy notes against a query by hand, then rank 30 short Arabic and English maintenance notes against six queries with supplied embeddings, and measure how much the language of a note moves its score. Open in Colab By hand: rank three notes against a query in two dimensions 5 min Load the embeddings: shapes and norms 3 min Rank all notes for one query with one product 6 min Six queries: is the right note in the top three 5 min The language gap: a note against its own translation 6 min ✱ Stretch: Project the 30 notes on two principal components and colour by language",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -906,7 +906,7 @@
       "n": 12,
       "session": 1,
       "title": "Analytic against finite-difference derivatives",
-      "text": "Lab 3.1 · 25 min Analytic against finite-difference derivatives Differentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate. D3_1_finite_differences.ipynb By hand: the derivative at one point and two forward differences 6 min The analytic derivative and a forward difference in code 5 min Five step sizes: the error table 6 min The central difference, and why it is better 5 min Partial derivatives of the loss by finite differences 3 min ✱ Stretch: Check your hand derivative with a symbolic algebra system",
+      "text": "Lab 3.1 · 25 min Analytic against finite-difference derivatives Differentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate. Open in Colab By hand: the derivative at one point and two forward differences 6 min The analytic derivative and a forward difference in code 5 min Five step sizes: the error table 6 min The central difference, and why it is better 5 min Partial derivatives of the loss by finite differences 3 min ✱ Stretch: Check your hand derivative with a symbolic algebra system",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -987,7 +987,7 @@
       "n": 21,
       "session": 2,
       "title": "One backward pass by hand",
-      "text": "Lab 3.2 · 25 min One backward pass by hand Draw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library. D3_2_backward_pass.ipynb By hand: draw the graph, forward values, then every partial derivative 9 min Check the two gradients with finite differences 4 min Complete a small tape: the backward rule of two operations 7 min The same gradient from an automatic differentiation library 5 min ✱ Stretch: Add a second day to the loss and trace how the gradients add",
+      "text": "Lab 3.2 · 25 min One backward pass by hand Draw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library. Open in Colab By hand: draw the graph, forward values, then every partial derivative 9 min Check the two gradients with finite differences 4 min Complete a small tape: the backward rule of two operations 7 min The same gradient from an automatic differentiation library 5 min ✱ Stretch: Add a second day to the loss and trace how the gradients add",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1068,7 +1068,7 @@
       "n": 30,
       "session": 3,
       "title": "Three learning rates, three loss curves",
-      "text": "Lab 3.3 · 25 min Three learning rates, three loss curves Take gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows. D3_3_gradient_descent.ipynb By hand: two steps at each of three step sizes 6 min The loss and its gradient for the energy curve 5 min The descent loop 5 min Three learning rates: plot and read each loss curve 6 min Compare with the least-squares answer 3 min ✱ Stretch: Skip the scaling of the input and find a learning rate that still works",
+      "text": "Lab 3.3 · 25 min Three learning rates, three loss curves Take gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows. Open in Colab By hand: two steps at each of three step sizes 6 min The loss and its gradient for the energy curve 5 min The descent loop 5 min Three learning rates: plot and read each loss curve 6 min Compare with the least-squares answer 3 min ✱ Stretch: Skip the scaling of the input and find a learning rate that still works",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 39,
       "session": 4,
       "title": "A penalty on coefficient size",
-      "text": "Lab 3.4 · 25 min A penalty on coefficient size Work out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths. D3_4_penalty.ipynb By hand: the minimiser with a penalty, at two strengths 5 min The penalised loss and its gradient 5 min Fit at four penalty strengths 6 min Fit error and coefficients against the penalty: one table 5 min Fit on two halves of the data: does the swing shrink 4 min ✱ Stretch: Run descent on a loss with two valleys from two starting points",
+      "text": "Lab 3.4 · 25 min A penalty on coefficient size Work out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths. Open in Colab By hand: the minimiser with a penalty, at two strengths 5 min The penalised loss and its gradient 5 min Fit at four penalty strengths 6 min Fit error and coefficients against the penalty: one table 5 min Fit on two halves of the data: does the swing shrink 4 min ✱ Stretch: Run descent on a loss with two valleys from two starting points",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1284,7 +1284,7 @@
       "n": 13,
       "session": 1,
       "title": "What an alarm means, by hand and by simulation",
-      "text": "Lab 4.1 · 25 min What an alarm means, by hand and by simulation Compute the chance that an alarm means a real fault from the alarm's three stated rates, by counting 10,000 pump-days and by Bayes rule, confirm it with a seeded simulation, and write two sentences for the plant manager. D4_1_alarm_bayes.ipynb By hand: 10,000 pump-days in four boxes, then Bayes rule 7 min Bayes rule as a function 3 min A seeded simulation of pump-days, with its standard error 7 min Hand, simulation and the plant's own alarm log, side by side 4 min Two sentences for the plant manager 4 min ✱ Stretch: Find the false-alarm rate at which an alarm is right half the time",
+      "text": "Lab 4.1 · 25 min What an alarm means, by hand and by simulation Compute the chance that an alarm means a real fault from the alarm's three stated rates, by counting 10,000 pump-days and by Bayes rule, confirm it with a seeded simulation, and write two sentences for the plant manager. Open in Colab By hand: 10,000 pump-days in four boxes, then Bayes rule 7 min Bayes rule as a function 3 min A seeded simulation of pump-days, with its standard error 7 min Hand, simulation and the plant's own alarm log, side by side 4 min Two sentences for the plant manager 4 min ✱ Stretch: Find the false-alarm rate at which an alarm is right half the time",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 24,
       "session": 2,
       "title": "Which distribution fits",
-      "text": "Lab 4.2 · 25 min Which distribution fits Check two pumps on one feed for independence, compute \"at least one\" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation. D4_2_distributions.ipynb By hand: independence, \"at least one\", three Poisson probabilities 7 min The fingerprint, and \"at least one\" at the plant 5 min Three candidates for the counts, compared with the data 6 min Sensor noise: normal or uniform 4 min Simulate a year from the chosen model and compare 3 min ✱ Stretch: Fault types as a categorical distribution: simulate a year of them",
+      "text": "Lab 4.2 · 25 min Which distribution fits Check two pumps on one feed for independence, compute \"at least one\" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation. Open in Colab By hand: independence, \"at least one\", three Poisson probabilities 7 min The fingerprint, and \"at least one\" at the plant 5 min Three candidates for the counts, compared with the data 6 min Sensor noise: normal or uniform 4 min Simulate a year from the chosen model and compare 3 min ✱ Stretch: Fault types as a categorical distribution: simulate a year of them",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1473,7 +1473,7 @@
       "n": 34,
       "session": 3,
       "title": "Expected monthly downtime with error bars",
-      "text": "Lab 4.3 · 25 min Expected monthly downtime with error bars Compute the expected repair time and the expected monthly downtime by hand, then estimate the monthly downtime by simulation at three sample sizes, with error bars, beside the analytic value. D4_3_monte_carlo_downtime.ipynb By hand: expected repair time, its variance, expected monthly downtime 7 min Simulate one month of failures and repairs 5 min Estimate and standard error at three sample sizes 6 min Error bars beside the analytic value: one plot 4 min The error against the sample size: the square-root law 3 min ✱ Stretch: Plot the estimates of 500 repeated runs and compare their spread with the error bar",
+      "text": "Lab 4.3 · 25 min Expected monthly downtime with error bars Compute the expected repair time and the expected monthly downtime by hand, then estimate the monthly downtime by simulation at three sample sizes, with error bars, beside the analytic value. Open in Colab By hand: expected repair time, its variance, expected monthly downtime 7 min Simulate one month of failures and repairs 5 min Estimate and standard error at three sample sizes 6 min Error bars beside the analytic value: one plot 4 min The error against the sample size: the square-root law 3 min ✱ Stretch: Plot the estimates of 500 repeated runs and compare their spread with the error bar",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1554,7 +1554,7 @@
       "n": 43,
       "session": 4,
       "title": "Cross-entropy and sampling at two temperatures",
-      "text": "Lab 4.4 · 25 min Cross-entropy and sampling at two temperatures Compute the cross-entropy of three predictions by hand, compute it for three sets of predicted fault probabilities, then turn a given set of next-token scores into probabilities at two temperatures and sample tokens from each with a seed. D4_4_cross_entropy_sampling.ipynb By hand: three cross-entropies, and a softmax at two temperatures 7 min Cross-entropy as a function 4 min Three sets of predictions: which is best, and why 5 min Softmax with a temperature 4 min Sample 1,000 tokens at two temperatures and compare 5 min ✱ Stretch: Find the temperature at which the top token is drawn half the time",
+      "text": "Lab 4.4 · 25 min Cross-entropy and sampling at two temperatures Compute the cross-entropy of three predictions by hand, compute it for three sets of predicted fault probabilities, then turn a given set of next-token scores into probabilities at two temperatures and sample tokens from each with a seed. Open in Colab By hand: three cross-entropies, and a softmax at two temperatures 7 min Cross-entropy as a function 4 min Three sets of predictions: which is best, and why 5 min Softmax with a temperature 4 min Sample 1,000 tokens at two temperatures and compare 5 min ✱ Stretch: Find the temperature at which the top token is drawn half the time",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

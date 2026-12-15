@@ -149,7 +149,7 @@ Lab 3.1 · 25 min
 
 Differentiate the energy model by hand at one flow, then compare forward and central finite differences with the analytic value across five step sizes and find where each is most accurate.
 
-[D3_1_finite_differences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_1_finite_differences.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_1_finite_differences.ipynb)
 
 - [ ] By hand: the derivative at one point and two forward differences (6 min)
 - [ ] The analytic derivative and a forward difference in code (5 min)
@@ -273,7 +273,7 @@ Lab 3.2 · 25 min
 
 Draw the graph of the two-parameter energy model for one day, pass values forward and partial derivatives backward by hand, then check them with finite differences, with a small tape you complete and with an automatic differentiation library.
 
-[D3_2_backward_pass.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_2_backward_pass.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_2_backward_pass.ipynb)
 
 - [ ] By hand: draw the graph, forward values, then every partial derivative (9 min)
 - [ ] Check the two gradients with finite differences (4 min)
@@ -381,7 +381,7 @@ Lab 3.3 · 25 min
 
 Take gradient descent steps on a one-parameter loss by hand at three step sizes, then fit the plant's energy curve with three learning rates, plot each loss curve and write one line on what each shows.
 
-[D3_3_gradient_descent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb)
 
 - [ ] By hand: two steps at each of three step sizes (6 min)
 - [ ] The loss and its gradient for the energy curve (5 min)
@@ -488,7 +488,7 @@ Lab 3.4 · 25 min
 
 Work out by hand how a penalty shrinks one coefficient, add the penalty to the gradient descent of the two-flow-meter fit of Day 2, and measure the fit error and the coefficients at four penalty strengths.
 
-[D3_4_penalty.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb)
 
 - [ ] By hand: the minimiser with a penalty, at two strengths (5 min)
 - [ ] The penalised loss and its gradient (5 min)
