@@ -65,7 +65,7 @@ machines; everything else should match.
 | 4.3 | 128.10 ± 2.82, 124.86 ± 0.96, 124.49 ± 0.32; error ratio 8.9 |
 | 4.4 | Cross-entropy: careful 0.544, hedged 1.386, confident 1.746; "blue" drawn 0 and 12 times; stretch T = 1.090 |
 
-## The capstone: Al-Sadaf (seed of the data 2103 and 2104)
+## The capstone: the second plant (seed of the data 2103 and 2104)
 
 A participant's seed changes the simulated numbers of part 3, not the others.
 

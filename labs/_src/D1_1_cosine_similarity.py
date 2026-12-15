@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 1 (Vectors and similarity) · 25 min.
 #
-# The maintenance lead of Al-Marjan asks which pumps behave alike. You answer first for three small profiles on paper, then for all 40 pumps with one matrix product, and you find out why the eight channels must be put on one scale first.
+# The maintenance lead of a seawater desalination plant (the case organisation) asks which pumps behave alike. You answer first for three small profiles on paper, then for all 40 pumps with one matrix product, and you find out why the eight channels must be put on one scale first.
 #
 # **AI policy.** Step 1 is by hand, on paper, with no assistant and no code (AI-off). From step 2 on, a tutor assistant may give hints, never the answer (AI-tutor).
 #
@@ -33,12 +33,12 @@ if IN_COLAB:
     os.chdir("/content/fn-103/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("marjan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("plant.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
-import marjan as U
+import plant as U
 
 np.set_printoptions(precision=4, suppress=True)
 print("mode:", U.MODE)

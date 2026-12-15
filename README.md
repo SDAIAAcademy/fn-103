@@ -39,7 +39,7 @@ Participants learn the minimum mathematics both badges assume and compute every 
 
 ## Case study
 
-**Al-Marjan Desalination Plant.** A fictional reverse-osmosis plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms and of daily failure counts, and 30 maintenance notes in Arabic and English with supplied embeddings.
+**A seawater desalination plant (the case organisation).** A fictional reverse-osmosis plant with 40 pumps of three kinds. Its synthetic log holds eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms and of daily failure counts, and 30 maintenance notes in Arabic and English with supplied embeddings.
 
 All of it is generated with a fixed seed by `labs/prepare_data.py` and carries planted problems that the labs find: a sensor mounted at an angle, two computed tags, two flow meters that agree too well, one worn pump, and an alarm that is wrong four times in five. No real plant, reading or person is in the data. The participant works as a junior analyst for the plant's manager, its maintenance lead and its instrumentation engineer.
 
@@ -70,7 +70,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 ## Capstone
 
-A short analysis of a second synthetic plant, Al-Sadaf, in three parts: the principal components of its pumps, a gradient-descent fit of its energy curve, and an estimate by simulation of what its alarm means, with the error of the estimate. Each result stands beside a hand check within a stated tolerance and two or three sentences for the plant's manager. The starter is `labs/capstone_starter.ipynb`; the data are in `labs/data/capstone/`.
+A short analysis of a second synthetic desalination plant in three parts: the principal components of its pumps, a gradient-descent fit of its energy curve, and an estimate by simulation of what its alarm means, with the error of the estimate. Each result stands beside a hand check within a stated tolerance and two or three sentences for the plant's manager. The starter is `labs/capstone_starter.ipynb`; the data are in `labs/data/capstone/`.
 
 **Submission:** a link to a public GitHub repository with the notebook, the hand checks beside each result and the run history. A ten-minute oral check follows: four minutes to walk through the notebook and six to rework one step on paper with numbers the assessor supplies.
 

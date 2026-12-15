@@ -24,12 +24,12 @@ if IN_COLAB:
     os.chdir("/content/fn-103/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("marjan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("plant.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
-import marjan as U
+import plant as U
 
 # %% [markdown]
 # ## 1 · A linear equation

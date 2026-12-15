@@ -13,3 +13,4 @@ Source: the alignment of the AI Engineering and Data Science tracks (one owner p
 - Changed: outcome LO6 (adds the independence check and "at least one"); the outcomes of Day 4 Session 2.
 - Tightened: on-slide text of all four days (pace).
 - Added: twenty exam-style practice questions, at least one per teaching session; `q-gd-04`, `q-pen-02` and `q-pen-03` now have four options, and `q-pen-02` chooses the penalty on unseen days.
+- Renamed: the case organisation is described instead of named ("a seawater desalination plant", then "the plant"; the capstone's "second desalination plant"), and the case text no longer names a real coast. The helper is now `labs/plant.py` (`import plant as U`) and the capstone data are `labs/data/capstone/pumps.csv`, `daily.csv` and `alarm.json`. Data and reference results are unchanged; notebooks regenerated.

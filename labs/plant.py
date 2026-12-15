@@ -1,6 +1,7 @@
-"""Helpers for the FN-103 labs: the log of Al-Marjan Desalination Plant, checks and safety nets.
+"""Helpers for the FN-103 labs: the log of a seawater desalination plant (the case organisation), checks and
+safety nets.
 
-    import marjan as U
+    import plant as U
 
 Everything here is plain NumPy and the standard library. Nothing calls a model.
 

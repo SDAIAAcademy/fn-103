@@ -3,9 +3,9 @@
 # dependencies = ["numpy>=2.0", "matplotlib>=3.9"]
 # ///
 # %% [markdown]
-# # Capstone · A short analysis of Al-Sadaf Desalination Plant
+# # Capstone · A short analysis of a second desalination plant
 #
-# Al-Sadaf is a second synthetic plant, with its own pumps, its own energy curve and its own alarm. Your
+# The second plant is synthetic too, with its own pumps, its own energy curve and its own alarm. Your
 # analysis has three parts, one per strand of the course. Each result stands beside a **hand check** within
 # a tolerance you state, and each part ends with two or three sentences of interpretation for the plant's
 # manager.
@@ -19,7 +19,7 @@
 # **Rules.** You may use an assistant for the code of this notebook. The hand checks are your own, and so is
 # the oral check: ten minutes in which you walk through the notebook and rework one step with numbers the
 # assessor gives you, without an assistant. Fix a seed, so that a second run prints the same numbers. Copy
-# this notebook into your own public repository together with `marjan.py` and the three data files, commit
+# this notebook into your own public repository together with `plant.py` and the three data files, commit
 # as you go (the run history is part of the submission), and write a README that says how to run it.
 #
 # **Scoring.** Correctness 35, hand checks 20, interpretation 25, reproducibility 20.
@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/fn-103/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("marjan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("plant.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
-import marjan as U
+import plant as U
 
 SEED = 2027          # choose your own and keep it
 rng = np.random.default_rng(SEED)
@@ -50,9 +50,9 @@ rng = np.random.default_rng(SEED)
 # ## The data
 
 # %%
-names, kinds, X = U.pumps("capstone/sadaf_pumps.csv")
-d = U.daily("capstone/sadaf_daily.csv")
-alarm = U.js("capstone/sadaf_alarm.json")
+names, kinds, X = U.pumps("capstone/pumps.csv")
+d = U.daily("capstone/daily.csv")
+alarm = U.js("capstone/alarm.json")
 print("pumps:", X.shape, "| channels:", U.CHANNELS)
 print("kinds:", {k: kinds.count(k) for k in sorted(set(kinds))})
 print("days:", len(d["flow"]), "| flow from", d["flow"].min(), "to", d["flow"].max(), "thousand cubic metres a day")

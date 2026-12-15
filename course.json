@@ -66,8 +66,8 @@
     }
   ],
   "case_study": {
-    "name": "Al-Marjan Desalination Plant",
-    "summary": "Al-Marjan is a fictional reverse-osmosis desalination plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second plant, Al-Sadaf."
+    "name": "A seawater desalination plant",
+    "summary": "The case organisation is a fictional seawater reverse-osmosis desalination plant with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second synthetic plant."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -781,12 +781,12 @@
       "kind": "capstone",
       "title": "Capstone: a second plant and the oral check",
       "deck": "slides/capstone.html",
-      "subtitle": "Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check"
+      "subtitle": "Each participant hands in a notebook on the second plant and reworks one step with new numbers in a ten-minute oral check"
     }
   ],
   "capstone": {
     "summary": "A short analysis of a second synthetic plant: principal components of its sensors, a gradient-descent fit of its energy curve and a simulated alarm-rate estimate with its error, submitted as a notebook in a public repository and defended in a ten-minute oral check in which the participant reworks one step with new numbers",
-    "submission": "A link to a public GitHub repository with the notebook on Al-Sadaf (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.",
+    "submission": "A link to a public GitHub repository with the notebook on the second plant (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.",
     "talk_minutes": 10,
     "rubric": [
       {

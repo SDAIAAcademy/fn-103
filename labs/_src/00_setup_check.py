@@ -20,13 +20,13 @@ if IN_COLAB:
     os.chdir("/content/fn-103/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("marjan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("plant.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 # %%
 import importlib
-import marjan as U  # also makes printing safe on a console that is not UTF-8
+import plant as U  # also makes printing safe on a console that is not UTF-8
 
 missing = []
 for name in ["numpy", "matplotlib", "sympy", "jax"]:
