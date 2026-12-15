@@ -46,7 +46,7 @@ print("mode:", U.MODE)
 # %% [markdown]
 # ### Arrays in five lines
 #
-# FN-101 used lists. From here on a list of numbers becomes a NumPy **array**, which does arithmetic on all
+# A Python list holds values in order. From here on a list of numbers becomes a NumPy **array**, which does arithmetic on all
 # its entries at once.
 #
 # ```python
