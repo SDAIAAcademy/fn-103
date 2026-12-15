@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.3.0 (2026-12-16)
+
+Source: the editorial pass on pacing (the course stands alone, no term before its introduction, ideas revealed at an even pace). What the course teaches is unchanged.
+
+- Added: `course-assumes` (day 1), a refresher of what the course assumes: Python lists, loops and functions; the mean and Σ; square roots and Pythagoras.
+- Added: recap lines for slope and intercept (day 2), and for e, k! and the natural logarithm (day 4), where they are first used.
+- Changed: every technical term is introduced with `<dfn>` on the slide where it is first used; headings that named a term before introducing it, or gave away a result the room is asked to predict, are reworded. Kickers name ideas, not lab steps.
+- Changed: slides reveal their points in speaking order (fragments), with speaker notes that follow the presses. On-slide text trimmed to keep each day within its word band.
+- Changed: Lab 1.1 no longer presumes FN-101 ("A Python list holds values in order"); notebooks regenerated.
+
 ## 2027.2.0 (2026-12-14)
 
 Source: the alignment of the AI Engineering and Data Science tracks (one owner per concept, exam-style practice items, pace).
