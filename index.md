@@ -199,4 +199,4 @@ A short analysis of a second synthetic plant: principal components of its sensor
 
 SDAIA Academy · Data & AI Foundations Track · Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 464b5ee
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 464b5ee
