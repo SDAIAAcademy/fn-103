@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-103/index.html"
@@ -23,7 +23,7 @@ Participants learn the minimum mathematics both badges assume and compute every 
 
 ## The case study
 
-**Al-Marjan Desalination Plant.** Al-Marjan is a fictional reverse-osmosis desalination plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second plant, Al-Sadaf.
+**A seawater desalination plant.** The case organisation is a fictional seawater reverse-osmosis desalination plant with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second synthetic plant.
 
 ## The course
 
@@ -111,10 +111,10 @@ Slides: https://sdaiaacademy.github.io/fn-103/slides/day4.md
   - Confirm the result with a seeded simulation and its error
   - State in plain words what the alarm can and cannot support
   - [Lab 4.1: What an alarm means, by hand and by simulation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb)
-- **Session 2: Distributions for counts and measurements**
-  - Compute Poisson and binomial probabilities by hand
-  - Match observed counts and measurement noise to a candidate distribution
-  - Check a candidate by simulating from it with a seed
+- **Session 2: Independence and distributions**
+  - Check in a log whether two events are independent before multiplying their probabilities
+  - Compute "at least one" by the complement, and Poisson and binomial probabilities by hand
+  - Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed
   - [Lab 4.2: Which distribution fits (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
 - **Session 3: Expectation and Monte Carlo error**
   - Compute an expectation and a variance by hand
@@ -135,7 +135,7 @@ Slides: https://sdaiaacademy.github.io/fn-103/slides/capstone.md
 
 A short analysis of a second synthetic plant: principal components of its sensors, a gradient-descent fit of its energy curve and a simulated alarm-rate estimate with its error, submitted as a notebook in a public repository and defended in a ten-minute oral check in which the participant reworks one step with new numbers
 
-**What you submit:** A link to a public GitHub repository with the notebook on Al-Sadaf (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.
+**What you submit:** A link to a public GitHub repository with the notebook on the second plant (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.
 
 **Rubric:**
 
@@ -151,7 +151,7 @@ A short analysis of a second synthetic plant: principal components of its sensor
 - **LO3** Describe derivatives, gradients and the chain rule on a computational graph, and trace one backward pass by hand, given a two-parameter model of energy use (Awareness) Evidence: a hand-drawn graph with each partial derivative, matching a finite-difference check
 - **LO4** Implement gradient descent for a small model and identify step-size problems from the loss curve, given the plant's energy and flow data (Applied) Evidence: loss curves for three step sizes with a short reading of each
 - **LO5** Compute the probability that an alarm signals a real fault with Bayes rule, and confirm it by seeded simulation, given the alarm's stated detection rate, false-alarm rate and fault rate (Applied) Evidence: a hand calculation and a simulation that agree within the simulation's error
-- **LO6** Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures (Applied) Evidence: estimates with error bars at three sample sizes beside the analytic value
+- **LO6** Check independence in a log and compute "at least one" by the complement, and use simulation to estimate an expectation and its Monte Carlo error, showing how the error shrinks with sample size, given a model of daily pump failures (Applied) Evidence: an independence check, and estimates with error bars at three sample sizes beside the analytic value
 
 ## Tools
 
@@ -199,4 +199,4 @@ A short analysis of a second synthetic plant: principal components of its sensor
 
 SDAIA Academy · Data & AI Foundations Track · Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-Course version 2027.1.0 · engine 1.0.3 · built 2026-12-14 · commit 02acbb0
+Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 464b5ee

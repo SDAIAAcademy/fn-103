@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,7 +32,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Loops versus vectorised code**: The same product written as a loop and as one array expression: what it costs and why the times differ
 - **Session 4 · Rank and redundant sensors**: When a column of readings adds nothing: linear combinations, independence and rank
 
-#### [day1#the-plant] Al-Marjan: one desalination plant, 40 pumps, a log of readings
+#### [day1#the-plant] A seawater desalination plant: 40 pumps, a log of readings
 
 *The case study*
 
@@ -40,7 +40,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **16 high-pressure pumps.** Push water through the membranes at about 62 bar and 2,980 rpm.
 - **12 transfer pumps.** Move the product water on. Medium flow, about 9 bar.
 
-You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer who looks after the instruments. Everything is synthetic and generated with a fixed seed.
+You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic, generated with a fixed seed.
 
 #### [day1#twice] Every idea is computed twice: by hand, then in array code
 
@@ -131,7 +131,7 @@ cos(a, b) = (a @ b) / (|a| * |b|)
 - **Distance: the same readings?**
   |A - B| = 3 and |A - C| = 3.16. By distance, B is nearly as far from A as C is.
 
-> **Neither is the right one.** A pump that behaves like its neighbours, only more so, is alike by cosine and far by distance. The stretch of lab 1.1 finds that pump.
+> **Neither is the right one.** A pump like its neighbours, only more so, is alike by cosine and far by distance.
 
 #### [day1#scale-first] In raw units every pump looks like every other pump
 
@@ -209,16 +209,14 @@ S v = [ 2×3 + 0×4   ] = [ 6 ]
 
 - Two rows, so two dot products, so two entries.
 - The matrix is a **rule**: a vector goes in, another comes out.
-- Session 1 in disguise: nothing new but the bookkeeping.
 
 #### [day1#scaling-is-units] A scaling matrix multiplies each channel by its own number
 
 *A diagonal matrix*
 
-- Non-zero entries on the diagonal only.
-- S doubled the first channel and halved the second.
+- Non-zero entries on the diagonal only. S doubled the first channel and halved the second.
 - A change of units is a scaling: bar to kilopascal is a factor of 100 on one channel.
-- So is the scaling of lab 1.1: one over each channel's standard deviation.
+- So is lab 1.1's scaling: one over each channel's standard deviation.
 
 ```python
 D = np.diag(1 / X.std(axis=0))    # (8, 8)
@@ -264,7 +262,7 @@ M v = [ -2 ]   the same as R (S v)
 - Read a product from the right: R S means first S, then R.
 - **The order matters.** S R is a different matrix.
 
-> **What goes wrong.** Swapping the order runs without an error whenever the shapes allow it, and gives a different answer.
+> **What goes wrong.** A swapped order runs without error when the shapes allow it, and gives another answer.
 
 #### [day1#shape-rule] (m, n) @ (n, p) gives (m, p): the inner numbers must agree
 
@@ -277,7 +275,7 @@ M v = [ -2 ]   the same as R (S v)
 | `X.T @ X` | (8, 40) @ (40, 8) | (8, 8) | channel against channel |
 | `R @ V` | (2, 2) @ (240, 2) | error | 2 is not 240 |
 
-> **The habit.** Write the shapes under the product before you run it. Most array bugs are shape bugs.
+> **The habit.** Write the shapes under the product before you run it.
 
 #### [day1#rows-as-readings] Rotating 240 readings by -30 degrees puts a misaligned sensor right
 
@@ -366,8 +364,8 @@ Multiplications for two (n, n) matrices: n × n × n. A model with layers of a f
 
 *Who runs the loop*
 
-- **A Python loop.** Every step looks up an object, checks its type, creates a new number object and stores it. The arithmetic is a small part of the work.
-- **An array expression.** The numbers sit side by side in memory, all of one type. A compiled loop walks over them and may use several processor cores.
+- **A Python loop.** Every step looks up an object, checks its type and creates a new number. The arithmetic is a small part of the work.
+- **An array expression.** The numbers sit side by side in memory, all of one type. A compiled loop walks over them.
 
 > **The rule.** If you are writing `for` over the entries of an array, look for the array expression that says the same thing.
 
@@ -398,8 +396,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works
 ```
 
 - One mean per pump has shape (40,). Lined up from the last axis, 40 meets 8.
-- `keepdims=True` keeps the axis with length 1: (40, 1) against (40, 8) broadcasts.
-- An axis of length 1 always stretches.
+- `keepdims=True` keeps an axis of length 1, and an axis of length 1 always stretches.
 
 > **Worse than an error.** With a square table, the wrong axis broadcasts silently and subtracts the wrong means.
 
@@ -446,7 +443,7 @@ Count the floating-point operations of a small product by hand, write the produc
 - A differential pressure is one: `dp = 1 × discharge - 1 × suction`.
 - So is a unit conversion: a column in kilopascal is 100 times the column in bar.
 
-- **Why it matters.** A column that is a combination of others carries no information of its own. A model given both learns nothing extra and, as Day 2 shows, may behave worse.
+- **Why it matters.** A column that is a combination of others carries no information of its own. A model given both may behave worse (Day 2).
 
 #### [day1#independence] Columns are independent when none is a combination of the others
 
@@ -502,11 +499,11 @@ T = [ 1  2  3 ]
 
 *Numbers in a computer*
 
-- A float carries about 16 significant digits. An exact relation leaves a leftover near 0.0000000000001, not 0.
+- A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13, not 0.
 - Round the log to two decimals and the rank reports **10**.
 - The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.
 
-- **Singular values, in one line.** Ten numbers that say how much the table stretches along ten independent directions. A value near zero is a direction the table does not really have. Day 2 uses them again.
+- **Singular values, in one line.** How much the table stretches along each of ten independent directions. A value near zero is a direction the table does not really have.
 
 #### [day1#check-rank] How many tags can go?
 

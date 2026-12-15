@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -28,7 +28,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 *Today*
 
 - **Session 1 · Conditional probability and base rates**: What an alarm tells you depends on how rare the fault is: conditional probability and Bayes rule
-- **Session 2 · Distributions for counts and measurements**: Four distributions and what each one models: binomial, Poisson, normal and categorical
+- **Session 2 · Independence and distributions**: When probabilities multiply, "at least one" as one minus "none", and four distributions: binomial, Poisson, normal and categorical
 - **Session 3 · Expectation and Monte Carlo error**: The expected value of a quantity, an estimate of it by simulation, and how wrong that estimate can be
 - **Session 4 · Probability inside models**: Where probability sits inside a model: the loss that training lowers and the draw that generates a token
 
@@ -67,8 +67,8 @@ The alarm on pump P22 has just gone off. How likely is a real fault?
 
 *Which way round*
 
-- **P(alarm | fault) = 95%.** Given a fault, how often is there an alarm? The supplier measured this on pumps known to be faulty.
-- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? This is what the plant manager needs before she sends a crew.
+- **P(alarm | fault) = 95%.** Given a fault, how often is there an alarm? Measured on pumps known to be faulty.
+- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? What the manager needs before she sends a crew.
 
 - The bar reads "given": a **conditional probability** is a share within a group.
 - The two groups differ: all faulty pump-days, or all pump-days with an alarm.
@@ -96,8 +96,7 @@ def bayes(detection, false_alarm, fault_rate):
     return hit / (hit + false_alarm * (1 - fault_rate)) # 0.0095 / 0.0491
 ```
 
-- Top: the share of pump-days with a fault **and** an alarm.
-- Bottom: the share with an alarm at all, real or false.
+- Top: pump-days with a fault **and** an alarm. Bottom: all pump-days with an alarm.
 - Result: **0.1935**. The same division as 95 by 491.
 
 #### [day4#base-rate] The same alarm means more where faults are more common
@@ -160,15 +159,15 @@ Compute the chance that an alarm means a real fault from the alarm's three state
 - [ ] Two sentences for the plant manager (4 min)
 - [ ] ✱ Stretch: Find the false-alarm rate at which an alarm is right half the time
 
-### Session 2: Distributions for counts and measurements
+### Session 2: Independence and distributions
 
-#### [day4#s2] Distributions for counts and measurements
+#### [day4#s2] Independence and distributions
 
 *Session 2*
 
-- Compute Poisson and binomial probabilities by hand
-- Match observed counts and measurement noise to a candidate distribution
-- Check a candidate by simulating from it with a seed
+- Check in a log whether two events are independent before multiplying their probabilities
+- Compute "at least one" by the complement, and Poisson and binomial probabilities by hand
+- Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed
 
 #### [day4#four-distributions] A distribution lists the outcomes and how likely each is
 
@@ -179,7 +178,7 @@ Compute the chance that an alarm means a real fault from the alarm's three state
 - **Normal.** A measurement that is the sum of many small effects. Sensor noise.
 - **Categorical.** One of several named outcomes. The type of a fault; the next token.
 
-To simulate the plant you need one of these for each uncertain quantity. Choosing it is modelling; checking it is this session.
+Choosing one for each uncertain quantity is modelling; checking it is this session.
 
 #### [day4#binomial-poisson-hand] Counting failures: three pumps, then a day at the plant
 
@@ -190,7 +189,35 @@ To simulate the plant you need one of these for each uncertain quantity. Choosin
 - **Poisson: 0.8 failures a day on average.** P(k) = e^(-0.8) × 0.8^k / k!
   P(0) = **0.449**, P(1) = **0.359**, P(2) = **0.144**
 
-> **Independence.** Multiplying 0.9 three times assumes one pump's failure tells nothing about the next. A shared power cut breaks that assumption, and the model with it.
+Multiplying 0.9 three times assumes the pumps fail independently. The next slide checks that assumption in a log.
+
+#### [day4#independence-check] Independent events multiply; a log can show that two are not
+
+*Before you multiply*
+
+| 400 days, pumps P07 and P08 on one power feed | days | share |
+| --- | --- | --- |
+| P07 tripped | 40 | 0.10 |
+| P08 tripped | 40 | 0.10 |
+| both, if independent: 0.10 × 0.10 | 4 | 0.01 |
+| both, in the log | 16 | 0.04 |
+
+- **Independent**: P(A and B) = P(A) × P(B). Knowing A says nothing about B.
+- Here P(P08 | P07) = 16 / 40 = 0.40, not 0.10: a shared cause, the feed.
+- A spare pump on the same feed protects far less than the multiplication says.
+
+#### [day4#at-least-one] "At least one" is one minus "none"; adding the chances overcounts
+
+*Lab 4.2, step 2*
+
+| Days with at least one failure among 40 pumps | share |
+| --- | --- |
+| observed in the plant's year | 0.556 |
+| 1 - (1 - p)40, with p = 0.822 / 40 for each pump | 0.564 |
+| 40 × p, adding the forty chances | 0.822 |
+
+- "None fails" needs every pump to survive: (1 - p)40, if the pumps are independent.
+- Adding counts a day with two failures twice; with 50 pumps the sum would pass 1.
 
 #### [day4#fingerprint] A count of rare events has its variance equal to its mean
 
@@ -214,8 +241,8 @@ To simulate the plant you need one of these for each uncertain quantity. Choosin
 | 2 | 0.156 | 0.148 | 0.150 | 0.196 |
 | 3 | 0.033 | 0.041 | 0.040 | 0.032 |
 
-- Forty pumps that each fail rarely **is** a count of rare events: the two models agree to two decimals.
-- The normal curve has the right mean and spread, the wrong shape, and puts 7.5% of days below zero failures.
+- Forty pumps that each fail rarely **is** a count of rare events: the two agree to two decimals.
+- The normal curve has the right mean and spread, the wrong shape, and 7.5% of days below zero.
 
 #### [day4#normal-noise] Measurement noise is normal: most errors small, a few large
 
@@ -241,30 +268,30 @@ To simulate the plant you need one of these for each uncertain quantity. Choosin
 - **Days with no failure.** In 95% of 1,000 simulated years: between **39.5%** and **49.3%**.
   The plant's year: **44.4%**. Inside.
 
-#### [day4#check-distribution] Which model first?
+#### [day4#check-at-least-one] How often is at least one down?
 
 *Checkpoint*
 
-**Question:** The instrumentation engineer counts membrane leaks per week over two years: mean 1.3, variance 1.4, and 29% of weeks with none. Which model does the junior analyst try first, and how does she check it?
+**Question:** Six dosing pumps are each down on a given day with probability 0.05, independently. On what share of days is at least one of them down?
 
-- A. Normal with mean 1.3; compare the means
-- B. Poisson with mean 1.3; compare simulated weeks with the real ones
-- C. Categorical; compare the most common value
-- D. Uniform from 0 to 3; compare the ranges
+- A. 0.30
+- B. 0.735
+- C. 0.265
+- D. 0.05 to the sixth
 
 #### [day4#lab-4-2] Which distribution fits
 
 Lab 4.2 · 25 min
 
-Compute three Poisson probabilities by hand, then match a year of daily failure counts and 2,000 readings of sensor noise to candidate distributions, and check each match by simulating from the candidate.
+Check two pumps on one feed for independence, compute "at least one" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation.
 
 [D4_2_distributions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
 
-- [ ] By hand: three Poisson probabilities and one binomial (6 min)
-- [ ] Failure counts: mean, variance and the share of days with none (4 min)
+- [ ] By hand: independence, "at least one", three Poisson probabilities (7 min)
+- [ ] The fingerprint, and "at least one" at the plant (5 min)
 - [ ] Three candidates for the counts, compared with the data (6 min)
-- [ ] Sensor noise: normal or uniform (5 min)
-- [ ] Simulate a year from the chosen model and compare (4 min)
+- [ ] Sensor noise: normal or uniform (4 min)
+- [ ] Simulate a year from the chosen model and compare (3 min)
 - [ ] ✱ Stretch: Fault types as a categorical distribution: simulate a year of them
 
 ### Session 3: Expectation and Monte Carlo error
@@ -366,10 +393,10 @@ Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standa
 *Why the bar is ±1.96*
 
 - One month's downtime is lumpy and skewed.
-- The **mean** of 100 months, computed again and again, piles up in a normal curve around the truth: the **central limit theorem**.
-- So 95% of estimates land within 1.96 standard errors: Session 2's "95% within 2".
+- The **mean** of 100 months, computed again and again, piles up in a normal curve: the **central limit theorem**.
+- So 95% of estimates land within 1.96 standard errors.
 
-- **The stretch checks it.** 500 repeated estimates from 100 months each: their spread is 3.28; the average standard error they reported is 3.15. The bar contained 124.8 in 93.8% of the runs.
+- **The stretch checks it.** 500 estimates from 100 months each: spread 3.28, average reported standard error 3.15. The bar contained 124.8 in 93.8% of runs.
 
 #### [day4#check-monte-carlo] How many more?
 
@@ -423,10 +450,9 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 
 *Scoring a model that predicts probabilities*
 
-- A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing. The model gave the truth **0.70**.
+- A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing: the truth got **0.70**.
 - Over many cases, multiply those probabilities: the **likelihood** of the data under the model.
-- Products of many small numbers vanish, so take the logarithm: the product becomes a sum.
-- Flip the sign and average: a **loss** to make small. Its name is cross-entropy.
+- Take the logarithm so the product becomes a sum; flip the sign and average: a **loss**, cross-entropy.
 
 #### [day4#cross-entropy] Cross-entropy is minus the logarithm of the probability given to the truth
 
@@ -475,38 +501,25 @@ def softmax(scores, T=1.0):
 - A larger score gets a larger share; equal gaps in score become equal ratios in probability.
 - The result is a categorical distribution over the options.
 
-#### [day4#temperature] Temperature divides the scores: low sharpens, high flattens
+#### [day4#temperature] Temperature divides the scores; then one token is drawn
 
-*Lab 4.4, step 4*
+*Lab 4.4, steps 4 and 5*
 
-| Next token after "The bearing on pump P22 is" | score | T = 0.5 | T = 1 | T = 1.5 |
-| --- | --- | --- | --- | --- |
-| worn | 3.0 | 0.767 | 0.526 | 0.414 |
-| hot | 2.2 | 0.155 | 0.236 | 0.243 |
-| noisy | 1.8 | 0.070 | 0.159 | 0.186 |
-| blue | -2.0 | 0.000 | 0.004 | 0.015 |
+| After "The bearing on pump P22 is" | score | T = 0.5 | T = 1 | T = 1.5 | drawn in 1,000 at T = 1.5 |
+| --- | --- | --- | --- | --- | --- |
+| worn | 3.0 | 0.767 | 0.526 | 0.414 | 393 |
+| hot | 2.2 | 0.155 | 0.236 | 0.243 | 266 |
+| noisy | 1.8 | 0.070 | 0.159 | 0.186 | 191 |
+| blue | -2.0 | 0.000 | 0.004 | 0.015 | 12 |
 
-Four of the lab's six tokens. The scores were written by hand for the lab; no model produced them. Temperature changes nothing the model knows, only how its scores become a draw.
-
-#### [day4#sampling] A language model draws its next token; a seed makes the draw repeatable
-
-*Lab 4.4, step 5*
-
-| 1,000 draws | T = 0.5 | expected | T = 1.5 | expected |
-| --- | --- | --- | --- | --- |
-| worn | 761 | 767 | 393 | 414 |
-| hot | 153 | 155 | 266 | 243 |
-| blue | 0 | 0 | 12 | 15 |
-
-- The counts match the probabilities within the sampling error of 1,000 draws: session 3, on tokens.
-- At T = 1.5 the bearing is "blue" 12 times in 1,000.
-- The same prompt can give different answers. That is the design, not a fault.
+- Low T sharpens, high T flattens. The model's knowledge does not change, only the draw.
+- Draws match the probabilities within sampling error; a seed makes them repeatable.
 
 #### [day4#check-cross-entropy] Which model would you rather have?
 
 *Checkpoint*
 
-**Question:** On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B is right on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?
+**Question:** On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?
 
 - A. B: its probabilities can be trusted; A is badly wrong when it is wrong
 - B. A: it is right more often, and that is what counts
@@ -528,7 +541,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 - [ ] Sample 1,000 tokens at two temperatures and compare (5 min)
 - [ ] ✱ Stretch: Find the temperature at which the top token is drawn half the time
 
-#### [day4#capstone-kickoff] A second plant, Al-Sadaf: three short analyses in one notebook
+#### [day4#capstone-kickoff] A second desalination plant: three short analyses in one notebook
 
 *Capstone kickoff*
 
@@ -536,7 +549,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 - **2 · A fit.** Its energy curve by gradient descent: three loss curves, each read in a sentence.
 - **3 · An alarm.** What its alarm means, by Bayes rule and by seeded simulation with its error.
 
-- Each result beside a hand check, within a stated tolerance. Data in `labs/data/capstone`, starter `capstone_starter.ipynb`.
+- Each result beside a hand check, within a stated tolerance. Starter: `capstone_starter.ipynb`.
 - Then a ten-minute oral check: you rework one step with new numbers, without an assistant.
 
 #### [day4#wrap-up] What to keep
@@ -551,7 +564,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 
 *Next*
 
-Finish the notebook on Al-Sadaf, push it to a public repository, and rework one step in front of the assessor.
+Finish the notebook on the second plant, push it to a public repository, and rework one step in front of the assessor.
 
 - Bring your hand sheets from the four days: the oral draws on the same steps.
 - After the course: the twelve-item follow-up problem set in `labs/followup`, checked automatically and reviewed by a tutor.

@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -195,7 +195,7 @@ One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The m
 
 - If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.
 - Each box knows only its **local slope**: how its output moves with each input.
-- The slope of the loss with respect to anything is the product of the local slopes on the path to it.
+- The slope of the loss for anything is the product of the local slopes on the path to it.
 
 | Box | Local slopes |
 | --- | --- |
@@ -336,7 +336,7 @@ The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.
 
 *Lab 3.3, step 4*
 
-Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of Al-Marjan, 90 days.
+Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of the plant, 90 days.
 
 | rate | step 0 | step 10 | step 59 |
 | --- | --- | --- | --- |
@@ -350,7 +350,7 @@ Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of 
 
 - **Still sloping down.** Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.
 - **Falls, then flat.** Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.
-- **Rising.** Rate 1.05: every step overshoots and lands higher. Too large. Lower it first, ask questions later.
+- **Rising.** Rate 1.05: every step overshoots and lands higher. Too large: lower it first.
 
 > **The floor is not zero.** A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.
 
@@ -446,11 +446,11 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 
 *The same problem as a landscape*
 
-- Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat along that direction.
-- Least squares picks the lowest point of an almost level floor: wherever the noise put it. Descent crawls along it.
+- Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat that way.
+- Least squares picks the lowest point of an almost level floor, wherever the noise put it. Descent crawls.
 - A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.
 
-- **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley. One fact about the inputs, three ways to meet it.
+- **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.
 
 #### [day3#convexity] On a convex loss descent finds the bottom; on others, a bottom
 
@@ -459,7 +459,7 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 - **Convex: one valley.** Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.
 - **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a **local minimum**.
 
-Descent sees only the slope where it stands. The losses of neural networks are not convex: where you start and how you step change where you end.
+Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.
 
 #### [day3#choosing-lambda] The penalty strength is a choice, and the data used to fit cannot make it
 

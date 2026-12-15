@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.3",
   "build": {
-    "at": "2026-12-14T18:55:55Z",
-    "version": "2027.1.0",
-    "commit": "02acbb0"
+    "at": "2026-12-15T08:42:35Z",
+    "version": "2027.2.0",
+    "commit": "464b5ee"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-103",
     "code": "FN-103",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Mathematics for Machine Learning: Vectors, Gradients and Probability",
     "tagline": "Compute the mathematics that machine learning rests on twice, by hand and in array code, and trust the code because the two agree",
     "description": "Participants learn the minimum mathematics both badges assume and compute every idea twice: by hand on a small case and in array code. The case is a fictional desalination plant with synthetic pump and sensor readings. Vectors and matrices describe the readings and their similarity; least squares and principal components find structure; derivatives, the chain rule and gradient descent fit an energy curve; conditional probability, distributions and seeded simulation explain alarm rates and the uncertainty of an estimate. The capstone ties the three strands into one short analysis.",
@@ -81,14 +81,14 @@
       },
       {
         "id": "LO6",
-        "text": "Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures",
+        "text": "Check independence in a log and compute \"at least one\" by the complement, and use simulation to estimate an expectation and its Monte Carlo error, showing how the error shrinks with sample size, given a model of daily pump failures",
         "level": "Applied",
-        "evidence": "estimates with error bars at three sample sizes beside the analytic value"
+        "evidence": "an independence check, and estimates with error bars at three sample sizes beside the analytic value"
       }
     ],
     "case_study": {
-      "name": "Al-Marjan Desalination Plant",
-      "summary": "Al-Marjan is a fictional reverse-osmosis desalination plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second plant, Al-Sadaf."
+      "name": "A seawater desalination plant",
+      "summary": "The case organisation is a fictional seawater reverse-osmosis desalination plant with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second synthetic plant."
     },
     "days": [
       {
@@ -725,12 +725,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Distributions for counts and measurements",
-            "summary": "Four distributions and what each one models: binomial, Poisson, normal and categorical",
+            "title": "Independence and distributions",
+            "summary": "When probabilities multiply, \"at least one\" as one minus \"none\", and four distributions: binomial, Poisson, normal and categorical",
             "outcomes": [
-              "Compute Poisson and binomial probabilities by hand",
-              "Match observed counts and measurement noise to a candidate distribution",
-              "Check a candidate by simulating from it with a seed"
+              "Check in a log whether two events are independent before multiplying their probabilities",
+              "Compute \"at least one\" by the complement, and Poisson and binomial probabilities by hand",
+              "Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed"
             ],
             "lo": [
               "LO6"
@@ -739,17 +739,17 @@
             "lab": {
               "id": "4.2",
               "title": "Which distribution fits",
-              "summary": "Compute three Poisson probabilities by hand, then match a year of daily failure counts and 2,000 readings of sensor noise to candidate distributions, and check each match by simulating from the candidate.",
+              "summary": "Check two pumps on one feed for independence, compute \"at least one\" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation.",
               "minutes": 25,
               "href": "../labs/D4_2_distributions.ipynb",
               "steps": [
                 {
-                  "text": "By hand: three Poisson probabilities and one binomial",
-                  "minutes": 6
+                  "text": "By hand: independence, \"at least one\", three Poisson probabilities",
+                  "minutes": 7
                 },
                 {
-                  "text": "Failure counts: mean, variance and the share of days with none",
-                  "minutes": 4
+                  "text": "The fingerprint, and \"at least one\" at the plant",
+                  "minutes": 5
                 },
                 {
                   "text": "Three candidates for the counts, compared with the data",
@@ -757,11 +757,11 @@
                 },
                 {
                   "text": "Sensor noise: normal or uniform",
-                  "minutes": 5
+                  "minutes": 4
                 },
                 {
                   "text": "Simulate a year from the chosen model and compare",
-                  "minutes": 4
+                  "minutes": 3
                 }
               ],
               "stretch": "Fault types as a categorical distribution: simulate a year of them"
@@ -866,7 +866,7 @@
         "number": null,
         "label": "Capstone",
         "title": "Capstone: a second plant and the oral check",
-        "subtitle": "Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check",
+        "subtitle": "Each participant hands in a notebook on the second plant and reworks one step with new numbers in a ten-minute oral check",
         "shape": "",
         "deck": "../slides/capstone.html",
         "md": "../slides/capstone.md",
@@ -876,7 +876,7 @@
     ],
     "capstone": {
       "summary": "A short analysis of a second synthetic plant: principal components of its sensors, a gradient-descent fit of its energy curve and a simulated alarm-rate estimate with its error, submitted as a notebook in a public repository and defended in a ten-minute oral check in which the participant reworks one step with new numbers",
-      "submission": "A link to a public GitHub repository with the notebook on Al-Sadaf (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.",
+      "submission": "A link to a public GitHub repository with the notebook on the second plant (principal components, the gradient-descent fit and the simulated alarm estimate with its error), the hand checks beside each result, and the run history. The ten-minute oral check follows: four minutes to walk through the notebook, six to rework one step with numbers the assessor supplies.",
       "talk_minutes": 10,
       "qa_minutes": null,
       "rubric": [

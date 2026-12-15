@@ -1,6 +1,6 @@
 # Mathematics for Machine Learning: labs
 
-Hands-on notebooks for the SDAIA Academy course **FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability (الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمال)**. Every lab works on the synthetic log of **Al-Marjan Desalination Plant**, a fictional reverse-osmosis plant with 40 pumps. Every lab computes its idea twice: step 1 by hand on paper, the rest in array code that is checked against the hand value. Each lab starts from supplied files, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability (الرياضيات لتعلم الآلة: المتجهات والتدرجات والاحتمال)**. Every lab works on the synthetic log of a seawater desalination plant (the case organisation), a fictional reverse-osmosis plant with 40 pumps. Every lab computes its idea twice: step 1 by hand on paper, the rest in array code that is checked against the hand value. Each lab starts from supplied files, so none depends on an earlier one.
 
 **Nothing here calls or downloads a model, and no key is needed.** A laptop processor or a free Colab runtime is enough.
 
@@ -42,15 +42,15 @@ Run `00_setup_check.ipynb` once before Day 1.
 | Day 3 | Session 3 · Gradient descent | [`D3_3_gradient_descent.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_3_gradient_descent.ipynb) |
 | Day 3 | Session 4 · Penalties and their effect | [`D3_4_penalty.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D3_4_penalty.ipynb) |
 | Day 4 | Session 1 · Conditional probability and base rates | [`D4_1_alarm_bayes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_1_alarm_bayes.ipynb) |
-| Day 4 | Session 2 · Distributions for counts and measurements | [`D4_2_distributions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb) |
+| Day 4 | Session 2 · Independence and distributions | [`D4_2_distributions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb) |
 | Day 4 | Session 3 · Expectation and Monte Carlo error | [`D4_3_monte_carlo_downtime.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_3_monte_carlo_downtime.ipynb) |
 | Day 4 | Session 4 · Probability inside models | [`D4_4_cross_entropy_sampling.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_4_cross_entropy_sampling.ipynb) |
-| Capstone | A short analysis of a second plant, Al-Sadaf | [`capstone_starter.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/capstone_starter.ipynb) |
+| Capstone | A short analysis of a second plant | [`capstone_starter.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/capstone_starter.ipynb) |
 | After | Follow-up: a twelve-item problem set, checked automatically and reviewed by a tutor | `followup/problem_set.py` |
 
 The notebooks are generated from the percent-format sources in `labs/_src/` by `labs/_tools/py2nb.py` (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions to `labs/solutions/`. Edit the sources, not the notebooks.
 
-## The case study: Al-Marjan Desalination Plant
+## The case study: a seawater desalination plant
 
 Synthetic and deterministic (seed 103), written by `prepare_data.py`. No real plant, reading or person.
 
@@ -64,14 +64,14 @@ Synthetic and deterministic (seed 103), written by `prepare_data.py`. No real pl
 | Failures and noise | `data/failures_daily.csv`, `data/pressure_noise.csv`, `data/fault_types.json`, `data/downtime_model.json` | 365 daily failure counts; 2,000 errors of a pressure transmitter; fault types; the repair-time model |
 | Model outputs | `data/fault_predictions.json`, `data/next_token.json` | Three sets of predicted fault-type probabilities for eight failures; six candidate tokens with scores written by hand |
 | Maintenance notes | `data/notes.json`, `data/notes_embeddings.npz` | 30 short notes (15 topics, each in English and in Arabic), six queries, and their embeddings: 384 numbers each |
-| The second plant | `data/capstone/` | Al-Sadaf: 36 pumps, 120 days of flow and energy, its alarm's rates |
+| The second plant | `data/capstone/` | 36 pumps, 120 days of flow and energy, its alarm's rates |
 | Reference results | `data/reference/` | What each exercise returns in the solution run; the safety nets read it |
 
 The planted problems and the expected numbers of every lab are in `solutions/answer_key.md`, for the trainer.
 
 **The embeddings of lab 2.4** were computed once with the open model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` by the trainer's tool `_tools/make_embeddings.py` and are committed. Participants never run that tool. When the model is replaced, rerun it, rerun the solution of lab 2.4 and update the slides of Day 2, session 4, that quote its numbers.
 
-## Helpers: `marjan.py`
+## Helpers: `plant.py`
 
 | Helper | What it does |
 |---|---|

@@ -43,7 +43,7 @@ machines; everything else should match.
 | 3.3 | 0.6 and 1.08; 3 and 3; 6.6 and -1.32 |
 | 3.4 | w = 3 / (1 + λ): 2 and 1; the fit part at λ = 2 is 4 |
 | 4.1 | 100 faults, 95 true alarms, 396 false alarms, 491 alarms, 0.193 |
-| 4.2 | 0.449, 0.359, 0.144; 0.729 and 0.271 |
+| 4.2 | Both trip, if independent: 0.01 (4 days), in the log 0.04; P(P08 given P07) 0.40. 0.449, 0.359, 0.144; 0.729 and 0.271 |
 | 4.3 | 5.2, 41.6, 14.56, 124.8 |
 | 4.4 | 0.693, 0.105, 2.303, mean 1.034; 0.665 and 0.506 |
 
@@ -61,11 +61,11 @@ machines; everything else should match.
 | 3.3 | Losses at steps 0, 10, 59: 2,760 / 2,258 / 844 at 0.005; 2,760 / 1.468 / 1.468 at 0.3; 2,760 / 18,560 / 2.1e8 at 1.05; fitted 13.77 + 0.3513 × flow² |
 | 3.4 | λ = 0, 0.01, 0.1, 1: meter A -12.58, 7.22, 7.05, 4.95; fit error 2.119, 2.135, 2.248, 5.388; stretch ends at -1.301 and 1.131 |
 | 4.1 | One million pump-days: 48,965 alarms, 9,547 real, 0.1950 ± 0.0018; P(fault given no alarm) 0.00053 |
-| 4.2 | Gap to the observed shares: Poisson 0.032, binomial 0.039, normal 0.262; simulated years 0.395 to 0.493 |
+| 4.2 | At least one failure a day: observed 0.556, 1 - (1 - p)^40 = 0.564, adding the chances 0.822. Gap to the observed shares: Poisson 0.032, binomial 0.039, normal 0.262; simulated years 0.395 to 0.493 |
 | 4.3 | 128.10 ± 2.82, 124.86 ± 0.96, 124.49 ± 0.32; error ratio 8.9 |
 | 4.4 | Cross-entropy: careful 0.544, hedged 1.386, confident 1.746; "blue" drawn 0 and 12 times; stretch T = 1.090 |
 
-## The capstone: Al-Sadaf (seed of the data 2103 and 2104)
+## The capstone: the second plant (seed of the data 2103 and 2104)
 
 A participant's seed changes the simulated numbers of part 3, not the others.
 

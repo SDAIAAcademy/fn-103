@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0"]
 # ///
-"""The synthetic log of Al-Marjan Desalination Plant, and of Al-Sadaf for the capstone.
+"""The synthetic log of a seawater desalination plant (the case organisation), and of a second plant for the capstone.
 
     uv run python prepare_data.py
 
@@ -226,12 +226,12 @@ def notes() -> None:
 
 
 def capstone() -> None:
-    """Al-Sadaf, the second plant: its own seed and its own numbers."""
+    """The second plant of the capstone: its own seed and its own numbers."""
     rng = np.random.default_rng(2103)
     (DATA / "capstone").mkdir(parents=True, exist_ok=True)
-    write_csv("capstone/sadaf_pumps.csv", ["pump", "kind"] + CHANNELS, pump_table(rng, 10, 14, 12, worn="P07"))
-    daily("capstone/sadaf_daily.csv", 2104, 120, a=9.0, b=0.42, noise=1.5)
-    write_json("capstone/sadaf_alarm.json", {"detection_rate": 0.90, "false_alarm_rate": 0.06, "fault_rate": 0.02,
+    write_csv("capstone/pumps.csv", ["pump", "kind"] + CHANNELS, pump_table(rng, 10, 14, 12, worn="P07"))
+    daily("capstone/daily.csv", 2104, 120, a=9.0, b=0.42, noise=1.5)
+    write_json("capstone/alarm.json", {"detection_rate": 0.90, "false_alarm_rate": 0.06, "fault_rate": 0.02,
                                               "unit": "one pump on one day", "note": "Synthetic."})
 
 

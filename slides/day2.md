@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -108,8 +108,7 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
           [ 36  344 ]              [ 1718 ]
 ```
 
-- The column of ones carries the intercept.
-- `X.T @ X` holds n, Σq and Σq²; `X.T @ y` holds ΣE and ΣqE: your five sums.
+- The column of ones carries the intercept. `X.T @ X` and `X.T @ y` hold your five sums.
 - More inputs are more columns. The line of code does not change.
 
 #### [day2#orthogonal-residuals] The residuals are at a right angle to every input column
@@ -126,8 +125,7 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
 
 - Σr = 0: the residuals are orthogonal to the ones column.
 - Σ(q × r) = 0: and to the flow column.
-- In code: `X.T @ r` is the zero vector.
-- Nothing the inputs could still explain is left over.
+- In code: `X.T @ r` is the zero vector. Nothing the inputs could explain is left.
 
 #### [day2#plant-fit] On 90 days: about 7 MWh for each extra thousand cubic metres
 
@@ -257,7 +255,6 @@ np.isclose(0.1 + 0.2, 0.3)   # True
 ```
 
 - 0.1 has no exact binary form, as one third has no exact decimal form.
-- Next to 1e16, a 1 is below the last stored digit.
 - A condition number of a million leaves about ten good digits of sixteen.
 - **Never compare floats with ==.** Use a tolerance.
 
@@ -395,7 +392,7 @@ Figure: Component 1 across, component 2 up. Squares: high-pressure. Circles: int
 - They differ on **component 3**: flow against current. Their means there are -0.89 and +1.01.
 - The sign of a component is arbitrary: a mirrored plot says the same thing.
 
-- **The singular value decomposition, in brief.** Libraries compute components from the singular values of Z itself: each squared and divided by n - 1 is an eigenvalue. The stretch checks it: 5.94, 1.37, 0.65 both ways.
+- **The singular value decomposition, in brief.** Libraries compute components from the singular values of Z: each squared and divided by n - 1 is an eigenvalue.
 
 #### [day2#check-pca] What is the first component?
 
@@ -438,10 +435,10 @@ Find the principal directions of four points by hand, then reduce the eight chan
 *From readings to sentences*
 
 - A language model reads a text and returns a vector: here 384 numbers.
-- It was trained so that texts with a similar meaning point in a similar direction.
-- Thirty notes become a (30, 384) matrix: the pump table again, with sentences for pumps.
+- Texts with a similar meaning point in a similar direction.
+- Thirty notes become a (30, 384) matrix: the pump table, with sentences for pumps.
 
-- **In this lab.** The vectors are **supplied**: a file computed once with a small open multilingual model. The lab calls no model. Everything you do to the vectors is Day 1.
+- **In this lab.** The vectors are **supplied**, computed once with a small open multilingual model. The lab calls no model.
 
 #### [day2#same-cosine] Ranking notes against a query is the cosine of Day 1 and a sort
 
@@ -496,10 +493,9 @@ order = np.argsort(-S[1])
 *Responsible use*
 
 - Which languages and dialects the model saw much of, and which little.
-- Which words it saw together: an association in the training text becomes closeness in the vectors.
-- None of it is visible in the 384 numbers.
+- Which words it saw together: an association in the text becomes closeness in the vectors.
 
-- **What to do.** Measure before you rely on it: pairs that should be close, pairs that should not, in every language your users write. Replace the model when it fails your pairs; the algebra stays.
+- **What to do.** Measure before you rely on it: pairs that should be close and pairs that should not, in every language your users write.
 
 #### [day2#same-algebra] Inside a language model the work is the same: matrix products on vectors
 
@@ -509,7 +505,7 @@ order = np.argsort(-S[1])
 - **Layers as matrices.** Each layer multiplies, adds and compares with dot products.
 - **Scores as dot products.** The score of each possible next token is one more dot product. Day 4 turns scores into probabilities.
 
-FN-105, How Machine Learning and Language Models Work, opens the model. This course supplies the algebra, the gradients and the probability it runs on.
+FN-105 opens the model; this course supplies the algebra, gradients and probability it runs on.
 
 #### [day2#check-embeddings] Why did the search miss it?
 

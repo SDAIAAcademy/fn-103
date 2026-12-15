@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -16,7 +16,7 @@ Participants learn the minimum mathematics both badges assume and compute every 
 
 - **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 - **Prerequisites:** FN-101 Python for Data and AI Work; Solves a linear equation and reads a function graph at secondary-school level; Pre-work: the algebra and functions refresher labs/P0_prework_refresher.ipynb, which ends in an entry quiz; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Al-Marjan Desalination Plant: Al-Marjan is a fictional reverse-osmosis desalination plant on the Gulf coast with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second plant, Al-Sadaf.
+- **Case study:** A seawater desalination plant: The case organisation is a fictional seawater reverse-osmosis desalination plant with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second synthetic plant.
 
 ## Outcomes
 
@@ -25,7 +25,7 @@ Participants learn the minimum mathematics both badges assume and compute every 
 - LO3 (Awareness): Describe derivatives, gradients and the chain rule on a computational graph, and trace one backward pass by hand, given a two-parameter model of energy use
 - LO4 (Applied): Implement gradient descent for a small model and identify step-size problems from the loss curve, given the plant's energy and flow data
 - LO5 (Applied): Compute the probability that an alarm signals a real fault with Bayes rule, and confirm it by seeded simulation, given the alarm's stated detection rate, false-alarm rate and fault rate
-- LO6 (Applied): Use simulation to estimate an expectation and its Monte Carlo error, and show how the error shrinks with sample size, given a model of daily pump failures
+- LO6 (Applied): Check independence in a log and compute "at least one" by the complement, and use simulation to estimate an expectation and its Monte Carlo error, showing how the error shrinks with sample size, given a model of daily pump failures
 
 ## Day 1: Data as vectors
 
@@ -48,7 +48,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Loops versus vectorised code**: The same product written as a loop and as one array expression: what it costs and why the times differ
 - **Session 4 · Rank and redundant sensors**: When a column of readings adds nothing: linear combinations, independence and rank
 
-#### [day1#the-plant] Al-Marjan: one desalination plant, 40 pumps, a log of readings
+#### [day1#the-plant] A seawater desalination plant: 40 pumps, a log of readings
 
 *The case study*
 
@@ -56,7 +56,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **16 high-pressure pumps.** Push water through the membranes at about 62 bar and 2,980 rpm.
 - **12 transfer pumps.** Move the product water on. Medium flow, about 9 bar.
 
-You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer who looks after the instruments. Everything is synthetic and generated with a fixed seed.
+You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic, generated with a fixed seed.
 
 #### [day1#twice] Every idea is computed twice: by hand, then in array code
 
@@ -147,7 +147,7 @@ cos(a, b) = (a @ b) / (|a| * |b|)
 - **Distance: the same readings?**
   |A - B| = 3 and |A - C| = 3.16. By distance, B is nearly as far from A as C is.
 
-> **Neither is the right one.** A pump that behaves like its neighbours, only more so, is alike by cosine and far by distance. The stretch of lab 1.1 finds that pump.
+> **Neither is the right one.** A pump like its neighbours, only more so, is alike by cosine and far by distance.
 
 #### [day1#scale-first] In raw units every pump looks like every other pump
 
@@ -225,16 +225,14 @@ S v = [ 2×3 + 0×4   ] = [ 6 ]
 
 - Two rows, so two dot products, so two entries.
 - The matrix is a **rule**: a vector goes in, another comes out.
-- Session 1 in disguise: nothing new but the bookkeeping.
 
 #### [day1#scaling-is-units] A scaling matrix multiplies each channel by its own number
 
 *A diagonal matrix*
 
-- Non-zero entries on the diagonal only.
-- S doubled the first channel and halved the second.
+- Non-zero entries on the diagonal only. S doubled the first channel and halved the second.
 - A change of units is a scaling: bar to kilopascal is a factor of 100 on one channel.
-- So is the scaling of lab 1.1: one over each channel's standard deviation.
+- So is lab 1.1's scaling: one over each channel's standard deviation.
 
 ```python
 D = np.diag(1 / X.std(axis=0))    # (8, 8)
@@ -280,7 +278,7 @@ M v = [ -2 ]   the same as R (S v)
 - Read a product from the right: R S means first S, then R.
 - **The order matters.** S R is a different matrix.
 
-> **What goes wrong.** Swapping the order runs without an error whenever the shapes allow it, and gives a different answer.
+> **What goes wrong.** A swapped order runs without error when the shapes allow it, and gives another answer.
 
 #### [day1#shape-rule] (m, n) @ (n, p) gives (m, p): the inner numbers must agree
 
@@ -293,7 +291,7 @@ M v = [ -2 ]   the same as R (S v)
 | `X.T @ X` | (8, 40) @ (40, 8) | (8, 8) | channel against channel |
 | `R @ V` | (2, 2) @ (240, 2) | error | 2 is not 240 |
 
-> **The habit.** Write the shapes under the product before you run it. Most array bugs are shape bugs.
+> **The habit.** Write the shapes under the product before you run it.
 
 #### [day1#rows-as-readings] Rotating 240 readings by -30 degrees puts a misaligned sensor right
 
@@ -382,8 +380,8 @@ Multiplications for two (n, n) matrices: n × n × n. A model with layers of a f
 
 *Who runs the loop*
 
-- **A Python loop.** Every step looks up an object, checks its type, creates a new number object and stores it. The arithmetic is a small part of the work.
-- **An array expression.** The numbers sit side by side in memory, all of one type. A compiled loop walks over them and may use several processor cores.
+- **A Python loop.** Every step looks up an object, checks its type and creates a new number. The arithmetic is a small part of the work.
+- **An array expression.** The numbers sit side by side in memory, all of one type. A compiled loop walks over them.
 
 > **The rule.** If you are writing `for` over the entries of an array, look for the array expression that says the same thing.
 
@@ -414,8 +412,7 @@ X - X.mean(axis=1, keepdims=True)   # (40, 1): works
 ```
 
 - One mean per pump has shape (40,). Lined up from the last axis, 40 meets 8.
-- `keepdims=True` keeps the axis with length 1: (40, 1) against (40, 8) broadcasts.
-- An axis of length 1 always stretches.
+- `keepdims=True` keeps an axis of length 1, and an axis of length 1 always stretches.
 
 > **Worse than an error.** With a square table, the wrong axis broadcasts silently and subtracts the wrong means.
 
@@ -462,7 +459,7 @@ Count the floating-point operations of a small product by hand, write the produc
 - A differential pressure is one: `dp = 1 × discharge - 1 × suction`.
 - So is a unit conversion: a column in kilopascal is 100 times the column in bar.
 
-- **Why it matters.** A column that is a combination of others carries no information of its own. A model given both learns nothing extra and, as Day 2 shows, may behave worse.
+- **Why it matters.** A column that is a combination of others carries no information of its own. A model given both may behave worse (Day 2).
 
 #### [day1#independence] Columns are independent when none is a combination of the others
 
@@ -518,11 +515,11 @@ T = [ 1  2  3 ]
 
 *Numbers in a computer*
 
-- A float carries about 16 significant digits. An exact relation leaves a leftover near 0.0000000000001, not 0.
+- A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13, not 0.
 - Round the log to two decimals and the rank reports **10**.
 - The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.
 
-- **Singular values, in one line.** Ten numbers that say how much the table stretches along ten independent directions. A value near zero is a direction the table does not really have. Day 2 uses them again.
+- **Singular values, in one line.** How much the table stretches along each of ten independent directions. A value near zero is a direction the table does not really have.
 
 #### [day1#check-rank] How many tags can go?
 
@@ -666,8 +663,7 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
           [ 36  344 ]              [ 1718 ]
 ```
 
-- The column of ones carries the intercept.
-- `X.T @ X` holds n, Σq and Σq²; `X.T @ y` holds ΣE and ΣqE: your five sums.
+- The column of ones carries the intercept. `X.T @ X` and `X.T @ y` hold your five sums.
 - More inputs are more columns. The line of code does not change.
 
 #### [day2#orthogonal-residuals] The residuals are at a right angle to every input column
@@ -684,8 +680,7 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
 
 - Σr = 0: the residuals are orthogonal to the ones column.
 - Σ(q × r) = 0: and to the flow column.
-- In code: `X.T @ r` is the zero vector.
-- Nothing the inputs could still explain is left over.
+- In code: `X.T @ r` is the zero vector. Nothing the inputs could explain is left.
 
 #### [day2#plant-fit] On 90 days: about 7 MWh for each extra thousand cubic metres
 
@@ -815,7 +810,6 @@ np.isclose(0.1 + 0.2, 0.3)   # True
 ```
 
 - 0.1 has no exact binary form, as one third has no exact decimal form.
-- Next to 1e16, a 1 is below the last stored digit.
 - A condition number of a million leaves about ten good digits of sixteen.
 - **Never compare floats with ==.** Use a tolerance.
 
@@ -953,7 +947,7 @@ Figure: Component 1 across, component 2 up. Squares: high-pressure. Circles: int
 - They differ on **component 3**: flow against current. Their means there are -0.89 and +1.01.
 - The sign of a component is arbitrary: a mirrored plot says the same thing.
 
-- **The singular value decomposition, in brief.** Libraries compute components from the singular values of Z itself: each squared and divided by n - 1 is an eigenvalue. The stretch checks it: 5.94, 1.37, 0.65 both ways.
+- **The singular value decomposition, in brief.** Libraries compute components from the singular values of Z: each squared and divided by n - 1 is an eigenvalue.
 
 #### [day2#check-pca] What is the first component?
 
@@ -996,10 +990,10 @@ Find the principal directions of four points by hand, then reduce the eight chan
 *From readings to sentences*
 
 - A language model reads a text and returns a vector: here 384 numbers.
-- It was trained so that texts with a similar meaning point in a similar direction.
-- Thirty notes become a (30, 384) matrix: the pump table again, with sentences for pumps.
+- Texts with a similar meaning point in a similar direction.
+- Thirty notes become a (30, 384) matrix: the pump table, with sentences for pumps.
 
-- **In this lab.** The vectors are **supplied**: a file computed once with a small open multilingual model. The lab calls no model. Everything you do to the vectors is Day 1.
+- **In this lab.** The vectors are **supplied**, computed once with a small open multilingual model. The lab calls no model.
 
 #### [day2#same-cosine] Ranking notes against a query is the cosine of Day 1 and a sort
 
@@ -1054,10 +1048,9 @@ order = np.argsort(-S[1])
 *Responsible use*
 
 - Which languages and dialects the model saw much of, and which little.
-- Which words it saw together: an association in the training text becomes closeness in the vectors.
-- None of it is visible in the 384 numbers.
+- Which words it saw together: an association in the text becomes closeness in the vectors.
 
-- **What to do.** Measure before you rely on it: pairs that should be close, pairs that should not, in every language your users write. Replace the model when it fails your pairs; the algebra stays.
+- **What to do.** Measure before you rely on it: pairs that should be close and pairs that should not, in every language your users write.
 
 #### [day2#same-algebra] Inside a language model the work is the same: matrix products on vectors
 
@@ -1067,7 +1060,7 @@ order = np.argsort(-S[1])
 - **Layers as matrices.** Each layer multiplies, adds and compares with dot products.
 - **Scores as dot products.** The score of each possible next token is one more dot product. Day 4 turns scores into probabilities.
 
-FN-105, How Machine Learning and Language Models Work, opens the model. This course supplies the algebra, the gradients and the probability it runs on.
+FN-105 opens the model; this course supplies the algebra, gradients and probability it runs on.
 
 #### [day2#check-embeddings] Why did the search miss it?
 
@@ -1296,7 +1289,7 @@ One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The m
 
 - If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.
 - Each box knows only its **local slope**: how its output moves with each input.
-- The slope of the loss with respect to anything is the product of the local slopes on the path to it.
+- The slope of the loss for anything is the product of the local slopes on the path to it.
 
 | Box | Local slopes |
 | --- | --- |
@@ -1437,7 +1430,7 @@ The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.
 
 *Lab 3.3, step 4*
 
-Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of Al-Marjan, 90 days.
+Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of the plant, 90 days.
 
 | rate | step 0 | step 10 | step 59 |
 | --- | --- | --- | --- |
@@ -1451,7 +1444,7 @@ Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of 
 
 - **Still sloping down.** Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.
 - **Falls, then flat.** Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.
-- **Rising.** Rate 1.05: every step overshoots and lands higher. Too large. Lower it first, ask questions later.
+- **Rising.** Rate 1.05: every step overshoots and lands higher. Too large: lower it first.
 
 > **The floor is not zero.** A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.
 
@@ -1547,11 +1540,11 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 
 *The same problem as a landscape*
 
-- Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat along that direction.
-- Least squares picks the lowest point of an almost level floor: wherever the noise put it. Descent crawls along it.
+- Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat that way.
+- Least squares picks the lowest point of an almost level floor, wherever the noise put it. Descent crawls.
 - A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.
 
-- **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley. One fact about the inputs, three ways to meet it.
+- **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.
 
 #### [day3#convexity] On a convex loss descent finds the bottom; on others, a bottom
 
@@ -1560,7 +1553,7 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 - **Convex: one valley.** Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.
 - **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a **local minimum**.
 
-Descent sees only the slope where it stands. The losses of neural networks are not convex: where you start and how you step change where you end.
+Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.
 
 #### [day3#choosing-lambda] The penalty strength is a choice, and the data used to fit cannot make it
 
@@ -1632,7 +1625,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 *Today*
 
 - **Session 1 · Conditional probability and base rates**: What an alarm tells you depends on how rare the fault is: conditional probability and Bayes rule
-- **Session 2 · Distributions for counts and measurements**: Four distributions and what each one models: binomial, Poisson, normal and categorical
+- **Session 2 · Independence and distributions**: When probabilities multiply, "at least one" as one minus "none", and four distributions: binomial, Poisson, normal and categorical
 - **Session 3 · Expectation and Monte Carlo error**: The expected value of a quantity, an estimate of it by simulation, and how wrong that estimate can be
 - **Session 4 · Probability inside models**: Where probability sits inside a model: the loss that training lowers and the draw that generates a token
 
@@ -1671,8 +1664,8 @@ The alarm on pump P22 has just gone off. How likely is a real fault?
 
 *Which way round*
 
-- **P(alarm | fault) = 95%.** Given a fault, how often is there an alarm? The supplier measured this on pumps known to be faulty.
-- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? This is what the plant manager needs before she sends a crew.
+- **P(alarm | fault) = 95%.** Given a fault, how often is there an alarm? Measured on pumps known to be faulty.
+- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? What the manager needs before she sends a crew.
 
 - The bar reads "given": a **conditional probability** is a share within a group.
 - The two groups differ: all faulty pump-days, or all pump-days with an alarm.
@@ -1700,8 +1693,7 @@ def bayes(detection, false_alarm, fault_rate):
     return hit / (hit + false_alarm * (1 - fault_rate)) # 0.0095 / 0.0491
 ```
 
-- Top: the share of pump-days with a fault **and** an alarm.
-- Bottom: the share with an alarm at all, real or false.
+- Top: pump-days with a fault **and** an alarm. Bottom: all pump-days with an alarm.
 - Result: **0.1935**. The same division as 95 by 491.
 
 #### [day4#base-rate] The same alarm means more where faults are more common
@@ -1764,15 +1756,15 @@ Compute the chance that an alarm means a real fault from the alarm's three state
 - [ ] Two sentences for the plant manager (4 min)
 - [ ] ✱ Stretch: Find the false-alarm rate at which an alarm is right half the time
 
-### Session 2: Distributions for counts and measurements
+### Session 2: Independence and distributions
 
-#### [day4#s2] Distributions for counts and measurements
+#### [day4#s2] Independence and distributions
 
 *Session 2*
 
-- Compute Poisson and binomial probabilities by hand
-- Match observed counts and measurement noise to a candidate distribution
-- Check a candidate by simulating from it with a seed
+- Check in a log whether two events are independent before multiplying their probabilities
+- Compute "at least one" by the complement, and Poisson and binomial probabilities by hand
+- Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed
 
 #### [day4#four-distributions] A distribution lists the outcomes and how likely each is
 
@@ -1783,7 +1775,7 @@ Compute the chance that an alarm means a real fault from the alarm's three state
 - **Normal.** A measurement that is the sum of many small effects. Sensor noise.
 - **Categorical.** One of several named outcomes. The type of a fault; the next token.
 
-To simulate the plant you need one of these for each uncertain quantity. Choosing it is modelling; checking it is this session.
+Choosing one for each uncertain quantity is modelling; checking it is this session.
 
 #### [day4#binomial-poisson-hand] Counting failures: three pumps, then a day at the plant
 
@@ -1794,7 +1786,35 @@ To simulate the plant you need one of these for each uncertain quantity. Choosin
 - **Poisson: 0.8 failures a day on average.** P(k) = e^(-0.8) × 0.8^k / k!
   P(0) = **0.449**, P(1) = **0.359**, P(2) = **0.144**
 
-> **Independence.** Multiplying 0.9 three times assumes one pump's failure tells nothing about the next. A shared power cut breaks that assumption, and the model with it.
+Multiplying 0.9 three times assumes the pumps fail independently. The next slide checks that assumption in a log.
+
+#### [day4#independence-check] Independent events multiply; a log can show that two are not
+
+*Before you multiply*
+
+| 400 days, pumps P07 and P08 on one power feed | days | share |
+| --- | --- | --- |
+| P07 tripped | 40 | 0.10 |
+| P08 tripped | 40 | 0.10 |
+| both, if independent: 0.10 × 0.10 | 4 | 0.01 |
+| both, in the log | 16 | 0.04 |
+
+- **Independent**: P(A and B) = P(A) × P(B). Knowing A says nothing about B.
+- Here P(P08 | P07) = 16 / 40 = 0.40, not 0.10: a shared cause, the feed.
+- A spare pump on the same feed protects far less than the multiplication says.
+
+#### [day4#at-least-one] "At least one" is one minus "none"; adding the chances overcounts
+
+*Lab 4.2, step 2*
+
+| Days with at least one failure among 40 pumps | share |
+| --- | --- |
+| observed in the plant's year | 0.556 |
+| 1 - (1 - p)40, with p = 0.822 / 40 for each pump | 0.564 |
+| 40 × p, adding the forty chances | 0.822 |
+
+- "None fails" needs every pump to survive: (1 - p)40, if the pumps are independent.
+- Adding counts a day with two failures twice; with 50 pumps the sum would pass 1.
 
 #### [day4#fingerprint] A count of rare events has its variance equal to its mean
 
@@ -1818,8 +1838,8 @@ To simulate the plant you need one of these for each uncertain quantity. Choosin
 | 2 | 0.156 | 0.148 | 0.150 | 0.196 |
 | 3 | 0.033 | 0.041 | 0.040 | 0.032 |
 
-- Forty pumps that each fail rarely **is** a count of rare events: the two models agree to two decimals.
-- The normal curve has the right mean and spread, the wrong shape, and puts 7.5% of days below zero failures.
+- Forty pumps that each fail rarely **is** a count of rare events: the two agree to two decimals.
+- The normal curve has the right mean and spread, the wrong shape, and 7.5% of days below zero.
 
 #### [day4#normal-noise] Measurement noise is normal: most errors small, a few large
 
@@ -1845,30 +1865,30 @@ To simulate the plant you need one of these for each uncertain quantity. Choosin
 - **Days with no failure.** In 95% of 1,000 simulated years: between **39.5%** and **49.3%**.
   The plant's year: **44.4%**. Inside.
 
-#### [day4#check-distribution] Which model first?
+#### [day4#check-at-least-one] How often is at least one down?
 
 *Checkpoint*
 
-**Question:** The instrumentation engineer counts membrane leaks per week over two years: mean 1.3, variance 1.4, and 29% of weeks with none. Which model does the junior analyst try first, and how does she check it?
+**Question:** Six dosing pumps are each down on a given day with probability 0.05, independently. On what share of days is at least one of them down?
 
-- A. Normal with mean 1.3; compare the means
-- B. Poisson with mean 1.3; compare simulated weeks with the real ones
-- C. Categorical; compare the most common value
-- D. Uniform from 0 to 3; compare the ranges
+- A. 0.30
+- B. 0.735
+- C. 0.265
+- D. 0.05 to the sixth
 
 #### [day4#lab-4-2] Which distribution fits
 
 Lab 4.2 · 25 min
 
-Compute three Poisson probabilities by hand, then match a year of daily failure counts and 2,000 readings of sensor noise to candidate distributions, and check each match by simulating from the candidate.
+Check two pumps on one feed for independence, compute "at least one" by hand and at the plant, then match failure counts and sensor noise to candidate distributions and check each by simulation.
 
 [D4_2_distributions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-103/blob/main/labs/D4_2_distributions.ipynb)
 
-- [ ] By hand: three Poisson probabilities and one binomial (6 min)
-- [ ] Failure counts: mean, variance and the share of days with none (4 min)
+- [ ] By hand: independence, "at least one", three Poisson probabilities (7 min)
+- [ ] The fingerprint, and "at least one" at the plant (5 min)
 - [ ] Three candidates for the counts, compared with the data (6 min)
-- [ ] Sensor noise: normal or uniform (5 min)
-- [ ] Simulate a year from the chosen model and compare (4 min)
+- [ ] Sensor noise: normal or uniform (4 min)
+- [ ] Simulate a year from the chosen model and compare (3 min)
 - [ ] ✱ Stretch: Fault types as a categorical distribution: simulate a year of them
 
 ### Session 3: Expectation and Monte Carlo error
@@ -1970,10 +1990,10 @@ Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standa
 *Why the bar is ±1.96*
 
 - One month's downtime is lumpy and skewed.
-- The **mean** of 100 months, computed again and again, piles up in a normal curve around the truth: the **central limit theorem**.
-- So 95% of estimates land within 1.96 standard errors: Session 2's "95% within 2".
+- The **mean** of 100 months, computed again and again, piles up in a normal curve: the **central limit theorem**.
+- So 95% of estimates land within 1.96 standard errors.
 
-- **The stretch checks it.** 500 repeated estimates from 100 months each: their spread is 3.28; the average standard error they reported is 3.15. The bar contained 124.8 in 93.8% of the runs.
+- **The stretch checks it.** 500 estimates from 100 months each: spread 3.28, average reported standard error 3.15. The bar contained 124.8 in 93.8% of runs.
 
 #### [day4#check-monte-carlo] How many more?
 
@@ -2027,10 +2047,9 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 
 *Scoring a model that predicts probabilities*
 
-- A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing. The model gave the truth **0.70**.
+- A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing: the truth got **0.70**.
 - Over many cases, multiply those probabilities: the **likelihood** of the data under the model.
-- Products of many small numbers vanish, so take the logarithm: the product becomes a sum.
-- Flip the sign and average: a **loss** to make small. Its name is cross-entropy.
+- Take the logarithm so the product becomes a sum; flip the sign and average: a **loss**, cross-entropy.
 
 #### [day4#cross-entropy] Cross-entropy is minus the logarithm of the probability given to the truth
 
@@ -2079,38 +2098,25 @@ def softmax(scores, T=1.0):
 - A larger score gets a larger share; equal gaps in score become equal ratios in probability.
 - The result is a categorical distribution over the options.
 
-#### [day4#temperature] Temperature divides the scores: low sharpens, high flattens
+#### [day4#temperature] Temperature divides the scores; then one token is drawn
 
-*Lab 4.4, step 4*
+*Lab 4.4, steps 4 and 5*
 
-| Next token after "The bearing on pump P22 is" | score | T = 0.5 | T = 1 | T = 1.5 |
-| --- | --- | --- | --- | --- |
-| worn | 3.0 | 0.767 | 0.526 | 0.414 |
-| hot | 2.2 | 0.155 | 0.236 | 0.243 |
-| noisy | 1.8 | 0.070 | 0.159 | 0.186 |
-| blue | -2.0 | 0.000 | 0.004 | 0.015 |
+| After "The bearing on pump P22 is" | score | T = 0.5 | T = 1 | T = 1.5 | drawn in 1,000 at T = 1.5 |
+| --- | --- | --- | --- | --- | --- |
+| worn | 3.0 | 0.767 | 0.526 | 0.414 | 393 |
+| hot | 2.2 | 0.155 | 0.236 | 0.243 | 266 |
+| noisy | 1.8 | 0.070 | 0.159 | 0.186 | 191 |
+| blue | -2.0 | 0.000 | 0.004 | 0.015 | 12 |
 
-Four of the lab's six tokens. The scores were written by hand for the lab; no model produced them. Temperature changes nothing the model knows, only how its scores become a draw.
-
-#### [day4#sampling] A language model draws its next token; a seed makes the draw repeatable
-
-*Lab 4.4, step 5*
-
-| 1,000 draws | T = 0.5 | expected | T = 1.5 | expected |
-| --- | --- | --- | --- | --- |
-| worn | 761 | 767 | 393 | 414 |
-| hot | 153 | 155 | 266 | 243 |
-| blue | 0 | 0 | 12 | 15 |
-
-- The counts match the probabilities within the sampling error of 1,000 draws: session 3, on tokens.
-- At T = 1.5 the bearing is "blue" 12 times in 1,000.
-- The same prompt can give different answers. That is the design, not a fault.
+- Low T sharpens, high T flattens. The model's knowledge does not change, only the draw.
+- Draws match the probabilities within sampling error; a seed makes them repeatable.
 
 #### [day4#check-cross-entropy] Which model would you rather have?
 
 *Checkpoint*
 
-**Question:** On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B is right on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?
+**Question:** On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?
 
 - A. B: its probabilities can be trusted; A is badly wrong when it is wrong
 - B. A: it is right more often, and that is what counts
@@ -2132,7 +2138,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 - [ ] Sample 1,000 tokens at two temperatures and compare (5 min)
 - [ ] ✱ Stretch: Find the temperature at which the top token is drawn half the time
 
-#### [day4#capstone-kickoff] A second plant, Al-Sadaf: three short analyses in one notebook
+#### [day4#capstone-kickoff] A second desalination plant: three short analyses in one notebook
 
 *Capstone kickoff*
 
@@ -2140,7 +2146,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 - **2 · A fit.** Its energy curve by gradient descent: three loss curves, each read in a sentence.
 - **3 · An alarm.** What its alarm means, by Bayes rule and by seeded simulation with its error.
 
-- Each result beside a hand check, within a stated tolerance. Data in `labs/data/capstone`, starter `capstone_starter.ipynb`.
+- Each result beside a hand check, within a stated tolerance. Starter: `capstone_starter.ipynb`.
 - Then a ten-minute oral check: you rework one step with new numbers, without an assistant.
 
 #### [day4#wrap-up] What to keep
@@ -2155,20 +2161,20 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 
 *Next*
 
-Finish the notebook on Al-Sadaf, push it to a public repository, and rework one step in front of the assessor.
+Finish the notebook on the second plant, push it to a public repository, and rework one step in front of the assessor.
 
 - Bring your hand sheets from the four days: the oral draws on the same steps.
 - After the course: the twelve-item follow-up problem set in `labs/followup`, checked automatically and reviewed by a tutor.
 
 ## Capstone: Capstone: a second plant and the oral check
 
-Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check
+Each participant hands in a notebook on the second plant and reworks one step with new numbers in a ten-minute oral check
 
 #### [capstone#title] Capstone: a second plant and the oral check
 
 *SDAIA Academy · Mathematics for Machine Learning: Vectors, Gradients and Probability*
 
-Capstone: Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check
+Capstone: Each participant hands in a notebook on the second plant and reworks one step with new numbers in a ten-minute oral check
 
 Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and demo · FN-103
 
@@ -2178,7 +2184,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and
 
 - **Expectations and final prep**: the rubric, the oral check, a last run of the notebook from a fresh copy
 - **Oral checks**: ten minutes each: walk through the notebook, then rework one step on paper
-- **Review and closing**: what the analyses of Al-Sadaf showed, the follow-up problem set, what next
+- **Review and closing**: what the analyses of the second desalination plant showed, the follow-up problem set, what next
 
 #### [capstone#rubric] The rubric
 
@@ -2197,7 +2203,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and
 
 *Format*
 
-- **1 · Walk through · 4 min.** Open your notebook. One result per part: the number, its hand check, what it means for Al-Sadaf.
+- **1 · Walk through · 4 min.** Open your notebook. One result per part: the number, its hand check, what it means for the second plant.
 - **2 · Rework · 6 min.** The assessor names one step and gives new numbers. You redo it on paper and say each line aloud.
 - **3 · On your own.** Pen, paper and a calculator. No assistant, no notebook and no notes during the rework.
 
@@ -2230,7 +2236,7 @@ Run your notebook once from a fresh copy of your repository. Do the numbers repe
 
 ##### Rework on paper
 
-#### [capstone#review] What the analyses of Al-Sadaf showed
+#### [capstone#review] What the analyses of the second plant showed
 
 *Trainer review*
 

@@ -6,7 +6,7 @@
     "code": "FN-103",
     "title": "Mathematics for Machine Learning: Vectors, Gradients and Probability",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
@@ -487,31 +487,31 @@
       "timer": 30
     },
     {
-      "id": "check-distribution-q1",
+      "id": "check-at-least-one-q1",
       "type": "single",
-      "prompt": "The instrumentation engineer counts membrane leaks per week over two years: mean 1.3, variance 1.4, and 29% of weeks with none. Which model does the junior analyst try first, and how does she check it?",
+      "prompt": "Six dosing pumps are each down on a given day with probability 0.05, independently. On what share of days is at least one of them down?",
       "options": [
-        "Normal with mean 1.3; compare the means",
-        "Poisson with mean 1.3; compare simulated weeks with the real ones",
-        "Categorical; compare the most common value",
-        "Uniform from 0 to 3; compare the ranges"
+        "0.30",
+        "0.735",
+        "0.265",
+        "0.05 to the sixth"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "A count of rare events with variance close to its mean points to a Poisson. It predicts 27% of weeks with none, and a simulation shows whether 29% is within its ordinary range.",
+      "explanation": "None down: 0.956 = 0.735. At least one down is the complement: 1 - 0.735 = 0.265.",
       "misconceptions": [
-        "Matches the mean and spread only: a count this small is skewed and cannot be negative",
+        "Adds the six chances, which counts days with two pumps down twice",
+        "This is the share of days with none down, 0.95 to the sixth",
         "",
-        "Picks the model for named outcomes: a count is a number, not a category",
-        "Assumes every count is equally likely, which the 29% of zero weeks already contradicts"
+        "This is the chance that all six are down on one day"
       ],
       "lo": [
         "LO6"
       ],
       "day": 4,
       "session": 2,
-      "slide": "check-distribution",
+      "slide": "check-at-least-one",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -549,7 +549,7 @@
     {
       "id": "check-cross-entropy-q1",
       "type": "single",
-      "prompt": "On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B is right on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?",
+      "prompt": "On 200 failures, model A is right on 90% with a cross-entropy of 1.9; model B on 86% with 0.4. Maintenance will rank pumps by the predicted probabilities. Which model?",
       "options": [
         "B: its probabilities can be trusted; A is badly wrong when it is wrong",
         "A: it is right more often, and that is what counts",
@@ -559,7 +559,7 @@
       "correct": [
         0
       ],
-      "explanation": "A cross-entropy of 1.9 at 90% accuracy means the mistakes were made with near-certainty. When decisions use the probabilities, honest ones matter more than four points of accuracy.",
+      "explanation": "A cross-entropy of 1.9 at 90% accuracy means the mistakes were made with near-certainty. When decisions use the probabilities, honest ones matter more.",
       "misconceptions": [
         "",
         "Ranks by accuracy alone, though the crews will act on the probabilities",
@@ -657,6 +657,37 @@
       "timer": 60
     },
     {
+      "id": "q-vec-04",
+      "type": "single",
+      "prompt": "The maintenance lead compares three transfer pumps on three scaled channels: flow, pressure and vibration. She asks which pump behaves most like pump T1.\nPump T1: (1, 2, 2);\nPump T2: (2, 4, 4);\nPump T3: (2, 1, 2).\nWhich pump is closer to T1 by cosine, and which is closer by distance?",
+      "options": [
+        "T2 by cosine, 1.00 against 0.89, and T2 is also the closer pump by distance",
+        "T3 by cosine, because its readings are the same size as T1's, and by distance too",
+        "T2 by its dot product, 18 against 8, and the larger dot product means T2 is nearer",
+        "T2 by cosine, 1.00 against 0.89, but T3 by distance, 1.41 against 3.00"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "|T1| = 3 and T2 = 2 × T1, so cos(T1, T2) = 1.00. T1 · T3 = 2 + 2 + 4 = 8 and |T3| = 3, so cos(T1, T3) = 8 / 9 = 0.89. Distances: |T1 - T2| = √(1 + 4 + 4) = 3.00 and |T1 - T3| = √(1 + 1 + 0) = 1.41. Cosine compares direction; distance compares the readings themselves.",
+      "misconceptions": [
+        "Assumes cosine and distance always agree; T2 is twice T1, so it is 3.00 away",
+        "Mixes up cosine with distance: cosine compares direction, not size",
+        "Uses the raw dot product, which grows with length, as a measure of closeness",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "cosine-vs-distance",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-mat-01",
       "type": "single",
       "prompt": "A has shape (5, 3) and B has shape (3, 8). What is the shape of A @ B?",
@@ -750,6 +781,37 @@
       "timer": 60
     },
     {
+      "id": "q-mat-04",
+      "type": "single",
+      "prompt": "The instrumentation engineer stores 500 readings of a three-axis vibration sensor one per row, in a matrix V of shape (500, 3). A rotation matrix R of shape (3, 3) rotates one reading, written as a column v, into the pump's own axes as R @ v. The junior analyst must rotate every reading at once and keep one row per reading. Which expression does this?",
+      "options": [
+        "R @ V, which returns the 500 rotated readings as a (500, 3) matrix",
+        "R @ V.T, which returns the 500 rotated readings as a (3, 500) matrix",
+        "V @ R, which returns the 500 rotated readings as a (500, 3) matrix",
+        "V @ R.T, which returns the 500 rotated readings as a (500, 3) matrix"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A column reading rotates as R @ v. Written as a row, the same rotation is v @ R.T, so all rows at once are V @ R.T: (500, 3) @ (3, 3) gives (500, 3), one row per reading. R @ V fails, because the inner sizes 3 and 500 differ. R @ V.T rotates every reading correctly but gives (3, 500), one column per reading. V @ R rotates the readings the opposite way, by the inverse of R.",
+      "misconceptions": [
+        "Puts the matrix on the left as for one column; the inner sizes 3 and 500 do not match, so it fails",
+        "Rotates the readings correctly but forgets the layout: (3, 500) holds one column per reading, not one row",
+        "Forgets the transpose: with readings in rows, V @ R rotates them the opposite way, by the inverse of R",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "rows-as-readings",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-cost-01",
       "type": "numeric",
       "prompt": "A matrix of shape (4, 5) is multiplied by one of shape (5, 2) with three nested loops. How many multiplications of two numbers does the product need?",
@@ -826,6 +888,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-cost-04",
+      "type": "single",
+      "prompt": "The junior analyst replaces three nested Python loops with one array expression, A @ B. A has shape (100, 200) and B has shape (200, 50). How many multiplications does each version do?",
+      "options": [
+        "Both do 1,000,000 multiplications; the array expression runs them in compiled code",
+        "The loops do 1,000,000; the array expression does only 5,000, one per result entry",
+        "Both do 5,000 multiplications, one for each entry of the (100, 50) result",
+        "Both do 30,000 multiplications, one for each entry of the two input matrices"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An (m, n) @ (n, p) product does m × n × p multiplications: 100 × 200 × 50 = 1,000,000. Vectorising changes who runs the loop, from the Python interpreter to compiled code, not how many operations there are.",
+      "misconceptions": [
+        "",
+        "Thinks vectorising removes work; it moves the same loop into compiled code",
+        "Forgets that each result entry is a dot product of 200 pairs",
+        "Counts the entries of the inputs, 20,000 + 10,000, instead of the products"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "why-faster",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     },
     {
       "id": "q-rank-01",
@@ -906,6 +999,37 @@
       "timer": 60
     },
     {
+      "id": "q-rank-04",
+      "type": "single",
+      "prompt": "The instrumentation engineer exports the hourly log of a second train and asks which tags she can stop recording.\nRows: 720 hours;\nTags: 11;\nRank of the table, with a tolerance of 1e-9: 9;\nTags with a leftover below 1e-12 when fitted on the other tags: dp_bar, suction_bar, discharge_bar, power_kw and current_a;\nEvery other tag: a leftover above 0.5.\nWhat does the evidence support?",
+      "options": [
+        "Drop all five tags with no leftover, since each one is explained by the others",
+        "Drop nine tags, because the rank of 9 counts the redundant columns",
+        "Drop no tags, because a leftover of 1e-12 is not exactly zero",
+        "Drop two tags, one from each relation, chosen with someone who knows which tag is computed"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "11 tags with rank 9 hold 11 - 9 = 2 exact relations. Removing one member of each keeps all the information; removing every member of a relation loses it. Which member is the computed tag is a fact about the plant, not about the algebra.",
+      "misconceptions": [
+        "Drops every member of a relation; the tags in a relation still carry the information they share",
+        "Reads the rank as the number of redundant columns; it counts the independent ones",
+        "Expects exact zeros from floating-point arithmetic; a leftover below the tolerance counts as zero",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "which-columns",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-fit-01",
       "type": "numeric",
       "prompt": "Three days have flow 1, 2, 3 and energy 2, 4, 9. What is the slope of the least-squares line of energy on flow?",
@@ -984,6 +1108,68 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-fit-04",
+      "type": "single",
+      "prompt": "The junior analyst fits energy against flow for five days by hand. She writes the sums of the normal equations.\nDays n: 5;\nSum of flow: 40, in thousand cubic metres;\nSum of flow squared: 360;\nSum of energy: 170, in megawatt hours (MWh);\nSum of flow times energy: 1,516.\nThe two equations are 5 w0 + 40 w1 = 170 and 40 w0 + 360 w1 = 1,516. What are the slope w1 and the intercept w0?",
+      "options": [
+        "Slope 2.8 MWh per thousand cubic metres and intercept 3.9 MWh",
+        "Slope 3.9 MWh per thousand cubic metres and intercept 2.8 MWh",
+        "Slope 4.21 MWh per thousand cubic metres and intercept 0 MWh",
+        "Slope 4.25 MWh per thousand cubic metres and intercept 0 MWh"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "From the first equation, w0 = 34 - 8 w1. Then 40 (34 - 8 w1) + 360 w1 = 1,516, so 1,360 + 40 w1 = 1,516 and w1 = 3.9. Then w0 = 34 - 8 × 3.9 = 2.8.",
+      "misconceptions": [
+        "Solves the equations but swaps the intercept and the slope",
+        "",
+        "Drops the column of ones: 1,516 / 360 is the slope of a line forced through zero",
+        "Divides total energy by total flow, 170 / 40: a ratio of totals, not a fitted slope"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "normal-equations",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-fit-05",
+      "type": "single",
+      "prompt": "The plant manager is planning for a summer with higher demand. The junior analyst has fitted daily energy against flow by least squares on 120 days. Flows on those days ran from 6 to 15 thousand cubic metres a day. The fit is energy = -18 + 6.8 × flow, in megawatt hours (MWh). Its residuals are positive at both ends of the flow range and negative in the middle. The manager wants the energy at 22 thousand cubic metres a day to size a new power contract. Each extra MWh a day in the contract costs SAR 9,000 a year. What should the analyst tell the manager?",
+      "options": [
+        "Contract for about 132 MWh a day, since least squares gives the best line",
+        "The line gives about 132 MWh, but 22 is outside the data and the bend points higher",
+        "Contract for about 150 MWh a day, the slope times the flow, as the intercept is meaningless",
+        "Drop the days with the largest residuals, refit, and contract for the new prediction"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "-18 + 6.8 × 22 = 131.6 MWh. A least-squares line says nothing outside the flows it was fitted on, 6 to 15. Positive residuals at the high end mean the data curve above the line there, so the energy at 22 is probably higher. The analyst should say so before a contract is sized on the number.",
+      "misconceptions": [
+        "Treats the best line on the data as valid outside the range it was fitted on",
+        "",
+        "Drops the intercept from the prediction: 6.8 × 22 = 149.6 is not what the fit says",
+        "Removes the days that show the bend instead of asking what the bend means"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "plant-fit",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 150
     },
     {
       "id": "q-col-01",
@@ -1073,6 +1259,38 @@
       "timer": 60
     },
     {
+      "id": "q-col-04",
+      "type": "multi",
+      "prompt": "The plant has two inlet flow meters that agree with a correlation of 0.9998. The junior analyst fits daily energy on both meters, once on January and once on February. January gives the coefficients 15.1 and -8.2. February gives -6.4 and 13.4. Both fits predict daily energy within 1.2 megawatt hours (MWh) on their own month. Which TWO statements can the analyst report? (Choose TWO.)",
+      "options": [
+        "The combined effect of the two meters is about 7 MWh per thousand cubic metres in both months",
+        "Meter A raised energy use in January and lowered it in February, so the plant changed",
+        "The fits can be used to predict daily energy at flows like those seen in the two months",
+        "Meter B matters more than meter A, because its February coefficient is the larger one"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Near-copies fix the sum of their coefficients and the predictions: 15.1 - 8.2 = 6.9 and -6.4 + 13.4 = 7.0. The split between the two meters is set by noise, so no claim about one meter alone is supported.",
+      "misconceptions": [
+        "",
+        "Reads an arbitrary split between near-copies as a real change at the plant",
+        "",
+        "Reads one coefficient of a near-copy as the effect of that meter alone"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "prediction-stable",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-pca-01",
       "type": "numeric",
       "prompt": "Three pumps have x = (2, 4, 6) on one channel and y = (1, 5, 3) on another. What is the covariance of x and y, dividing by n - 1?",
@@ -1151,6 +1369,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-pca-04",
+      "type": "single",
+      "prompt": "The junior analyst runs principal components on the scaled readings of 36 pumps at a second plant. There are six channels, so the eigenvalues of the covariance matrix add up to 6.\nComponent 1: eigenvalue 3.3;\nComponent 2: eigenvalue 1.5;\nComponent 3: eigenvalue 0.6;\nComponent 4: eigenvalue 0.3;\nComponent 5: eigenvalue 0.2;\nComponent 6: eigenvalue 0.1.\nThe plant manager wants a summary that keeps at least 90% of the variation. How many components does it need?",
+      "options": [
+        "One component, because its eigenvalue of 3.3 is already above 0.9",
+        "Two components, which keep 80% of the variation, as every plot has two axes",
+        "Three components, which together keep 90% of the variation",
+        "Six components, because each scaled channel carries the same variance"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each share is the eigenvalue divided by 6: 55%, 25%, 10%, 5%, 3.3% and 1.7%. Added up: 55%, then 80%, then 90%. Three components reach the 90% asked for.",
+      "misconceptions": [
+        "Reads an eigenvalue as a share; a share is the eigenvalue divided by the total, 6",
+        "Stops at the two components a plot can show, below the 90% asked for",
+        "",
+        "Confuses the equal variance of scaled channels with the unequal variance of the components"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "explained-variance",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     },
     {
       "id": "q-emb-01",
@@ -1240,6 +1489,37 @@
       "timer": 60
     },
     {
+      "id": "q-emb-04",
+      "type": "single",
+      "prompt": "The junior analyst tests supplied sentence embeddings before the plant uses them to search maintenance notes. She measures cosines on 20 notes that exist in English and in Gulf Arabic. A note and its own translation score 0.58 on average. Two English notes on different faults score 0.47 on average. Two English notes on the same fault score 0.81 on average. What does this test show about searching across the two languages?",
+      "options": [
+        "Arabic notes on the right fault will often rank near or below English notes on other faults",
+        "Language makes no difference, because 0.58 is well above a cosine of zero",
+        "The embeddings are broken, because a note and its translation should score exactly 1",
+        "Arabic notes on the right fault will always rank first, since 0.58 is above 0.47"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A translated note scores 0.58 on average: only 0.11 above unrelated English notes at 0.47, and far below same-fault English notes at 0.81. With a spread around each average, many Arabic notes on the right fault will rank close to or below English notes on other faults.",
+      "misconceptions": [
+        "",
+        "Reads any positive cosine as the same meaning, without comparing it with unrelated pairs",
+        "Expects identical vectors for translations; the vectors carry the language as well as the meaning",
+        "Treats a gap between two averages as true for every single pair"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "language-gap",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-der-01",
       "type": "numeric",
       "prompt": "A pump's daily energy is modelled as E(q) = 5 + 0.5 q², with q the flow. What is the slope E'(q) at q = 4?",
@@ -1320,6 +1600,37 @@
       "timer": 90
     },
     {
+      "id": "q-der-04",
+      "type": "single",
+      "prompt": "The junior analyst checks a derivative whose exact value is 12. She prints the error of a forward and of a central difference at four step sizes h.\nh = 0.1: forward error 0.15; central error 5e-4;\nh = 0.001: forward error 1.5e-3; central error 5e-8;\nh = 1e-8: forward error 8e-7; central error 6e-7;\nh = 1e-12: forward error 0.02; central error 0.01.\nWhich reading of the table is right?",
+      "options": [
+        "Smaller steps are always better, so the row for 1e-12 must hide a coding error",
+        "Forward differences are better, because their error at h = 1e-8 is the smallest",
+        "The curve bends more inside small steps, so truncation error grows below 1e-8",
+        "The central difference is best near h = 0.001; at tiny steps, rounding noise dominates"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Truncation error shrinks with h for the forward difference and with h² for the central one, so the central error falls from 5e-4 to 5e-8. At h = 1e-8 and 1e-12 the two function values share almost all of their 16 digits, and their difference, divided by a tiny h, is mostly rounding.",
+      "misconceptions": [
+        "Expects the error to keep falling with the step; rounding error grows as h shrinks",
+        "Compares one row only; the central error at h = 0.001, 5e-8, is smaller still",
+        "Blames truncation, which shrinks with h; the growth at tiny steps is rounding",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "two-errors",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-chain-01",
       "type": "numeric",
       "prompt": "A model computes u = q², p = a + b u, r = p - y and L = r². For one day q = 2 and y = 10, and the parameters are a = 1 and b = 3. What is the partial derivative of L with respect to b?",
@@ -1398,6 +1709,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-chain-04",
+      "type": "single",
+      "prompt": "A model of one day is computed as u = q², v = b × u, p = a + v, r = p - E and L = r². On one day the flow is q = 2 and the measured energy is E = 15. The parameters are a = 3 and b = 2. The junior analyst runs the backward pass by hand. What are dL/da and dL/db?",
+      "options": [
+        "dL/da = -8 and dL/db = -32: the slope -8 times u = 4 for b",
+        "dL/da = -4 and dL/db = -16: the residual -4 times u = 4 for b",
+        "dL/da = -8 and dL/db = -16: the slope -8 times b = 2 for b",
+        "dL/da = 16 and dL/db = 64: the loss 16 times u = 4 for b"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Forward: u = 4, v = 8, p = 11, r = 11 - 15 = -4, L = 16. Backward: dL/dr = 2r = -8, passed unchanged through r = p - E and p = a + v, so dL/da = -8. Then dL/db = -8 × u = -8 × 4 = -32.",
+      "misconceptions": [
+        "",
+        "Passes back the residual r instead of the slope of the square, 2r",
+        "Uses the wrong local slope: dv/db is u, not b",
+        "Passes back the value of the loss instead of its slope"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "backward-pass",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     },
     {
       "id": "q-gd-01",
@@ -1483,17 +1825,19 @@
       "prompt": "A model a + b z is fitted by gradient descent, with z = flow² between 50 and 170. The loss rises at every rate above 0.00005, and below that rate the intercept a hardly moves. Which change helps most?",
       "options": [
         "Collect more days of data before fitting",
-        "Scale z to mean 0 and spread 1 before fitting",
-        "Start from larger values of a and b"
+        "Start from larger values of a and b",
+        "Lower the rate further and run many more steps",
+        "Scale z to mean 0 and spread 1 before fitting"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "With z in the hundreds the loss is very steep along b and almost flat along a, so no single rate suits both. Scaling the input makes the two directions alike.",
       "misconceptions": [
         "Treats a problem of the method as a problem of the data",
-        "",
-        "Hopes a new starting point changes the shape of the loss"
+        "Hopes a new starting point changes the shape of the loss",
+        "Fights the shape of the loss with the rate, which then crawls along a",
+        ""
       ],
       "lo": [
         "LO4"
@@ -1505,6 +1849,38 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-gd-05",
+      "type": "multi",
+      "prompt": "The junior analyst fits the energy curve of a second plant by gradient descent at three learning rates. The lowest loss this model can reach is known to be about 2.\nRate 0.001: loss 3,400 at step 0; 3,050 at step 50; 2,740 at step 100;\nRate 0.2: loss 3,400 at step 0; 2.3 at step 50; 2.1 at step 100;\nRate 1.2: loss 3,400 at step 0; 91,000 at step 50; 6.2 million at step 100.\nWhich TWO conclusions does the log support? (Choose TWO.)",
+      "options": [
+        "Rate 1.2 needs more steps, because a rising loss settles down with time",
+        "Rate 0.2 has reached the floor, so more steps will not lower the loss much",
+        "Rate 0.001 is the safest choice, because its loss falls at every step",
+        "Rate 0.001 is too small for 100 steps, as the loss is still far above the floor"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Rate 0.2 falls from 3,400 to 2.1, next to the floor of 2: good. Rate 0.001 is still falling at 2,740, far above 2: too small, or too few steps. Rate 1.2 rises at every report: every step overshoots, so the rate must be lowered first.",
+      "misconceptions": [
+        "Treats divergence as slowness; every step of an overshooting run lands higher",
+        "",
+        "Takes a steady fall as success, though the loss is still 1,370 times the floor",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "reading-curves",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     },
     {
       "id": "q-pen-01",
@@ -1529,20 +1905,22 @@
     {
       "id": "q-pen-02",
       "type": "single",
-      "prompt": "Two almost equal meters are fitted with three penalties. With λ = 0 the coefficients are -20 and 34 and the fit error is 3.10. With λ = 0.01 they are 6.9 and 7.2 and the error is 3.12. With λ = 10 they are 1.1 and 1.1 and the error is 19.4. Which λ should the analyst keep?",
+      "prompt": "Two almost equal meters are fitted with three penalties, and each fit is scored on 30 days it has not seen. With λ = 0 the coefficients are -20 and 34 and the unseen-day error is 3.60. With λ = 0.01 they are 6.9 and 7.2 and the error is 3.12. With λ = 10 they are 1.1 and 1.1 and the error is 19.4. Which λ should the analyst keep?",
       "options": [
-        "0, because its fit error is the lowest",
-        "0.01, because the coefficients settle at almost no cost in fit",
-        "10, because its coefficients are the smallest"
+        "0, because without a penalty the model keeps all the information in the data",
+        "0.01, because it has the lowest error on the unseen days and steady coefficients",
+        "10, because its coefficients are the smallest and the most alike",
+        "Any of the three, because the two meters measure the same flow"
       ],
       "correct": [
         1
       ],
-      "explanation": "A small penalty removes the swing between the two meters and costs 0.02 in error. A large one shrinks the coefficients so far that the model no longer fits.",
+      "explanation": "On days the fit has not seen, λ = 0.01 has the lowest error, 3.12, and the two coefficients no longer swing apart. λ = 0 follows the noise between the meters (3.60); λ = 10 shrinks so far that the model no longer fits (19.4).",
       "misconceptions": [
-        "Judges by the fit error only",
+        "Thinks a penalty only removes information",
         "",
-        "Thinks that more shrinkage is always better"
+        "Thinks that more shrinkage is always better",
+        "Ignores the error, which differs sixfold between the settings"
       ],
       "lo": [
         "LO4"
@@ -1562,7 +1940,8 @@
       "options": [
         "The loss has more than one valley, so the result depends on the start",
         "The second run needs more steps to arrive at -1.3",
-        "The learning rate is too large in the second run"
+        "The learning rate is too large in the second run",
+        "The loss has one valley, and the two runs stopped on two sides of it"
       ],
       "correct": [
         0
@@ -1571,7 +1950,8 @@
       "misconceptions": [
         "",
         "Thinks every run reaches the lowest point in the end",
-        "Blames the step size for the shape of the loss"
+        "Blames the step size for the shape of the loss",
+        "Ignores that two stopping points with different losses are two separate valleys"
       ],
       "lo": [
         "LO4"
@@ -1583,6 +1963,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-pen-04",
+      "type": "single",
+      "prompt": "The plant manager needs an energy model for next quarter's budget. The model uses two flow meters that are near-copies, so the junior analyst adds a penalty of strength λ. She fits on days 1 to 60 and measures the error on days 61 to 90, which the fit never saw. The budget team accepts a typical error of at most 2.2 megawatt hours (MWh) a day.\nλ = 0: fitted days 1.90; unseen days 2.60;\nλ = 0.01: fitted days 1.92; unseen days 2.05;\nλ = 0.1: fitted days 2.01; unseen days 2.12;\nλ = 1: fitted days 4.80; unseen days 5.10.\nThe manager asks which λ to use and how it was chosen. What should the analyst report?",
+      "options": [
+        "λ = 0, because it has the lowest error on the days used for fitting, 1.90 MWh",
+        "λ = 0.01, because it has the lowest error on the 30 unseen days, 2.05 MWh",
+        "λ = 0.01, because its error on the fitted days, 1.92 MWh, is close to the lowest",
+        "λ = 1, because the strongest penalty gives the smallest and safest coefficients"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "On the fitted days the error is always lowest with no penalty, so those days cannot choose λ. On the unseen days λ = 0.01 has the lowest error, 2.05 MWh, inside the 2.2 limit; λ = 0.1 also passes but predicts worse. The report names the value and the unseen days that chose it.",
+      "misconceptions": [
+        "Chooses the penalty on the fitted days, where no penalty always wins",
+        "",
+        "Picks the right value for the wrong reason; the fitted days cannot choose a penalty",
+        "Thinks more shrinkage is always safer; at λ = 1 the real effect is shrunk and the error more than doubles"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "choosing-lambda",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 150
     },
     {
       "id": "q-bayes-01",
@@ -1692,6 +2103,68 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-bayes-05",
+      "type": "single",
+      "prompt": "A supplier offers a new leak sensor for the 16 high-pressure pumps. Its data sheet states a detection rate of 90% and a false-alarm rate of 3% per pump-day. Leaks occur on 0.5% of pump-days. Each alarm sends a crew at a cost of SAR 1,200 a visit. The plant manager will accept the sensor only if at least one alarm in four is a real leak. What should the junior analyst advise?",
+      "options": [
+        "Reject it: only 0.5% of alarms would be real leaks, the leak rate itself",
+        "Reject it: about 13% of alarms, roughly one in eight, would be real leaks",
+        "Accept it: about 87% of alarms are real, the detection rate minus the false alarms",
+        "Accept it: 90% of alarms would be real leaks, far above one in four"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "In 10,000 pump-days there are 50 leaks, and 45 are detected. Of 9,950 healthy pump-days, 3% gives 298.5 false alarms. The real share is 45 / (45 + 298.5) = 0.13, about one in eight, below the one in four the manager set.",
+      "misconceptions": [
+        "Takes the base rate as the answer and ignores what the alarm adds",
+        "",
+        "Subtracts the false-alarm rate from the detection rate, which is not how the two combine",
+        "Reads P(alarm | leak) as P(leak | alarm)"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "base-rate",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 150
+    },
+    {
+      "id": "q-bayes-06",
+      "type": "single",
+      "prompt": "A supplier's data sheet says: \"Given a pump fault, our alarm sounds 92% of the time.\" The plant manager reads this as \"92% of our alarms will be real faults.\" What mistake has she made?",
+      "options": [
+        "She has swapped the condition: the sheet gives P(alarm | fault), not P(fault | alarm)",
+        "None: the chance of an alarm given a fault equals the chance of a fault given an alarm",
+        "She has forgotten to subtract the false-alarm rate from the 92% on the sheet",
+        "None, as long as faults are rare at the plant, which makes each alarm more reliable"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The sheet gives a share within the faulty pump-days. The manager needs a share within the alarm days, which also depends on the false-alarm rate and on how rare faults are: Bayes rule.",
+      "misconceptions": [
+        "",
+        "Believes the two conditional probabilities are always equal",
+        "Thinks the two rates combine by subtraction",
+        "Has the base rate backwards: rare faults make an alarm less likely to be real"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "two-questions",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     },
     {
       "id": "q-prob-01",
@@ -1861,6 +2334,99 @@
       "timer": 60
     },
     {
+      "id": "q-comp-01",
+      "type": "single",
+      "prompt": "A seawater intake has three screens in a row that catch large debris. Each screen misses a given piece with a probability of 0.2, and the screens fail independently. The maintenance lead wants the probability that at least one screen catches a piece. What is it?",
+      "options": [
+        "0.512, which is 0.8 cubed, the chance that all three screens catch the piece",
+        "0.8, the chance for one screen, because the other screens repeat the same job",
+        "0.992, which is one minus 0.008, the chance that all three screens miss",
+        "1.0, from adding the three catch chances of 0.8 and capping the sum at one"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "At least one catches = 1 - P(all three miss). With independence, P(all three miss) = 0.2 × 0.2 × 0.2 = 0.008, so the answer is 1 - 0.008 = 0.992.",
+      "misconceptions": [
+        "Answers 'all three catch' when the question asks for 'at least one catches'",
+        "Ignores the extra chances that independent screens add",
+        "",
+        "Adds probabilities of events that can happen together, which overshoots"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "at-least-one",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-indep-01",
+      "type": "single",
+      "prompt": "The maintenance lead logs a year of daily states for two booster pumps that share one power feed.\nDays in the year: 365;\nDays pump B1 was down: 20;\nDays pump B2 was down: 25;\nDays both pumps were down on the same day: 12.\nThe reliability plan assumes that the two pumps fail independently. What does the log show?",
+      "options": [
+        "Independence fits, because each pump is down on fewer than 7% of days",
+        "Independence fails, because the two pumps have different numbers of down days",
+        "Independence fits, because both pumps were down together on only 3.3% of days",
+        "Independence fails: about 1.4 shared days were expected, and 12 point to a shared cause"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "If the pumps were independent, P(both down) = (20 / 365) × (25 / 365) = 0.0548 × 0.0685 = 0.0038, about 1.4 days a year. The log shows 12, almost nine times more. The shared power feed is the likely common cause, and the plan underestimates the days with both pumps down.",
+      "misconceptions": [
+        "Treats low failure rates as proof of independence; independence is about how often failures coincide",
+        "Confuses independent with identical; independent pumps can fail at different rates",
+        "Judges the joint rate by its size instead of comparing it with the product of the two rates",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "independence-check",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-comp-02",
+      "type": "single",
+      "prompt": "The plant runs 25 membrane trains. In any week, each train needs an unplanned chemical clean with a probability of 0.03, independently of the others. A contractor charges SAR 18,000 a week to keep a crew on standby. Without the standby crew, a week with any clean needs one call-out. That call-out costs SAR 45,000 and covers every clean of the week. The plant manager asks for the expected weekly call-out cost without standby. What is it, and which option costs less?",
+      "options": [
+        "About SAR 1,350, from a 3% chance per week; standby costs more",
+        "About SAR 21,000, from a 47% chance per week; standby costs less",
+        "About SAR 24,000, from a 53% chance per week; standby costs less",
+        "About SAR 33,750, from a 75% chance per week; standby costs less"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "P(no clean in a week) = 0.97^25 = 0.467, so P(at least one) = 1 - 0.467 = 0.533. Expected call-out cost = 0.533 × 45,000 = SAR 23,986, about SAR 24,000, which is more than the SAR 18,000 standby fee.",
+      "misconceptions": [
+        "Uses one train's chance and ignores that there are 25 trains",
+        "Uses the chance that no train needs a clean, 0.97^25, instead of one minus it",
+        "",
+        "Adds 0.03 for each of 25 trains; probabilities of events that can happen together do not add"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "at-least-one",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 150
+    },
+    {
       "id": "q-mc-01",
       "type": "numeric",
       "prompt": "A repair takes 2 hours with probability 0.5, 6 hours with probability 0.3 and 20 hours with probability 0.2. What is the expected repair time?",
@@ -1937,6 +2503,68 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-mc-04",
+      "type": "single",
+      "prompt": "The junior analyst estimates the expected yearly cost of spare parts by simulation. With 900 simulated years the estimate is SAR 412,000, with a standard error of SAR 6,000. The finance team wants the standard error at SAR 2,000 or less. About how many simulated years does she need?",
+      "options": [
+        "No number of years, because the simulation error is fixed by the model itself",
+        "About 2,700 years, three times as many runs for a third of the error",
+        "About 3,600 years, four times as many runs, the rule for halving the error",
+        "About 8,100 years, nine times as many runs for a third of the error"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The standard error falls with the square root of the number of runs. Going from SAR 6,000 to SAR 2,000 is a third of the error, which needs 3² = 9 times the sample: 9 × 900 = 8,100 years.",
+      "misconceptions": [
+        "Thinks Monte Carlo error cannot be reduced; it shrinks with the square root of N",
+        "Assumes the error falls in proportion to N rather than to its square root",
+        "Reuses the rule for halving the error; a third of the error needs 3² = 9 times the runs",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "sqrt-law",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-ce-01",
+      "type": "single",
+      "prompt": "Two fault classifiers are scored on the same four failures. For each failure, the junior analyst lists the probability each model gave to the true fault type. Model A gave 0.8, 0.8, 0.8 and 0.8. Model B gave 0.99, 0.99, 0.99 and 0.05. Which model has the lower mean cross-entropy, and why?",
+      "options": [
+        "Model A, about 0.22 against 0.76, because one confident miss costs B about 3.0",
+        "Model B, about 0.01 against 0.22, since three of its four answers are nearly certain",
+        "They are about equal, since both give the truth a mean probability near 0.8",
+        "Model A, because cross-entropy rewards any model that is never above 0.8"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cross-entropy is the mean of -ln(p). Model A: -ln 0.8 = 0.223 on each failure, mean 0.22. Model B: three times -ln 0.99 = 0.010 and once -ln 0.05 = 3.00, mean (0.03 + 3.00) / 4 = 0.76. One confident miss outweighs three near-certain hits.",
+      "misconceptions": [
+        "",
+        "Looks at the typical case and ignores the one confident miss that dominates the mean",
+        "Averages the probabilities instead of the losses; -ln(p) punishes a probability of 0.05 heavily",
+        "Thinks the loss punishes confidence itself; it punishes confidence in the wrong answer"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "cross-entropy",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     }
   ]
 }

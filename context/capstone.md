@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/fn-103/slides/capstone.html"
 
 ## Capstone: Capstone: a second plant and the oral check
 
-Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check
+Each participant hands in a notebook on the second plant and reworks one step with new numbers in a ten-minute oral check
 
 #### [capstone#title] Capstone: a second plant and the oral check
 
 *SDAIA Academy · Mathematics for Machine Learning: Vectors, Gradients and Probability*
 
-Capstone: Each participant hands in a notebook on Al-Sadaf and reworks one step with new numbers in a ten-minute oral check
+Capstone: Each participant hands in a notebook on the second plant and reworks one step with new numbers in a ten-minute oral check
 
 Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and demo · FN-103
 
@@ -29,7 +29,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and
 
 - **Expectations and final prep**: the rubric, the oral check, a last run of the notebook from a fresh copy
 - **Oral checks**: ten minutes each: walk through the notebook, then rework one step on paper
-- **Review and closing**: what the analyses of Al-Sadaf showed, the follow-up problem set, what next
+- **Review and closing**: what the analyses of the second desalination plant showed, the follow-up problem set, what next
 
 #### [capstone#rubric] The rubric
 
@@ -48,7 +48,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and
 
 *Format*
 
-- **1 · Walk through · 4 min.** Open your notebook. One result per part: the number, its hand check, what it means for Al-Sadaf.
+- **1 · Walk through · 4 min.** Open your notebook. One result per part: the number, its hand check, what it means for the second plant.
 - **2 · Rework · 6 min.** The assessor names one step and gives new numbers. You redo it on paper and say each line aloud.
 - **3 · On your own.** Pen, paper and a calculator. No assistant, no notebook and no notes during the rework.
 
@@ -81,7 +81,7 @@ Run your notebook once from a fresh copy of your repository. Do the numbers repe
 
 ##### Rework on paper
 
-#### [capstone#review] What the analyses of Al-Sadaf showed
+#### [capstone#review] What the analyses of the second plant showed
 
 *Trainer review*
 
