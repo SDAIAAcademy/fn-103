@@ -32,7 +32,7 @@
     <ul class="bullets">
       <li>Yesterday's line: about 7 MWh per thousand cubic metres, everywhere.</li>
       <li class="frag">The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.</li>
-      <li class="frag">The <dfn>derivative</dfn> E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.</li>
+      <li class="frag">The <dfn>derivative</dfn> E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there. Finding it is <b>differentiating</b>.</li>
     </ul>
     <table class="t frag">
       <tr><th class="num">flow q</th><th class="num">slope E'(q) = 0.7 q</th></tr>
@@ -378,7 +378,7 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
     <tr class="frag"><td>1.1</td><td class="num">0</td><td class="num">6.6</td><td class="num">-1.32</td><td>-1.2: overshoots, farther each time</td></tr>
   </table>
   <p class="small mt">The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.</p>
-  <aside class="notes"><p>Hand answers of lab 3.3, step 1: hide during that step. One press per step size; ask for the two steps before each. With rate 1.1 the distance to 3 goes 3, 3.6, 4.32: it grows by a fifth each step and changes side. Above rate 1 this loss diverges; the limit depends on how curved the loss is, which nobody knows in advance for a real model.</p></aside>
+  <aside class="notes"><p>Hand answers of lab 3.3, step 1: hide during that step. One press per step size, after the room has done step 1. With rate 1.1 the distance to 3 goes 3, 3.6, 4.32: it grows by a fifth each step and changes side. Above rate 1 this loss diverges; the limit depends on how curved the loss is, which nobody knows in advance for a real model.</p></aside>
 </section>
 
 <section class="slide" id="scale-the-input" data-lo="LO4" data-label="Scale the input">
@@ -522,7 +522,7 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   </table>
   <p class="small mt">J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 / (1 + λ).</p>
   <div class="callout note mt frag"><b>The trade, in one table.</b> A penalty buys a smaller coefficient and pays in fit.</div>
-  <aside class="notes"><p>Hand answers of lab 3.4, step 1: hide during that step. Ask for best w at each λ before its press; press 3 is the trade. The slope of the penalty, 2 λ w, is a pull towards zero that grows with the coefficient: that is all a penalty adds to the gradient.</p></aside>
+  <aside class="notes"><p>Hand answers of lab 3.4, step 1: hide during that step. Presses 1 and 2: best w at λ = 0.5 and 2. Press 3: the trade. The slope of the penalty, 2 λ w, is a pull towards zero that grows with the coefficient: that is all a penalty adds to the gradient.</p></aside>
 </section>
 
 <section class="slide" id="penalty-on-meters" data-lo="LO4" data-label="The two meters again">
@@ -613,7 +613,7 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow</div>
   <h1>Day 4 · Probability and simulation</h1>
-  <p class="lead">An alarm that catches 95% of faults, and is wrong four times in five when it goes off. Then: how to check any calculation by letting the computer roll the dice.</p>
+  <p class="lead">An alarm that catches 95% of faults goes off: how likely is a real fault? Then: how to check any calculation by letting the computer roll the dice.</p>
   <ul class="bullets">
     <li>Bring paper, once more.</li>
     <li>The capstone is introduced at the end of the day.</li>
