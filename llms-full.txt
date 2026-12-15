@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,6 +48,10 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Loops versus vectorised code**: The same product written as a loop and as one array expression: what it costs and why the times differ
 - **Session 4 · Rank and redundant sensors**: When a column of readings adds nothing: linear combinations, independence and rank
 
+#### [day1#course-map] The course at a glance
+
+*Mathematics for Machine Learning: Vectors, Gradients and Probability*
+
 #### [day1#the-plant] A seawater desalination plant: 40 pumps, a log of readings
 
 *The case study*
@@ -56,20 +60,20 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **16 high-pressure pumps.** Push water through the membranes at about 62 bar and 2,980 rpm.
 - **12 transfer pumps.** Move the product water on. Medium flow, about 9 bar.
 
-You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic, generated with a fixed seed.
+You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic.
 
-#### [day1#twice] Every idea is computed twice: by hand, then in array code
+#### [day1#twice] Every idea is computed twice: by hand, then in code
 
 *The method of this course*
 
-1. **1 · By hand** a small case on paper, no assistant, no code
-2. **2 · In code** the same case in array code, compared with your hand value
+1. **1 · By hand** a small case on paper, no assistant
+2. **2 · In code** the same case, checked against your hand value
 3. **3 · On the plant** the same code on the plant's data
 
 | Part of a lab | Assistant |
 | --- | --- |
-| The hand calculation, always step 1 | Off |
-| The array-code steps | A tutor that gives hints, never the answer |
+| The hand step | Off |
+| The code steps | A tutor: hints, never answers |
 | The capstone code | Free; the oral check is without it |
 
 ### Session 1: Vectors and similarity
@@ -82,17 +86,30 @@ You work as **the junior analyst**, alongside the plant manager, the maintenance
 - Explain why cosine ignores length and distance does not
 - Compute every pairwise cosine of 40 profiles with one matrix product
 
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- In Python a **list** holds values in order, a **for loop** repeats a step for each, a **function** returns an output.
+- The **mean** is the sum of n numbers divided by n.
+- A **square root** undoes a square. **Pythagoras**: a right triangle's long side is √(a² + b²) for short sides a and b.
+
+More in FN-101 and the pre-work notebook.
+
 #### [day1#reading-is-vector] One pump is a list of eight numbers in a fixed order
 
-*A vector*
+*Data as numbers*
 
 | Pump | flow m³/h | pressure bar | power kW | current A | vibration mm/s | bearing °C | speed rpm | run hours, thousands |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P01 | 959.6 | 3.8 | 128.1 | 222.8 | 2.39 | 60.4 | 986 | 26.0 |
 | P02 | 786.3 | 4.14 | 109.4 | 190.1 | 2.61 | 57.4 | 1,002 | 14.3 |
 
-- A **vector** is that list. Its **shape** is (8,): eight entries.
-- Forty pumps stacked row on row make a **matrix** of shape (40, 8).
+- A vector is that list. Its **shape** is (8,): eight entries.
+- Forty pumps stacked row on row make a matrix of shape (40, 8).
+- In code, both are NumPy **arrays**: numbers of one type, side by side.
 
 #### [day1#dot-product] The dot product multiplies entry by entry and adds up
 
@@ -104,12 +121,12 @@ You work as **the junior analyst**, alongside the plant manager, the maintenance
 | B | 4 | 4 | 2 |
 | C | 2 | -1 | 2 |
 
-Three profiles on a common scale: the hand case of lab 1.1.
+Three profiles on a common scale.
 
 - **A · B.** 2×4 + 2×4 + 1×2 = **18**
 - **A · C.** 2×2 + 2×(-1) + 1×2 = **4**
 
-> **Two vectors in, one number out.** Large when the big entries sit in the same places with the same sign.
+> **Two vectors in, one number out:** large when big entries line up in place and sign.
 
 #### [day1#norm] The norm of a vector is the square root of its dot product with itself
 
@@ -122,7 +139,7 @@ Three profiles on a common scale: the hand case of lab 1.1.
 - It is Pythagoras with more than two sides.
 - Doubling every entry doubles the norm: B is A doubled, and 6 is twice 3.
 
-#### [day1#cosine] The cosine is the dot product with both lengths divided out
+#### [day1#cosine] The cosine similarity is the dot product with both lengths divided out
 
 *Similarity*
 
@@ -139,28 +156,28 @@ cos(a, b) = (a @ b) / (|a| * |b|)
 - **1**: same direction. **0**: nothing in common. **-1**: opposite.
 - It compares the shape of two profiles, not their size.
 
-#### [day1#cosine-vs-distance] Cosine calls A and B identical; distance puts them 3 apart
+#### [day1#cosine-vs-distance] Is B like A? Two measures, two answers
 
 *Two questions, two measures*
 
 - **Cosine: the same kind of behaviour?** cos(A, B) = 1.000. B has the same proportions as A, at twice the size.
-- **Distance: the same readings?**
-  |A - B| = 3 and |A - C| = 3.16. By distance, B is nearly as far from A as C is.
+- **Distance: the same readings?** The norm of the difference: |A - B| = 3, |A - C| = 3.16. B is nearly as far from A as C is.
 
 > **Neither is the right one.** A pump like its neighbours, only more so, is alike by cosine and far by distance.
 
 #### [day1#scale-first] In raw units every pump looks like every other pump
 
-*Lab 1.1, step 5*
+*Comparing pumps*
 
-- **0.787 to 1.000** cosines of the 40 pumps in raw units
-- **-0.936 to 0.998** the same after scaling each channel
+**0.787 to 1.000** cosines of the 40 pumps in raw units
 
 - A dot product is a sum over channels: the channel with the largest numbers decides it.
 - Speed is near 1,000 to 3,000 for every pump; vibration is near 3.
-- **Scaling**: subtract the channel's mean, divide by its standard deviation.
+- **Scaling**: subtract the channel's mean, divide by its standard deviation, the typical distance of a reading from that mean.
 
-#### [day1#all-pairs] One matrix product computes all 1,600 cosines
+**-0.936 to 0.998** after scaling each channel
+
+#### [day1#all-pairs] One line of code computes all 1,600 cosines
 
 *From two pumps to forty*
 
@@ -170,10 +187,10 @@ S = R @ R.T        # (40, 8) @ (8, 40)
 ```
 
 - Divide each row by its norm: every row now has length 1.
-- Entry (i, j) of `R @ R.T` is row i dotted with row j: their cosine.
+- `R.T` turns rows into columns, so entry (i, j) of `R @ R.T` is row i dotted with row j: their cosine.
 - The result has shape (40, 40).
 
-> **Lab 1.1.** For all 40 pumps, the most similar other pump is of the same kind.
+> **Result:** every pump's most similar other pump is of the same kind.
 
 #### [day1#check-cosine] What does the cosine see?
 
@@ -211,6 +228,8 @@ Compute the cosine between three small pump profiles by hand, then between all 4
 - Predict the shape of a product before running it
 - Apply scaling and rotation matrices to a table of readings
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#matrix-times-vector] Each entry of the result is one row of the matrix dotted with the vector
 
 *A matrix acts on a vector*
@@ -224,22 +243,22 @@ S v = [ 2×3 + 0×4   ] = [ 6 ]
 ```
 
 - Two rows, so two dot products, so two entries.
-- The matrix is a **rule**: a vector goes in, another comes out.
+- The matrix is a rule, a transformation: a vector goes in, another comes out.
 
 #### [day1#scaling-is-units] A scaling matrix multiplies each channel by its own number
 
-*A diagonal matrix*
+*Scaling as a matrix*
 
 - Non-zero entries on the diagonal only. S doubled the first channel and halved the second.
 - A change of units is a scaling: bar to kilopascal is a factor of 100 on one channel.
-- So is lab 1.1's scaling: one over each channel's standard deviation.
+- So is session 1's scaling: one over each channel's standard deviation.
 
 ```python
 D = np.diag(1 / X.std(axis=0))    # (8, 8)
 Z = (X - X.mean(axis=0)) @ D      # (40, 8)
 ```
 
-> **Lab 1.2.** The diagonal for speed is 0.0011 and for vibration 1.07: the matrix shrinks the loud channel and leaves the quiet one.
+> **On the plant.** Speed gets 0.0011 and vibration 1.07: the loud channel shrinks, the quiet one stays.
 
 #### [day1#rotation] A rotation changes the direction of a vector and keeps its length
 
@@ -260,7 +279,7 @@ def rotation(degrees):
                      [np.sin(t),  np.cos(t)]])
 ```
 
-R is a quarter turn anticlockwise: `rotation(90)`. The general matrix is given in the lab; you do not need to derive it.
+R is a quarter turn anticlockwise: `rotation(90)`. The general matrix is given, not derived.
 
 #### [day1#products-compose] The product of two matrices does one transformation after the other
 
@@ -278,7 +297,7 @@ M v = [ -2 ]   the same as R (S v)
 - Read a product from the right: R S means first S, then R.
 - **The order matters.** S R is a different matrix.
 
-> **What goes wrong.** A swapped order runs without error when the shapes allow it, and gives another answer.
+> **What goes wrong.** A swapped order can run without error and give another answer.
 
 #### [day1#shape-rule] (m, n) @ (n, p) gives (m, p): the inner numbers must agree
 
@@ -295,14 +314,14 @@ M v = [ -2 ]   the same as R (S v)
 
 #### [day1#rows-as-readings] Rotating 240 readings by -30 degrees puts a misaligned sensor right
 
-*Lab 1.2, step 4*
+*A sensor at an angle*
 
-| Pump P17, two-axis vibration | spread, axis 1 | spread, axis 2 | covariance |
+| Pump P17, two-axis vibration | spread, axis 1 | spread, axis 2 | axes moving together |
 | --- | --- | --- | --- |
 | As measured | 2.58 | 1.60 | 3.39 |
 | Rotated back by 30 degrees | 2.93 | 0.82 | -0.09 |
 
-- Readings are stored one per **row**, so the matrix goes on the right, transposed: `V @ R.T`.
+- Readings are stored one per **row**, so the matrix goes on the right as its transpose, rows made columns: `V @ R.T`.
 - No reading changed its length. The description changed: nearly all the vibration is horizontal.
 
 #### [day1#check-shapes] What comes out?
@@ -341,18 +360,20 @@ Scale and rotate a small vector by hand, predict the shape of five products befo
 - Explain why an array expression runs faster than the same loop
 - Predict the shape that broadcasting gives
 
-#### [day1#count-operations] An (m, n) by (n, p) product does m × n × p multiplications
+Course map: Day 1 of 4, session 3 of 4
+
+#### [day1#count-operations] How much arithmetic is in one matrix product?
 
 *What a product costs*
-
-- The result has m × p entries.
-- Each entry is a dot product of n pairs: n multiplications, n - 1 additions.
-- These are **floating-point operations**: arithmetic on numbers with a decimal point.
 
 - **(2, 3) @ (3, 2).** 4 entries × 3 = **12** multiplications
   4 entries × 2 = **8** additions
 
-#### [day1#cubic-growth] Doubling the size of a square product multiplies the work by eight
+- An (m, n) by (n, p) product has m × p entries.
+- Each is a dot product of n pairs: n multiplications, n - 1 additions.
+- In all, **m × n × p** multiplications: floating-point operations, arithmetic on numbers with a decimal point.
+
+#### [day1#cubic-growth] How much more work when both matrices double in size?
 
 *Growth*
 
@@ -362,11 +383,11 @@ Scale and rotate a small vector by hand, predict the shape of five products befo
 | n = 80 | 512,000 |
 | n = 160 | 4,096,000 |
 
-Multiplications for two (n, n) matrices: n × n × n. A model with layers of a few thousand numbers does products of this kind billions of times.
+Multiplications for two (n, n) matrices: n × n × n. Large AI systems do products like these billions of times.
 
 #### [day1#same-count] The same count of operations runs hundreds of times faster as an array expression
 
-*Lab 1.3, step 3*
+*Loop against array*
 
 | n | multiplications | three loops, seconds | `A @ B`, seconds | ratio |
 | --- | --- | --- | --- | --- |
@@ -374,18 +395,18 @@ Multiplications for two (n, n) matrices: n × n × n. A model with layers of a f
 | 80 | 512,000 | 0.093 | 0.0002 | 410 |
 | 160 | 4,096,000 | 0.635 | 0.0019 | 330 |
 
-> **Read the ratio, not the seconds.** Timings change from one machine and one run to the next; the gap of two orders of magnitude does not.
+> **Read the ratio, not the seconds.** Timings vary by machine and run; the gap of two orders of magnitude does not.
 
-#### [day1#why-faster] Vectorising moves the loop out of Python; it does not remove it
+#### [day1#why-faster] Vectorising, writing a loop as one array expression, moves the loop out of Python
 
 *Who runs the loop*
 
-- **A Python loop.** Every step looks up an object, checks its type and creates a new number. The arithmetic is a small part of the work.
+- **A Python loop.** Every step looks up an object, checks its type and makes a new number; the arithmetic is a small part.
 - **An array expression.** The numbers sit side by side in memory, all of one type. A compiled loop walks over them.
 
 > **The rule.** If you are writing `for` over the entries of an array, look for the array expression that says the same thing.
 
-#### [day1#broadcasting] Broadcasting repeats the smaller array along the axis it lacks
+#### [day1#broadcasting] Broadcasting repeats the smaller array until the shapes match
 
 *Arithmetic between different shapes*
 
@@ -395,13 +416,13 @@ X.mean(axis=0).shape     # (8,)
 Xc = X - X.mean(axis=0)  # (40, 8)
 ```
 
-- NumPy lines the shapes up from the **last** axis: 8 against 8.
+- Each number of a shape counts entries along one **axis**. NumPy lines shapes up from the **last** axis: 8 against 8.
 - The missing axis is filled by repeating: the eight means are used for all 40 rows.
 - One line replaces a double loop over 320 entries.
 
 #### [day1#broadcast-fails] (40, 8) minus (40,) fails: the last axes are 8 and 40
 
-*The error you will meet this week*
+*When broadcasting fails*
 
 ```python
 X - X.mean(axis=1)
@@ -451,6 +472,8 @@ Count the floating-point operations of a small product by hand, write the produc
 - Compute the rank of a small matrix by hand
 - Find which sensor tags are combinations of others, and which
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#linear-combination] A linear combination is a weighted sum of columns
 
 *A column built from others*
@@ -459,7 +482,7 @@ Count the floating-point operations of a small product by hand, write the produc
 - A differential pressure is one: `dp = 1 × discharge - 1 × suction`.
 - So is a unit conversion: a column in kilopascal is 100 times the column in bar.
 
-- **Why it matters.** A column that is a combination of others carries no information of its own. A model given both may behave worse (Day 2).
+- **Why it matters.** A column that is a combination of others carries no information of its own. A fit given both can behave worse.
 
 #### [day1#independence] Columns are independent when none is a combination of the others
 
@@ -481,16 +504,16 @@ T = [ 1  2  3 ]
 
 - **2** rank of T: three columns, one relation
 - **10** the most a (720, 10) log can have
-- **8** rank of the hourly log of train A (lab 1.4)
+- **8** rank of the hourly log of train A, one process line
 
 - Counting independent rows gives the same number.
 - Each independent relation between columns lowers the rank by one.
 
 #### [day1#which-columns] The rank says how many columns are redundant, not which
 
-*Lab 1.4, step 3*
+*Finding the relations*
 
-- Try to write each tag as a combination of the other nine.
+- Try to write each tag (a column) as a combination of the other nine.
 - Look at the **leftover**: the tag minus its best combination.
 - A leftover of zero: the tag is in an exact relation.
 
@@ -503,7 +526,7 @@ T = [ 1  2  3 ]
 
 #### [day1#algebra-vs-plant] The algebra finds the relation; the plant says which tag is the computed one
 
-*Lab 1.4, step 4*
+*Algebra and the plant*
 
 - **What the coefficients say.** `dp_bar = discharge_bar - suction_bar`
   `power_kw = 9.374 × current_a`
@@ -511,15 +534,15 @@ T = [ 1  2  3 ]
 
 > **Ask the person who knows the instruments.** A result of the mathematics is a question for the domain as often as an answer.
 
-#### [day1#tolerance] On a computer, "zero" is a number smaller than a tolerance
+#### [day1#tolerance] On a computer, "zero" is any number smaller than a tolerance you choose
 
 *Numbers in a computer*
 
-- A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13, not 0.
+- A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13 (10⁻¹³), not 0.
 - Round the log to two decimals and the rank reports **10**.
 - The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.
 
-- **Singular values, in one line.** How much the table stretches along each of ten independent directions. A value near zero is a direction the table does not really have.
+- **Singular values, in one line.** How much the table stretches along each of ten directions. Near zero: a direction the table does not really have.
 
 #### [day1#check-rank] How many tags can go?
 
@@ -555,16 +578,16 @@ Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten o
 - **Shapes first.** (m, n) @ (n, p) gives (m, p). Predict the shape, then run the code.
 - **Information is counted.** The rank says how many columns say something of their own, with a tolerance.
 
-> **The six hand problems H1 to H6** of today's labs are the evidence for the first course outcome: keep your paper.
+> **Keep your paper:** the six hand problems are the evidence for the first outcome.
 
 #### [day1#next] Day 2 · Structure and fit
 
 *Tomorrow*
 
-The best line through 90 days of energy and flow, what breaks it, and the directions along which the 40 pumps differ most.
+The best line through 90 days of energy and flow, what breaks it, and the directions in which pumps differ most.
 
 - Bring paper again: every lab starts by hand.
-- Reread your step 3 of lab 1.4: tomorrow opens the function you used there.
+- Reread step 3 of lab 1.4: tomorrow opens its fitting function.
 
 ## Day 2: Structure and fit
 
@@ -608,24 +631,28 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Fit energy against flow with array code
 - Check that the residuals are orthogonal to every input column
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#best-line-question] How much energy does one more thousand cubic metres of water cost?
 
 *The plant manager's question*
 
 - 90 days of plant flow and energy: 90 points.
-- A line through them: energy ≈ w0 + w1 × flow.
+- A line through them is our **model**: energy ≈ w0 + w1 × flow.
 - The slope w1 is the answer the plant manager wants.
 - No line passes through 90 points. Which one is **best**?
 
-- **The data.** Flow between 5.5 and 14.5 thousand cubic metres a day; energy in megawatt hours a day. File `daily.csv`, synthetic.
+- **The data.** Flow 5.5 to 14.5 thousand m³ a day; energy in MWh a day. Synthetic.
+
+> **Recap.** In y = m x + c, m is the **slope**, rise over run, and c the **intercept**, where the line meets the vertical axis.
 
 #### [day2#residuals-squared] Least squares picks the line with the smallest sum of squared leftovers
 
 *What best means*
 
-- A **residual** is what the line leaves over on one day: r = E - (w0 + w1 q).
-- Square each residual, add them up, make the sum as small as it can be.
-- Squares punish a large miss more than two small ones, and make the answer a formula.
+- A residual is what the line leaves over on one day: r = E - (w0 + w1 q).
+- Square each residual, add them up, make the sum as small as possible.
+- Squares punish one large miss more than two small ones, and give a formula.
 
 | Day | flow q | energy E |
 | --- | --- | --- |
@@ -634,7 +661,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 | 3 | 10 | 50 |
 | 4 | 12 | 64 |
 
-#### [day2#normal-equations] The best line solves two equations made of five sums
+#### [day2#normal-equations] The best line solves two equations of five sums, the normal equations
 
 *The formula*
 
@@ -649,9 +676,11 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Slope.** w1 = **6.25**
 - **Intercept.** w0 = **-12**
 
-#### [day2#design-matrix] With a design matrix, the normal equations are one line
+> **Recap.** **Σ** means "add them all up".
 
-*The same thing in array code*
+#### [day2#design-matrix] In matrix form, the normal equations are one line
+
+*In code*
 
 ```python
 X = np.column_stack([np.ones(n), q])   # (n, 2)
@@ -663,8 +692,8 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
           [ 36  344 ]              [ 1718 ]
 ```
 
-- The column of ones carries the intercept. `X.T @ X` and `X.T @ y` hold your five sums.
-- More inputs are more columns. The line of code does not change.
+- X, the **design matrix**, has a column of ones for the intercept. `X.T @ X` and `X.T @ y` hold your five sums.
+- More inputs, more columns; the code stays one line.
 
 #### [day2#orthogonal-residuals] The residuals are at a right angle to every input column
 
@@ -678,13 +707,15 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
 | 12 | 64 | 63 | 1 | 12 |
 |  |  | sum | 0 | 0 |
 
-- Σr = 0: the residuals are orthogonal to the ones column.
+- Σr = 0: r dotted with the ones column is 0, so they are orthogonal.
 - Σ(q × r) = 0: and to the flow column.
-- In code: `X.T @ r` is the zero vector. Nothing the inputs could explain is left.
+- In code, `X.T @ r` is zero: nothing the inputs could explain is left.
+
+The fitted values are the projection of E: the closest point the columns reach.
 
 #### [day2#plant-fit] On 90 days: about 7 MWh for each extra thousand cubic metres
 
-*Lab 2.1, step 2*
+*The plant's line*
 
 - **6.95** slope, MWh per thousand cubic metres a day
 - **-19.0** intercept, MWh
@@ -693,11 +724,11 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
 
 #### [day2#residuals-bend] Orthogonal is not patternless: the residuals bend
 
-*Lab 2.1, step 4*
+*What the line misses*
 
 Figure: Residual in MWh against flow in thousand cubic metres a day, 90 days.
 
-- Mean residual on the low, middle and high third of the flows: **+0.76, -1.59, +0.83**.
+- Mean residual on the low, middle and high thirds of flow: **+0.76, -1.59, +0.83**.
 - The line is the best line. The model is too simple.
 - With a squared-flow column the spread of the residuals falls from 2.15 to 1.21 MWh.
 
@@ -736,35 +767,37 @@ Fit a line through four points by hand, fit the plant's 90 days of energy agains
 - Measure a condition number and say what it predicts
 - Show that the prediction stays stable while the coefficients swing
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#two-meters] The plant has two flow meters, so why not use both?
 
 *A reasonable idea*
 
-- **0.99992** correlation between meter A and meter B
+- **0.99992** correlation of meters A and B; at 1, two readings move in exact step
 - **0.025** mean difference, on flows near 10
 
 - Day 1: an **exact** combination lowers the rank, and you remove the column.
 - Today: a **near** copy. The rank is full, the fit runs, no error appears.
 
-#### [day2#hand-swing] Two nearly equal equations pin down the sum and not the split
+#### [day2#hand-swing] What do two nearly equal equations pin down?
 
 *By hand*
 
 ```text
 w1 +      w2 = 2
-w1 + 1.01 w2 = 2.01     ->  (1, 1)
+w1 + 1.01 w2 = 2.01
 
 w1 +      w2 = 2
-w1 + 1.01 w2 = 2.02     ->  (0, 2)
+w1 + 1.01 w2 = 2.02
 ```
 
 - One number moved by half a percent.
 - The answer moved from (1, 1) to (0, 2).
 - In both, w1 + w2 = 2.
 
-#### [day2#coefficients-swing] Fitted on two halves of the data, the coefficients change sign
+#### [day2#coefficients-swing] The two meters' coefficients, fitted on each half of the data
 
-*Lab 2.2, step 2*
+*Two halves of the data*
 
 | Fit on | intercept | meter A | meter B | A + B |
 | --- | --- | --- | --- | --- |
@@ -772,7 +805,7 @@ w1 + 1.01 w2 = 2.02     ->  (0, 2)
 | days 46 to 90 | -21.13 | 10.35 | -3.17 | 7.18 |
 | change |  | +24.81 | -24.33 | +0.48 |
 
-> **What goes wrong.** "Meter B drives energy use and meter A reduces it" is a sentence written from noise.
+> **What goes wrong.** The coefficients change sign: "meter B drives energy use and meter A reduces it" is written from noise.
 
 #### [day2#prediction-stable] The prediction stays put while the coefficients swing
 
@@ -782,7 +815,7 @@ w1 + 1.01 w2 = 2.02     ->  (0, 2)
 - **50.64** MWh predicted at a flow of 10, second fit
 
 - If you only **predict**, near-copies among the inputs do little harm.
-- If you **explain**, by reading a coefficient as the effect of one input, they make the reading worthless.
+- If you **explain**, reading each coefficient as one input's effect, they make the reading worthless.
 
 #### [day2#condition-number] The condition number says how far a small change in the data can move the answer
 
@@ -818,7 +851,7 @@ np.isclose(0.1 + 0.2, 0.3)   # True
 *What to do about it*
 
 - **Drop one.** Keep meter A. The slope is near 7 again and means something.
-- **Combine them.** Fit on the average of the two meters. The stretch of lab 2.2 does it: 6.70 and 7.18.
+- **Combine them.** Fit on the average of the two meters: 6.70 and 7.18 on the two halves.
 - **Penalise size.** Make large coefficients cost something. Day 3, session 4.
 
 > **First look, then fit.** Check the correlation between inputs, or the condition number, before reading any coefficient.
@@ -859,14 +892,16 @@ Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meter
 - Reduce eight channels to two components with array code
 - Read a component plot: groups, and a point that fits none
 
-#### [day2#covariance] Covariance is the average product of two centred channels
+Course map: Day 2 of 4, session 3 of 4
+
+#### [day2#covariance] Covariance is the average product of two channels, each minus its mean
 
 *Do two channels move together?*
 
-- Centre both channels. Multiply them pump by pump. Add up, divide by n - 1.
+- Subtract each channel's mean. Multiply pump by pump. Add up, divide by n - 1.
 - **Positive**: when one is above its mean, so is the other.
 - **Negative**: one above, the other below.
-- A channel with itself: its **variance**.
+- A channel with itself: its variance.
 
 | Scaled channels, 40 pumps | covariance |
 | --- | --- |
@@ -886,7 +921,7 @@ C = Z.T @ Z / (len(Z) - 1)    # (8, 8)
 - Symmetric: (i, j) equals (j, i).
 - The diagonal holds the eight variances.
 
-> **You have seen this product.** `X.T @ X` in the review question, and in the normal equations.
+> **Seen twice today:** `X.T @ X` in the review question and the normal equations.
 
 #### [day2#directions-hand] Some directions come back from the covariance matrix unchanged, only stretched
 
@@ -900,7 +935,7 @@ C (1,  1) = 5.33 × (1,  1)
 C (1, -1) = 1.33 × (1, -1)
 ```
 
-- Such a direction is an **eigenvector**; its stretch factor is its **eigenvalue**.
+- Such a direction is an eigenvector; its stretch factor is its eigenvalue.
 - The eigenvalue is the variance of the points along that direction.
 - Along (1, 1): 5.33 of a total of 6.67, or **80%**.
 
@@ -918,7 +953,7 @@ C (1, -1) = 1.33 × (1, -1)
 
 #### [day2#explained-variance] Two directions carry 89% of the variation in eight channels
 
-*Lab 2.3, step 3*
+*Share of the variation*
 
 | Item | Value |
 | --- | --- |
@@ -929,9 +964,9 @@ C (1, -1) = 1.33 × (1, -1)
 
 Each share is an eigenvalue divided by the sum of all eight. Eight channels do not hold eight independent stories: power follows flow and pressure, current follows power.
 
-#### [day2#pca-plot] Forty pumps on two components: one group apart, one pump alone
+#### [day2#pca-plot] Forty pumps on the first two components
 
-*Lab 2.3, step 4*
+*Reading the plot*
 
 Figure: Component 1 across, component 2 up. Squares: high-pressure. Circles: intake. Triangles: transfer.
 
@@ -944,12 +979,12 @@ Figure: Component 1 across, component 2 up. Squares: high-pressure. Circles: int
 *Reading with care*
 
 - Intake and transfer pumps overlap in the plot.
-- They differ on **component 3**: flow against current. Their means there are -0.89 and +1.01.
+- They differ on **component 3**, flow against current: means -0.89 and +1.01.
 - The sign of a component is arbitrary: a mirrored plot says the same thing.
 
 - **The singular value decomposition, in brief.** Libraries compute components from the singular values of Z: each squared and divided by n - 1 is an eigenvalue.
 
-#### [day2#check-pca] What is the first component?
+#### [day2#check-pca] What does the first component describe?
 
 *Checkpoint*
 
@@ -985,11 +1020,13 @@ Find the principal directions of four points by hand, then reduce the eight chan
 - Explain what an embedding is, without the model
 - Measure one way embeddings carry the habits of their training text
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#text-as-vector] An embedding turns a sentence into a row of numbers
 
 *From readings to sentences*
 
-- A language model reads a text and returns a vector: here 384 numbers.
+- A language model, a program trained on much text, turns a text into a vector: here 384 numbers, its **dimensions**.
 - Texts with a similar meaning point in a similar direction.
 - Thirty notes become a (30, 384) matrix: the pump table, with sentences for pumps.
 
@@ -1012,7 +1049,7 @@ order = np.argsort(-S[1])
 
 #### [day2#ranking-example] "membrane cleaning" finds the membrane note in both languages
 
-*Lab 2.4, step 3*
+*One query*
 
 | Score | Note | Language | Topic |
 | --- | --- | --- | --- |
@@ -1025,7 +1062,7 @@ order = np.argsort(-S[1])
 
 #### [day2#six-queries] A ranking is a list of candidates, not an answer
 
-*Lab 2.4, step 4*
+*Six queries*
 
 - **6 of 6** queries with the wanted topic in the top three
 - **5 of 6** queries with the wanted topic ranked first
@@ -1034,16 +1071,16 @@ order = np.argsort(-S[1])
 
 #### [day2#language-gap] The same sentence in two languages has a cosine of 0.68, not 1
 
-*Lab 2.4, step 5*
+*Measuring the gap*
 
-- **0.68** mean cosine of a note with its own translation, 15 pairs
+- **0.68** a note against its translation, mean of 15 pairs
 - **0.45 to 0.89** the weakest and the strongest pair
-- **0.31** mean cosine of two notes on different topics in one language
+- **0.31** two notes on different topics, same language
 
 - Meaning is in the vectors: 0.68 is far above 0.31.
-- So is the language, and the wording: a search will rank some notes lower for how they are written.
+- So are language and wording: some notes rank lower for how they are written.
 
-#### [day2#inherit] Embeddings carry the habits and the biases of the text they were trained on
+#### [day2#inherit] Embeddings carry the habits and biases of their training text
 
 *Responsible use*
 
@@ -1056,11 +1093,9 @@ order = np.argsort(-S[1])
 
 *Where this goes*
 
-- **Tokens as vectors.** Each piece of text is looked up as a row of a large matrix.
-- **Layers as matrices.** Each layer multiplies, adds and compares with dot products.
+- **Tokens as vectors.** Each token, a piece of text, is looked up as a row of a large matrix.
+- **Layers as matrices.** Each layer, one stage of the model, multiplies, adds and compares with dot products.
 - **Scores as dot products.** The score of each possible next token is one more dot product. Day 4 turns scores into probabilities.
-
-FN-105 opens the model; this course supplies the algebra, gradients and probability it runs on.
 
 #### [day2#check-embeddings] Why did the search miss it?
 
@@ -1103,7 +1138,7 @@ Rank three toy notes against a query by hand, then rank 30 short Arabic and Engl
 Today a formula gave the best line. Tomorrow you find the best curve the way a model does: by walking downhill.
 
 - Bring paper: tomorrow has the longest hand calculation of the course.
-- Recall from school: the slope of a straight line.
+- Day 3 starts from the slope of a straight line.
 
 ## Day 3: Gradients
 
@@ -1147,13 +1182,15 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Explain why the step can be too large and too small
 - Compute the two partial derivatives of a two-parameter model
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#slope-of-curve] A line has one slope; a curve has a slope at every point
 
 *From a line to a curve*
 
 - Yesterday's line: about 7 MWh per thousand cubic metres, everywhere.
 - The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.
-- The **derivative** E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.
+- The derivative E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there. Finding it is **differentiating**.
 
 | flow q | slope E'(q) = 0.7 q |
 | --- | --- |
@@ -1189,25 +1226,25 @@ def central(f, q, h):
 | forward, h = 0.1 | 9.15 | 0.15 |
 | exact | 9 | 0 |
 
-Ten times smaller step, ten times smaller error. It needs no formula for the derivative: only the function.
+Ten times smaller step, ten times smaller error. No formula for the derivative is needed: only the function.
 
-#### [day3#two-errors] The step can be too large and too small
+#### [day3#two-errors] How small should the step be?
 
-*Lab 3.1, steps 3 and 4*
+*Choosing the step*
 
-Figure: Error of the estimate of E'(10) against the step h. Both axes are logarithmic.
+Figure: Error of the estimate of E'(10) against the step h. Both axes are logarithmic: equal distances are equal ratios.
 
-- **Too large**: the curve bends inside the step. Truncation error, shrinks with h.
-- **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise divided by a tiny h.
+- **Too large**: the curve bends inside the step, a **truncation error** that shrinks with h.
+- **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise over a tiny h.
 - Forward: best near h = 1e-8, error 6e-7.
 
 #### [day3#partial-derivative] A partial derivative moves one input and holds the others still
 
 *More than one input*
 
-- The **loss** of the model is the mean squared residual over the 90 days: L(a, b).
-- It has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.
-- Stacked into a vector they are the **gradient**. It points in the direction in which the loss rises fastest.
+- The model's parameters a and b set its curve: a + b q². Its loss L(a, b) is the mean squared residual over the 90 days.
+- L has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.
+- Stacked into a vector they are the gradient. It points where the loss rises fastest.
 
 | At a = 10, b = 0.30 | value |
 | --- | --- |
@@ -1262,7 +1299,9 @@ Differentiate the energy model by hand at one flow, then compare forward and cen
 - Trace one backward pass by hand
 - Check a hand gradient against finite differences and automatic differentiation
 
-#### [day3#computation-as-graph] A loss is a chain of small steps, drawn as a graph
+Course map: Day 3 of 4, session 2 of 4
+
+#### [day3#computation-as-graph] A loss is a chain of small steps, drawn as a computational graph
 
 *One day of the model, step by step*
 
@@ -1281,7 +1320,9 @@ Differentiate the energy model by hand at one flow, then compare forward and cen
 
 **u = 9** 3² → **v = 13.5** 1.5 × 9 → **p = 15.5** 2 + 13.5 → **r = -4.5** 15.5 - 20 → **L = 20.25** (-4.5)²
 
-One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The model predicts 15.5 where 20 was measured.
+One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5.
+
+The model predicts 15.5 where 20 was measured.
 
 #### [day3#chain-rule] Along a chain, slopes multiply
 
@@ -1289,7 +1330,7 @@ One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The m
 
 - If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.
 - Each box knows only its **local slope**: how its output moves with each input.
-- The slope of the loss for anything is the product of the local slopes on the path to it.
+- The chain rule: the slope of the loss for anything is the product of the local slopes on the path to it.
 
 | Box | Local slopes |
 | --- | --- |
@@ -1305,11 +1346,11 @@ One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The m
 **dL/dL = 1** start → **dL/dr = -9** 1 × 2r → **dL/dp = -9** -9 × 1 → **dL/dv = -9** -9 × 1 → **dL/db = -81** -9 × u
 
 - At the box p = a + v the value -9 also goes to the leaf a: **dL/da = -9**.
-- b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.
+- b is nine times as large as a, because it is multiplied by u = 9 on its way to the loss.
 
 #### [day3#tape] The bookkeeping is mechanical, so a program does it
 
-*Lab 3.2, step 3*
+*Gradients in code*
 
 ```python
 def __mul__(self, other):
@@ -1345,10 +1386,10 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
 | --- | --- | --- |
 | by hand | -9 | -81 |
 | finite differences | -9.0000 | -81.0000 |
-| your tape | -9.0 | -81.0 |
+| your code | -9.0 | -81.0 |
 | a library | -9.0000 | -81.0000 |
 
-> **Why it matters.** Finite differences cost two loss evaluations per parameter. One backward walk serves a million parameters. Training neural networks rests on it, under the name backpropagation.
+> **Why it matters.** Finite differences cost two loss evaluations per parameter; one backward walk serves a million. Training a **neural network**, a model of many layers, rests on this backward walk, there called backpropagation.
 
 #### [day3#check-chain] What goes back along the arrow?
 
@@ -1385,6 +1426,8 @@ Draw the graph of the two-parameter energy model for one day, pass values forwar
 - Implement gradient descent for a two-parameter model
 - Identify a step size that is too small or too large from the loss curve
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#downhill] The gradient points uphill, so step the other way
 
 *The idea*
@@ -1398,7 +1441,7 @@ for _ in range(steps):
     w = w - rate * gradient(w)
 ```
 
-> **That is the whole algorithm.** The number `rate` is the step size, called the learning rate.
+> **That is the whole algorithm,** gradient descent. The step size `rate` is the learning rate.
 
 #### [day3#one-parameter] On L(w) = (w - 3)², each step multiplies the distance to 3 by 1 - 2 × rate
 
@@ -1428,9 +1471,9 @@ The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.
 
 #### [day3#three-curves] Three learning rates draw three shapes of loss curve
 
-*Lab 3.3, step 4*
+*Loss curves*
 
-Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of the plant, 90 days.
+Figure: Loss against step, 60 steps; on the logarithmic vertical axis each mark is ten times the one below. Energy curve of the plant, 90 days.
 
 | rate | step 0 | step 10 | step 59 |
 | --- | --- | --- | --- |
@@ -1450,7 +1493,7 @@ Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of 
 
 #### [day3#same-answer] Descent arrives where the normal equations said it would
 
-*Lab 3.3, step 5*
+*Descent against the formula*
 
 - **13.77 + 0.3513 q²** fitted by gradient descent at rate 0.3, in the plant's units
 - **14 + 0.35 q²** what the synthetic data were made with
@@ -1494,6 +1537,8 @@ Take gradient descent steps on a one-parameter loss by hand at three step sizes,
 - Add a penalty to a loss and to its gradient
 - Measure the effect of the penalty on the fit and on the coefficients
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#penalty-idea] A penalty makes large coefficients cost something
 
 *Changing what "best" means*
@@ -1524,7 +1569,7 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 
 #### [day3#penalty-on-meters] A small penalty removes the arbitrary split and costs almost no fit
 
-*Lab 3.4, step 4*
+*The two meters again*
 
 | λ | meter A | meter B | A + B | fit error, MWh |
 | --- | --- | --- | --- | --- |
@@ -1546,12 +1591,12 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 
 - **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.
 
-#### [day3#convexity] On a convex loss descent finds the bottom; on others, a bottom
+#### [day3#convexity] Does descent always find the lowest point?
 
 *One valley or several*
 
 - **Convex: one valley.** Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.
-- **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a **local minimum**.
+- **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a local minimum.
 
 Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.
 
@@ -1559,11 +1604,11 @@ Descent sees only the slope where it stands. Neural network losses are not conve
 
 *A dial you must defend*
 
-- On the data you fit, the fit error is always lowest at λ = 0: the table above says so.
+- On the data you fit, the fit error is always lowest at λ = 0: the two-meter table says so.
 - The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.
 - Choose the λ that predicts the unseen days best, and report how you chose.
 
-> **Carry this forward.** Holding data back to choose a setting is the central habit of both badge tracks.
+> **Carry this forward.** Holding data back to choose a setting is a central habit of building models.
 
 #### [day3#check-penalty] What did the penalty cost?
 
@@ -1603,7 +1648,7 @@ Work out by hand how a penalty shrinks one coefficient, add the penalty to the g
 
 *Tomorrow*
 
-An alarm that catches 95% of faults, and is wrong four times in five when it goes off. Then: how to check any calculation by letting the computer roll the dice.
+An alarm that catches 95% of faults goes off: how likely is a real fault? Then: how to check any calculation by letting the computer roll the dice.
 
 - Bring paper, once more.
 - The capstone is introduced at the end of the day.
@@ -1650,6 +1695,8 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Confirm the result with a seeded simulation and its error
 - State in plain words what the alarm can and cannot support
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#the-alarm] A vibration alarm, described by three rates
 
 *The supplier's data sheet*
@@ -1665,9 +1712,9 @@ The alarm on pump P22 has just gone off. How likely is a real fault?
 *Which way round*
 
 - **P(alarm | fault) = 95%.** Given a fault, how often is there an alarm? Measured on pumps known to be faulty.
-- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? What the manager needs before she sends a crew.
+- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? What the manager needs before sending a crew.
 
-- The bar reads "given": a **conditional probability** is a share within a group.
+- The bar reads "given": a conditional probability is a share within a group.
 - The two groups differ: all faulty pump-days, or all pump-days with an alarm.
 
 #### [day4#count-ten-thousand] Count 10,000 pump-days into four boxes
@@ -1696,7 +1743,7 @@ def bayes(detection, false_alarm, fault_rate):
 - Top: pump-days with a fault **and** an alarm. Bottom: all pump-days with an alarm.
 - Result: **0.1935**. The same division as 95 by 491.
 
-#### [day4#base-rate] The same alarm means more where faults are more common
+#### [day4#base-rate] What does the same alarm mean where faults are more common?
 
 *What moves the answer*
 
@@ -1706,11 +1753,14 @@ def bayes(detection, false_alarm, fault_rate):
 | fault rate 2% | 32.6% |
 | fault rate 10% | 72.5% |
 
-P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before any alarm is the **base rate**. Leaving it out of the reasoning is called base-rate neglect.
+P(fault | alarm) at detection 95%, false alarms 4%. The fault rate before any alarm is the base rate; ignoring it is base-rate neglect.
 
-#### [day4#simulate-with-seed] A seeded simulation agrees with the hand calculation, within its error
+#### [day4#simulate-with-seed] Does a simulation agree with the hand calculation?
 
-*Lab 4.1, steps 3 and 4*
+*Checking by simulation*
+
+- A seed fixes the random numbers: the run can be repeated exactly.
+- Each estimate has a standard error: how far it typically lands from the truth.
 
 | Source | alarms | with a fault | P(fault \| alarm) | standard error |
 | --- | --- | --- | --- | --- |
@@ -1718,8 +1768,7 @@ P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before a
 | simulation, one million pump-days | 48,965 | 9,547 | 0.1950 | 0.0018 |
 | the plant's log, one year | 749 | 154 | 0.2056 | 0.0148 |
 
-- A **seed** fixes the random numbers: the run can be repeated exactly.
-- The simulation is 0.8 standard errors from the exact value: agreement.
+The simulation is 0.8 standard errors from the exact value: agreement.
 
 #### [day4#what-alarm-supports] Say what the alarm can support, and what it cannot
 
@@ -1728,7 +1777,7 @@ P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before a
 - **It can support.** Sending someone to inspect: one alarm in five is real. Trusting silence: with no alarm, a fault is about 1 in 1,900.
 - **It cannot support.** Stopping a pump automatically, recording a fault, or judging a crew by alarms on their shift: four in five are false.
 
-> **In the lab.** You write two sentences for the plant manager, with numbers she can repeat.
+> **In the lab:** two sentences for the plant manager, with numbers she can repeat.
 
 #### [day4#check-base-rate] How much is this flag worth?
 
@@ -1766,6 +1815,8 @@ Compute the chance that an alarm means a real fault from the alarm's three state
 - Compute "at least one" by the complement, and Poisson and binomial probabilities by hand
 - Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#four-distributions] A distribution lists the outcomes and how likely each is
 
 *A model of what can happen*
@@ -1782,13 +1833,15 @@ Choosing one for each uncertain quantity is modelling; checking it is this sessi
 *By hand*
 
 - **Binomial: 3 pumps, each fails with probability 0.1.** None fails: 0.9 × 0.9 × 0.9 = **0.729**
-  At least one fails: 1 - 0.729 = **0.271**
+  At least one fails, the complement of none, every other case: 1 - 0.729 = **0.271**
 - **Poisson: 0.8 failures a day on average.** P(k) = e^(-0.8) × 0.8^k / k!
   P(0) = **0.449**, P(1) = **0.359**, P(2) = **0.144**
 
-Multiplying 0.9 three times assumes the pumps fail independently. The next slide checks that assumption in a log.
+> **Recap.** **e** is a constant, about 2.718. **k!**, k factorial, is 1 × 2 × … × k, and 0! = 1.
 
-#### [day4#independence-check] Independent events multiply; a log can show that two are not
+Multiplying 0.9 three times assumes no pump's failure affects another's; the next slide checks this.
+
+#### [day4#independence-check] Does one pump's trip say anything about another's?
 
 *Before you multiply*
 
@@ -1799,13 +1852,13 @@ Multiplying 0.9 three times assumes the pumps fail independently. The next slide
 | both, if independent: 0.10 × 0.10 | 4 | 0.01 |
 | both, in the log | 16 | 0.04 |
 
-- **Independent**: P(A and B) = P(A) × P(B). Knowing A says nothing about B.
+- Independent events: P(A and B) = P(A) × P(B). Knowing A says nothing about B.
 - Here P(P08 | P07) = 16 / 40 = 0.40, not 0.10: a shared cause, the feed.
 - A spare pump on the same feed protects far less than the multiplication says.
 
 #### [day4#at-least-one] "At least one" is one minus "none"; adding the chances overcounts
 
-*Lab 4.2, step 2*
+*At least one failure*
 
 | Days with at least one failure among 40 pumps | share |
 | --- | --- |
@@ -1818,18 +1871,18 @@ Multiplying 0.9 three times assumes the pumps fail independently. The next slide
 
 #### [day4#fingerprint] A count of rare events has its variance equal to its mean
 
-*Lab 4.2, step 2*
+*A quick test*
 
 - **0.822** mean failures a day, 365 days
 - **0.842** variance
 - **44.4%** days with no failure
 
 - Mean and variance nearly equal: the fingerprint of a Poisson count.
-- A variance far above the mean would mean failures come in bursts; far below, that they are rationed.
+- A variance far above the mean means failures come in bursts; far below, that they are spread evenly.
 
-#### [day4#counts-table] Poisson and binomial fit the counts; the normal curve does not
+#### [day4#counts-table] Which model matches the observed days?
 
-*Lab 4.2, step 3*
+*Three candidates*
 
 | failures in a day | observed | Poisson | binomial, 40 pumps | normal |
 | --- | --- | --- | --- | --- |
@@ -1843,23 +1896,23 @@ Multiplying 0.9 three times assumes the pumps fail independently. The next slide
 
 #### [day4#normal-noise] Measurement noise is normal: most errors small, a few large
 
-*Lab 4.2, step 4*
+*Sensor noise*
 
 | 2,000 errors of a pressure transmitter | within 1 standard deviation | within 2 |
 | --- | --- | --- |
 | observed | 69.1% | 95.2% |
 | normal curve | 68.3% | 95.4% |
-| uniform band | 57.7% | 100% |
+| uniform band: any error equally likely | 57.7% | 100% |
 
 - Standard deviation 0.12 bar, mean error -0.002: no offset.
 - The two shares, 68% and 95%, are worth knowing by heart.
 
 #### [day4#check-by-simulation] A model fits when the real data look like a typical simulated set
 
-*Lab 4.2, step 5*
+*Checking a model*
 
 - Simulate a year from Poisson(0.822): 365 draws.
-- One simulated year never equals the real one. Two simulated years differ too.
+- No simulated year equals the real one; two simulated years differ too.
 - So simulate 1,000 years and ask where the real one falls among them.
 
 - **Days with no failure.** In 95% of 1,000 simulated years: between **39.5%** and **49.3%**.
@@ -1901,6 +1954,8 @@ Check two pumps on one feed for independence, compute "at least one" by hand and
 - Estimate an expectation by simulation with its Monte Carlo error
 - Show that the error shrinks with the square root of the sample size
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#expectation] The expectation is a dot product: values times probabilities
 
 *The long-run average*
@@ -1925,9 +1980,9 @@ Check two pumps on one feed for independence, compute "at least one" by hand and
 - **3.8** standard deviation, hours: its square root
 
 - The standard deviation is in the units of the quantity; the variance in their square.
-- Two quantities at once have a **covariance**: Day 2's table of how channels move together.
+- Two quantities together have a **covariance**, as on Day 2.
 
-#### [day4#monthly-downtime] Expected monthly downtime is 124.8 hours; no month is obliged to deliver it
+#### [day4#monthly-downtime] Expected monthly downtime is 124.8 hours; no single month delivers it
 
 *From one repair to a month*
 
@@ -1938,7 +1993,7 @@ Check two pumps on one feed for independence, compute "at least one" by hand and
 
 - **Five simulated months.** 108, 94, 134, 100, 118 hours Lab 4.3, step 2, seed 103.
 
-- The hand calculation gives the average over many months and nothing about one month.
+- The hand calculation gives the average over many months, not one month.
 - One month's standard deviation is about 32 hours.
 
 #### [day4#monte-carlo] A Monte Carlo estimate is the mean of many simulated cases
@@ -1955,13 +2010,13 @@ months = [simulate_month(rng) for _ in range(n)]
 estimate = np.mean(months)
 ```
 
-- **Law of large numbers**: the mean of more and more simulated months settles on the expectation.
+- Law of large numbers: the mean of more and more simulated months settles on the expectation.
 - It works where no formula exists: any model you can simulate, you can average.
 - Here a formula exists, so the simulation can be checked against it.
 
 #### [day4#standard-error] Every estimate comes with a standard error: the spread divided by √N
 
-*Lab 4.3, steps 3 and 4*
+*Error bars*
 
 Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standard errors. Dashed: the analytic value.
 
@@ -1973,7 +2028,7 @@ Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standa
 
 #### [day4#sqrt-law] A hundred times the sample buys one more digit
 
-*Lab 4.3, step 5*
+*The square-root law*
 
 | months N | standard error | × √N |
 | --- | --- | --- |
@@ -1990,7 +2045,7 @@ Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standa
 *Why the bar is ±1.96*
 
 - One month's downtime is lumpy and skewed.
-- The **mean** of 100 months, computed again and again, piles up in a normal curve: the **central limit theorem**.
+- The **mean** of 100 months, computed again and again, piles up in a normal curve: the central limit theorem.
 - So 95% of estimates land within 1.96 standard errors.
 
 - **The stretch checks it.** 500 estimates from 100 months each: spread 3.28, average reported standard error 3.15. The bar contained 124.8 in 93.8% of runs.
@@ -2031,6 +2086,8 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 - Compare sets of predicted probabilities by their cross-entropy
 - Sample from a distribution at two temperatures with a seed and compare the frequencies
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#both-ends] Probability is at both ends of a model: the loss going in, the draw coming out
 
 *Where probability sits in a model*
@@ -2040,16 +2097,18 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 3. **Training** the loss: how much probability did the truth get?
 
 1. **Scores** the same
-2. **Probabilities** softmax, with a temperature
+2. **Probabilities** softmax, with a temperature that sharpens or flattens them
 3. **Generating** draw one answer from the distribution
 
 #### [day4#likelihood] Likelihood asks how probable the model made what actually happened
 
 *Scoring a model that predicts probabilities*
 
-- A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing: the truth got **0.70**.
-- Over many cases, multiply those probabilities: the **likelihood** of the data under the model.
-- Take the logarithm so the product becomes a sum; flip the sign and average: a **loss**, cross-entropy.
+- A **classifier**, a model that names the fault type, says: bearing 70%, seal 15%, electrical 10%, other 5%. It was a bearing: the truth got **0.70**.
+- Over many cases, multiply those probabilities: the likelihood of the data under the model.
+- Take the logarithm so the product becomes a sum; flip the sign and average: a loss called cross-entropy.
+
+> **Recap.** The natural logarithm **ln** undoes ex; the logarithm of a product is the sum of the logarithms.
 
 #### [day4#cross-entropy] Cross-entropy is minus the logarithm of the probability given to the truth
 
@@ -2068,7 +2127,7 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 
 #### [day4#three-models] The model that is right more often can have the worse loss
 
-*Lab 4.4, step 3*
+*Three sets of predictions*
 
 | Predictions for eight failures | top choice right | cross-entropy |
 | --- | --- | --- |
@@ -2079,7 +2138,7 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 - Hedged scores ln(4) = 1.386: the loss of knowing nothing about four types.
 - Confident is wrong three times at 1%, and three losses of 4.6 outweigh five near zero.
 
-#### [day4#softmax] Softmax makes any list of scores positive and makes it sum to one
+#### [day4#softmax] Softmax makes any list of scores positive and sum to one
 
 *From scores to probabilities*
 
@@ -2100,7 +2159,7 @@ def softmax(scores, T=1.0):
 
 #### [day4#temperature] Temperature divides the scores; then one token is drawn
 
-*Lab 4.4, steps 4 and 5*
+*Temperature and sampling*
 
 | After "The bearing on pump P22 is" | score | T = 0.5 | T = 1 | T = 1.5 | drawn in 1,000 at T = 1.5 |
 | --- | --- | --- | --- | --- | --- |
@@ -2147,7 +2206,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 - **3 · An alarm.** What its alarm means, by Bayes rule and by seeded simulation with its error.
 
 - Each result beside a hand check, within a stated tolerance. Starter: `capstone_starter.ipynb`.
-- Then a ten-minute oral check: you rework one step with new numbers, without an assistant.
+- Then a ten-minute oral: rework one step with new numbers, without an assistant.
 
 #### [day4#wrap-up] What to keep
 
@@ -2164,7 +2223,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 Finish the notebook on the second plant, push it to a public repository, and rework one step in front of the assessor.
 
 - Bring your hand sheets from the four days: the oral draws on the same steps.
-- After the course: the twelve-item follow-up problem set in `labs/followup`, checked automatically and reviewed by a tutor.
+- After the course: twelve follow-up problems in `labs/followup`, checked automatically and reviewed by a tutor.
 
 ## Capstone: Capstone: a second plant and the oral check
 

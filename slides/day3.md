@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -53,13 +53,15 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Explain why the step can be too large and too small
 - Compute the two partial derivatives of a two-parameter model
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#slope-of-curve] A line has one slope; a curve has a slope at every point
 
 *From a line to a curve*
 
 - Yesterday's line: about 7 MWh per thousand cubic metres, everywhere.
 - The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.
-- The **derivative** E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.
+- The derivative E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there. Finding it is **differentiating**.
 
 | flow q | slope E'(q) = 0.7 q |
 | --- | --- |
@@ -95,25 +97,25 @@ def central(f, q, h):
 | forward, h = 0.1 | 9.15 | 0.15 |
 | exact | 9 | 0 |
 
-Ten times smaller step, ten times smaller error. It needs no formula for the derivative: only the function.
+Ten times smaller step, ten times smaller error. No formula for the derivative is needed: only the function.
 
-#### [day3#two-errors] The step can be too large and too small
+#### [day3#two-errors] How small should the step be?
 
-*Lab 3.1, steps 3 and 4*
+*Choosing the step*
 
-Figure: Error of the estimate of E'(10) against the step h. Both axes are logarithmic.
+Figure: Error of the estimate of E'(10) against the step h. Both axes are logarithmic: equal distances are equal ratios.
 
-- **Too large**: the curve bends inside the step. Truncation error, shrinks with h.
-- **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise divided by a tiny h.
+- **Too large**: the curve bends inside the step, a **truncation error** that shrinks with h.
+- **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise over a tiny h.
 - Forward: best near h = 1e-8, error 6e-7.
 
 #### [day3#partial-derivative] A partial derivative moves one input and holds the others still
 
 *More than one input*
 
-- The **loss** of the model is the mean squared residual over the 90 days: L(a, b).
-- It has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.
-- Stacked into a vector they are the **gradient**. It points in the direction in which the loss rises fastest.
+- The model's parameters a and b set its curve: a + b q². Its loss L(a, b) is the mean squared residual over the 90 days.
+- L has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.
+- Stacked into a vector they are the gradient. It points where the loss rises fastest.
 
 | At a = 10, b = 0.30 | value |
 | --- | --- |
@@ -168,7 +170,9 @@ Differentiate the energy model by hand at one flow, then compare forward and cen
 - Trace one backward pass by hand
 - Check a hand gradient against finite differences and automatic differentiation
 
-#### [day3#computation-as-graph] A loss is a chain of small steps, drawn as a graph
+Course map: Day 3 of 4, session 2 of 4
+
+#### [day3#computation-as-graph] A loss is a chain of small steps, drawn as a computational graph
 
 *One day of the model, step by step*
 
@@ -187,7 +191,9 @@ Differentiate the energy model by hand at one flow, then compare forward and cen
 
 **u = 9** 3² → **v = 13.5** 1.5 × 9 → **p = 15.5** 2 + 13.5 → **r = -4.5** 15.5 - 20 → **L = 20.25** (-4.5)²
 
-One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The model predicts 15.5 where 20 was measured.
+One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5.
+
+The model predicts 15.5 where 20 was measured.
 
 #### [day3#chain-rule] Along a chain, slopes multiply
 
@@ -195,7 +201,7 @@ One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The m
 
 - If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.
 - Each box knows only its **local slope**: how its output moves with each input.
-- The slope of the loss for anything is the product of the local slopes on the path to it.
+- The chain rule: the slope of the loss for anything is the product of the local slopes on the path to it.
 
 | Box | Local slopes |
 | --- | --- |
@@ -211,11 +217,11 @@ One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The m
 **dL/dL = 1** start → **dL/dr = -9** 1 × 2r → **dL/dp = -9** -9 × 1 → **dL/dv = -9** -9 × 1 → **dL/db = -81** -9 × u
 
 - At the box p = a + v the value -9 also goes to the leaf a: **dL/da = -9**.
-- b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.
+- b is nine times as large as a, because it is multiplied by u = 9 on its way to the loss.
 
 #### [day3#tape] The bookkeeping is mechanical, so a program does it
 
-*Lab 3.2, step 3*
+*Gradients in code*
 
 ```python
 def __mul__(self, other):
@@ -251,10 +257,10 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
 | --- | --- | --- |
 | by hand | -9 | -81 |
 | finite differences | -9.0000 | -81.0000 |
-| your tape | -9.0 | -81.0 |
+| your code | -9.0 | -81.0 |
 | a library | -9.0000 | -81.0000 |
 
-> **Why it matters.** Finite differences cost two loss evaluations per parameter. One backward walk serves a million parameters. Training neural networks rests on it, under the name backpropagation.
+> **Why it matters.** Finite differences cost two loss evaluations per parameter; one backward walk serves a million. Training a **neural network**, a model of many layers, rests on this backward walk, there called backpropagation.
 
 #### [day3#check-chain] What goes back along the arrow?
 
@@ -291,6 +297,8 @@ Draw the graph of the two-parameter energy model for one day, pass values forwar
 - Implement gradient descent for a two-parameter model
 - Identify a step size that is too small or too large from the loss curve
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#downhill] The gradient points uphill, so step the other way
 
 *The idea*
@@ -304,7 +312,7 @@ for _ in range(steps):
     w = w - rate * gradient(w)
 ```
 
-> **That is the whole algorithm.** The number `rate` is the step size, called the learning rate.
+> **That is the whole algorithm,** gradient descent. The step size `rate` is the learning rate.
 
 #### [day3#one-parameter] On L(w) = (w - 3)², each step multiplies the distance to 3 by 1 - 2 × rate
 
@@ -334,9 +342,9 @@ The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.
 
 #### [day3#three-curves] Three learning rates draw three shapes of loss curve
 
-*Lab 3.3, step 4*
+*Loss curves*
 
-Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of the plant, 90 days.
+Figure: Loss against step, 60 steps; on the logarithmic vertical axis each mark is ten times the one below. Energy curve of the plant, 90 days.
 
 | rate | step 0 | step 10 | step 59 |
 | --- | --- | --- | --- |
@@ -356,7 +364,7 @@ Figure: Loss against step, 60 steps, logarithmic vertical axis. Energy curve of 
 
 #### [day3#same-answer] Descent arrives where the normal equations said it would
 
-*Lab 3.3, step 5*
+*Descent against the formula*
 
 - **13.77 + 0.3513 q²** fitted by gradient descent at rate 0.3, in the plant's units
 - **14 + 0.35 q²** what the synthetic data were made with
@@ -400,6 +408,8 @@ Take gradient descent steps on a one-parameter loss by hand at three step sizes,
 - Add a penalty to a loss and to its gradient
 - Measure the effect of the penalty on the fit and on the coefficients
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#penalty-idea] A penalty makes large coefficients cost something
 
 *Changing what "best" means*
@@ -430,7 +440,7 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 
 #### [day3#penalty-on-meters] A small penalty removes the arbitrary split and costs almost no fit
 
-*Lab 3.4, step 4*
+*The two meters again*
 
 | λ | meter A | meter B | A + B | fit error, MWh |
 | --- | --- | --- | --- | --- |
@@ -452,12 +462,12 @@ J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 /
 
 - **Day 2 called it.** A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.
 
-#### [day3#convexity] On a convex loss descent finds the bottom; on others, a bottom
+#### [day3#convexity] Does descent always find the lowest point?
 
 *One valley or several*
 
 - **Convex: one valley.** Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.
-- **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a **local minimum**.
+- **Not convex: several valleys.** f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a local minimum.
 
 Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.
 
@@ -465,11 +475,11 @@ Descent sees only the slope where it stands. Neural network losses are not conve
 
 *A dial you must defend*
 
-- On the data you fit, the fit error is always lowest at λ = 0: the table above says so.
+- On the data you fit, the fit error is always lowest at λ = 0: the two-meter table says so.
 - The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.
 - Choose the λ that predicts the unseen days best, and report how you chose.
 
-> **Carry this forward.** Holding data back to choose a setting is the central habit of both badge tracks.
+> **Carry this forward.** Holding data back to choose a setting is a central habit of building models.
 
 #### [day3#check-penalty] What did the penalty cost?
 
@@ -509,7 +519,7 @@ Work out by hand how a penalty shrinks one coefficient, add the penalty to the g
 
 *Tomorrow*
 
-An alarm that catches 95% of faults, and is wrong four times in five when it goes off. Then: how to check any calculation by letting the computer roll the dice.
+An alarm that catches 95% of faults goes off: how likely is a real fault? Then: how to check any calculation by letting the computer roll the dice.
 
 - Bring paper, once more.
 - The capstone is introduced at the end of the day.

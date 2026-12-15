@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,10 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Loops versus vectorised code**: The same product written as a loop and as one array expression: what it costs and why the times differ
 - **Session 4 · Rank and redundant sensors**: When a column of readings adds nothing: linear combinations, independence and rank
 
+#### [day1#course-map] The course at a glance
+
+*Mathematics for Machine Learning: Vectors, Gradients and Probability*
+
 #### [day1#the-plant] A seawater desalination plant: 40 pumps, a log of readings
 
 *The case study*
@@ -40,20 +44,20 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **16 high-pressure pumps.** Push water through the membranes at about 62 bar and 2,980 rpm.
 - **12 transfer pumps.** Move the product water on. Medium flow, about 9 bar.
 
-You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic, generated with a fixed seed.
+You work as **the junior analyst**, alongside the plant manager, the maintenance lead and the instrumentation engineer. Everything is synthetic.
 
-#### [day1#twice] Every idea is computed twice: by hand, then in array code
+#### [day1#twice] Every idea is computed twice: by hand, then in code
 
 *The method of this course*
 
-1. **1 · By hand** a small case on paper, no assistant, no code
-2. **2 · In code** the same case in array code, compared with your hand value
+1. **1 · By hand** a small case on paper, no assistant
+2. **2 · In code** the same case, checked against your hand value
 3. **3 · On the plant** the same code on the plant's data
 
 | Part of a lab | Assistant |
 | --- | --- |
-| The hand calculation, always step 1 | Off |
-| The array-code steps | A tutor that gives hints, never the answer |
+| The hand step | Off |
+| The code steps | A tutor: hints, never answers |
 | The capstone code | Free; the oral check is without it |
 
 ### Session 1: Vectors and similarity
@@ -66,17 +70,30 @@ You work as **the junior analyst**, alongside the plant manager, the maintenance
 - Explain why cosine ignores length and distance does not
 - Compute every pairwise cosine of 40 profiles with one matrix product
 
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- In Python a **list** holds values in order, a **for loop** repeats a step for each, a **function** returns an output.
+- The **mean** is the sum of n numbers divided by n.
+- A **square root** undoes a square. **Pythagoras**: a right triangle's long side is √(a² + b²) for short sides a and b.
+
+More in FN-101 and the pre-work notebook.
+
 #### [day1#reading-is-vector] One pump is a list of eight numbers in a fixed order
 
-*A vector*
+*Data as numbers*
 
 | Pump | flow m³/h | pressure bar | power kW | current A | vibration mm/s | bearing °C | speed rpm | run hours, thousands |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P01 | 959.6 | 3.8 | 128.1 | 222.8 | 2.39 | 60.4 | 986 | 26.0 |
 | P02 | 786.3 | 4.14 | 109.4 | 190.1 | 2.61 | 57.4 | 1,002 | 14.3 |
 
-- A **vector** is that list. Its **shape** is (8,): eight entries.
-- Forty pumps stacked row on row make a **matrix** of shape (40, 8).
+- A vector is that list. Its **shape** is (8,): eight entries.
+- Forty pumps stacked row on row make a matrix of shape (40, 8).
+- In code, both are NumPy **arrays**: numbers of one type, side by side.
 
 #### [day1#dot-product] The dot product multiplies entry by entry and adds up
 
@@ -88,12 +105,12 @@ You work as **the junior analyst**, alongside the plant manager, the maintenance
 | B | 4 | 4 | 2 |
 | C | 2 | -1 | 2 |
 
-Three profiles on a common scale: the hand case of lab 1.1.
+Three profiles on a common scale.
 
 - **A · B.** 2×4 + 2×4 + 1×2 = **18**
 - **A · C.** 2×2 + 2×(-1) + 1×2 = **4**
 
-> **Two vectors in, one number out.** Large when the big entries sit in the same places with the same sign.
+> **Two vectors in, one number out:** large when big entries line up in place and sign.
 
 #### [day1#norm] The norm of a vector is the square root of its dot product with itself
 
@@ -106,7 +123,7 @@ Three profiles on a common scale: the hand case of lab 1.1.
 - It is Pythagoras with more than two sides.
 - Doubling every entry doubles the norm: B is A doubled, and 6 is twice 3.
 
-#### [day1#cosine] The cosine is the dot product with both lengths divided out
+#### [day1#cosine] The cosine similarity is the dot product with both lengths divided out
 
 *Similarity*
 
@@ -123,28 +140,28 @@ cos(a, b) = (a @ b) / (|a| * |b|)
 - **1**: same direction. **0**: nothing in common. **-1**: opposite.
 - It compares the shape of two profiles, not their size.
 
-#### [day1#cosine-vs-distance] Cosine calls A and B identical; distance puts them 3 apart
+#### [day1#cosine-vs-distance] Is B like A? Two measures, two answers
 
 *Two questions, two measures*
 
 - **Cosine: the same kind of behaviour?** cos(A, B) = 1.000. B has the same proportions as A, at twice the size.
-- **Distance: the same readings?**
-  |A - B| = 3 and |A - C| = 3.16. By distance, B is nearly as far from A as C is.
+- **Distance: the same readings?** The norm of the difference: |A - B| = 3, |A - C| = 3.16. B is nearly as far from A as C is.
 
 > **Neither is the right one.** A pump like its neighbours, only more so, is alike by cosine and far by distance.
 
 #### [day1#scale-first] In raw units every pump looks like every other pump
 
-*Lab 1.1, step 5*
+*Comparing pumps*
 
-- **0.787 to 1.000** cosines of the 40 pumps in raw units
-- **-0.936 to 0.998** the same after scaling each channel
+**0.787 to 1.000** cosines of the 40 pumps in raw units
 
 - A dot product is a sum over channels: the channel with the largest numbers decides it.
 - Speed is near 1,000 to 3,000 for every pump; vibration is near 3.
-- **Scaling**: subtract the channel's mean, divide by its standard deviation.
+- **Scaling**: subtract the channel's mean, divide by its standard deviation, the typical distance of a reading from that mean.
 
-#### [day1#all-pairs] One matrix product computes all 1,600 cosines
+**-0.936 to 0.998** after scaling each channel
+
+#### [day1#all-pairs] One line of code computes all 1,600 cosines
 
 *From two pumps to forty*
 
@@ -154,10 +171,10 @@ S = R @ R.T        # (40, 8) @ (8, 40)
 ```
 
 - Divide each row by its norm: every row now has length 1.
-- Entry (i, j) of `R @ R.T` is row i dotted with row j: their cosine.
+- `R.T` turns rows into columns, so entry (i, j) of `R @ R.T` is row i dotted with row j: their cosine.
 - The result has shape (40, 40).
 
-> **Lab 1.1.** For all 40 pumps, the most similar other pump is of the same kind.
+> **Result:** every pump's most similar other pump is of the same kind.
 
 #### [day1#check-cosine] What does the cosine see?
 
@@ -195,6 +212,8 @@ Compute the cosine between three small pump profiles by hand, then between all 4
 - Predict the shape of a product before running it
 - Apply scaling and rotation matrices to a table of readings
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#matrix-times-vector] Each entry of the result is one row of the matrix dotted with the vector
 
 *A matrix acts on a vector*
@@ -208,22 +227,22 @@ S v = [ 2×3 + 0×4   ] = [ 6 ]
 ```
 
 - Two rows, so two dot products, so two entries.
-- The matrix is a **rule**: a vector goes in, another comes out.
+- The matrix is a rule, a transformation: a vector goes in, another comes out.
 
 #### [day1#scaling-is-units] A scaling matrix multiplies each channel by its own number
 
-*A diagonal matrix*
+*Scaling as a matrix*
 
 - Non-zero entries on the diagonal only. S doubled the first channel and halved the second.
 - A change of units is a scaling: bar to kilopascal is a factor of 100 on one channel.
-- So is lab 1.1's scaling: one over each channel's standard deviation.
+- So is session 1's scaling: one over each channel's standard deviation.
 
 ```python
 D = np.diag(1 / X.std(axis=0))    # (8, 8)
 Z = (X - X.mean(axis=0)) @ D      # (40, 8)
 ```
 
-> **Lab 1.2.** The diagonal for speed is 0.0011 and for vibration 1.07: the matrix shrinks the loud channel and leaves the quiet one.
+> **On the plant.** Speed gets 0.0011 and vibration 1.07: the loud channel shrinks, the quiet one stays.
 
 #### [day1#rotation] A rotation changes the direction of a vector and keeps its length
 
@@ -244,7 +263,7 @@ def rotation(degrees):
                      [np.sin(t),  np.cos(t)]])
 ```
 
-R is a quarter turn anticlockwise: `rotation(90)`. The general matrix is given in the lab; you do not need to derive it.
+R is a quarter turn anticlockwise: `rotation(90)`. The general matrix is given, not derived.
 
 #### [day1#products-compose] The product of two matrices does one transformation after the other
 
@@ -262,7 +281,7 @@ M v = [ -2 ]   the same as R (S v)
 - Read a product from the right: R S means first S, then R.
 - **The order matters.** S R is a different matrix.
 
-> **What goes wrong.** A swapped order runs without error when the shapes allow it, and gives another answer.
+> **What goes wrong.** A swapped order can run without error and give another answer.
 
 #### [day1#shape-rule] (m, n) @ (n, p) gives (m, p): the inner numbers must agree
 
@@ -279,14 +298,14 @@ M v = [ -2 ]   the same as R (S v)
 
 #### [day1#rows-as-readings] Rotating 240 readings by -30 degrees puts a misaligned sensor right
 
-*Lab 1.2, step 4*
+*A sensor at an angle*
 
-| Pump P17, two-axis vibration | spread, axis 1 | spread, axis 2 | covariance |
+| Pump P17, two-axis vibration | spread, axis 1 | spread, axis 2 | axes moving together |
 | --- | --- | --- | --- |
 | As measured | 2.58 | 1.60 | 3.39 |
 | Rotated back by 30 degrees | 2.93 | 0.82 | -0.09 |
 
-- Readings are stored one per **row**, so the matrix goes on the right, transposed: `V @ R.T`.
+- Readings are stored one per **row**, so the matrix goes on the right as its transpose, rows made columns: `V @ R.T`.
 - No reading changed its length. The description changed: nearly all the vibration is horizontal.
 
 #### [day1#check-shapes] What comes out?
@@ -325,18 +344,20 @@ Scale and rotate a small vector by hand, predict the shape of five products befo
 - Explain why an array expression runs faster than the same loop
 - Predict the shape that broadcasting gives
 
-#### [day1#count-operations] An (m, n) by (n, p) product does m × n × p multiplications
+Course map: Day 1 of 4, session 3 of 4
+
+#### [day1#count-operations] How much arithmetic is in one matrix product?
 
 *What a product costs*
-
-- The result has m × p entries.
-- Each entry is a dot product of n pairs: n multiplications, n - 1 additions.
-- These are **floating-point operations**: arithmetic on numbers with a decimal point.
 
 - **(2, 3) @ (3, 2).** 4 entries × 3 = **12** multiplications
   4 entries × 2 = **8** additions
 
-#### [day1#cubic-growth] Doubling the size of a square product multiplies the work by eight
+- An (m, n) by (n, p) product has m × p entries.
+- Each is a dot product of n pairs: n multiplications, n - 1 additions.
+- In all, **m × n × p** multiplications: floating-point operations, arithmetic on numbers with a decimal point.
+
+#### [day1#cubic-growth] How much more work when both matrices double in size?
 
 *Growth*
 
@@ -346,11 +367,11 @@ Scale and rotate a small vector by hand, predict the shape of five products befo
 | n = 80 | 512,000 |
 | n = 160 | 4,096,000 |
 
-Multiplications for two (n, n) matrices: n × n × n. A model with layers of a few thousand numbers does products of this kind billions of times.
+Multiplications for two (n, n) matrices: n × n × n. Large AI systems do products like these billions of times.
 
 #### [day1#same-count] The same count of operations runs hundreds of times faster as an array expression
 
-*Lab 1.3, step 3*
+*Loop against array*
 
 | n | multiplications | three loops, seconds | `A @ B`, seconds | ratio |
 | --- | --- | --- | --- | --- |
@@ -358,18 +379,18 @@ Multiplications for two (n, n) matrices: n × n × n. A model with layers of a f
 | 80 | 512,000 | 0.093 | 0.0002 | 410 |
 | 160 | 4,096,000 | 0.635 | 0.0019 | 330 |
 
-> **Read the ratio, not the seconds.** Timings change from one machine and one run to the next; the gap of two orders of magnitude does not.
+> **Read the ratio, not the seconds.** Timings vary by machine and run; the gap of two orders of magnitude does not.
 
-#### [day1#why-faster] Vectorising moves the loop out of Python; it does not remove it
+#### [day1#why-faster] Vectorising, writing a loop as one array expression, moves the loop out of Python
 
 *Who runs the loop*
 
-- **A Python loop.** Every step looks up an object, checks its type and creates a new number. The arithmetic is a small part of the work.
+- **A Python loop.** Every step looks up an object, checks its type and makes a new number; the arithmetic is a small part.
 - **An array expression.** The numbers sit side by side in memory, all of one type. A compiled loop walks over them.
 
 > **The rule.** If you are writing `for` over the entries of an array, look for the array expression that says the same thing.
 
-#### [day1#broadcasting] Broadcasting repeats the smaller array along the axis it lacks
+#### [day1#broadcasting] Broadcasting repeats the smaller array until the shapes match
 
 *Arithmetic between different shapes*
 
@@ -379,13 +400,13 @@ X.mean(axis=0).shape     # (8,)
 Xc = X - X.mean(axis=0)  # (40, 8)
 ```
 
-- NumPy lines the shapes up from the **last** axis: 8 against 8.
+- Each number of a shape counts entries along one **axis**. NumPy lines shapes up from the **last** axis: 8 against 8.
 - The missing axis is filled by repeating: the eight means are used for all 40 rows.
 - One line replaces a double loop over 320 entries.
 
 #### [day1#broadcast-fails] (40, 8) minus (40,) fails: the last axes are 8 and 40
 
-*The error you will meet this week*
+*When broadcasting fails*
 
 ```python
 X - X.mean(axis=1)
@@ -435,6 +456,8 @@ Count the floating-point operations of a small product by hand, write the produc
 - Compute the rank of a small matrix by hand
 - Find which sensor tags are combinations of others, and which
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#linear-combination] A linear combination is a weighted sum of columns
 
 *A column built from others*
@@ -443,7 +466,7 @@ Count the floating-point operations of a small product by hand, write the produc
 - A differential pressure is one: `dp = 1 × discharge - 1 × suction`.
 - So is a unit conversion: a column in kilopascal is 100 times the column in bar.
 
-- **Why it matters.** A column that is a combination of others carries no information of its own. A model given both may behave worse (Day 2).
+- **Why it matters.** A column that is a combination of others carries no information of its own. A fit given both can behave worse.
 
 #### [day1#independence] Columns are independent when none is a combination of the others
 
@@ -465,16 +488,16 @@ T = [ 1  2  3 ]
 
 - **2** rank of T: three columns, one relation
 - **10** the most a (720, 10) log can have
-- **8** rank of the hourly log of train A (lab 1.4)
+- **8** rank of the hourly log of train A, one process line
 
 - Counting independent rows gives the same number.
 - Each independent relation between columns lowers the rank by one.
 
 #### [day1#which-columns] The rank says how many columns are redundant, not which
 
-*Lab 1.4, step 3*
+*Finding the relations*
 
-- Try to write each tag as a combination of the other nine.
+- Try to write each tag (a column) as a combination of the other nine.
 - Look at the **leftover**: the tag minus its best combination.
 - A leftover of zero: the tag is in an exact relation.
 
@@ -487,7 +510,7 @@ T = [ 1  2  3 ]
 
 #### [day1#algebra-vs-plant] The algebra finds the relation; the plant says which tag is the computed one
 
-*Lab 1.4, step 4*
+*Algebra and the plant*
 
 - **What the coefficients say.** `dp_bar = discharge_bar - suction_bar`
   `power_kw = 9.374 × current_a`
@@ -495,15 +518,15 @@ T = [ 1  2  3 ]
 
 > **Ask the person who knows the instruments.** A result of the mathematics is a question for the domain as often as an answer.
 
-#### [day1#tolerance] On a computer, "zero" is a number smaller than a tolerance
+#### [day1#tolerance] On a computer, "zero" is any number smaller than a tolerance you choose
 
 *Numbers in a computer*
 
-- A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13, not 0.
+- A float carries about 16 significant digits: an exact relation leaves a leftover near 1e-13 (10⁻¹³), not 0.
 - Round the log to two decimals and the rank reports **10**.
 - The relations are still there, nearly: two singular values of 0.08 where the next is 4.1.
 
-- **Singular values, in one line.** How much the table stretches along each of ten independent directions. A value near zero is a direction the table does not really have.
+- **Singular values, in one line.** How much the table stretches along each of ten directions. Near zero: a direction the table does not really have.
 
 #### [day1#check-rank] How many tags can go?
 
@@ -539,13 +562,13 @@ Find the rank of a 3 by 3 matrix by hand, then find the two tags among the ten o
 - **Shapes first.** (m, n) @ (n, p) gives (m, p). Predict the shape, then run the code.
 - **Information is counted.** The rank says how many columns say something of their own, with a tolerance.
 
-> **The six hand problems H1 to H6** of today's labs are the evidence for the first course outcome: keep your paper.
+> **Keep your paper:** the six hand problems are the evidence for the first outcome.
 
 #### [day1#next] Day 2 · Structure and fit
 
 *Tomorrow*
 
-The best line through 90 days of energy and flow, what breaks it, and the directions along which the 40 pumps differ most.
+The best line through 90 days of energy and flow, what breaks it, and the directions in which pumps differ most.
 
 - Bring paper again: every lab starts by hand.
-- Reread your step 3 of lab 1.4: tomorrow opens the function you used there.
+- Reread step 3 of lab 1.4: tomorrow opens its fitting function.

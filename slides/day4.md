@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -53,6 +53,8 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Confirm the result with a seeded simulation and its error
 - State in plain words what the alarm can and cannot support
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#the-alarm] A vibration alarm, described by three rates
 
 *The supplier's data sheet*
@@ -68,9 +70,9 @@ The alarm on pump P22 has just gone off. How likely is a real fault?
 *Which way round*
 
 - **P(alarm | fault) = 95%.** Given a fault, how often is there an alarm? Measured on pumps known to be faulty.
-- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? What the manager needs before she sends a crew.
+- **P(fault | alarm) = ?** Given an alarm, how often is there a fault? What the manager needs before sending a crew.
 
-- The bar reads "given": a **conditional probability** is a share within a group.
+- The bar reads "given": a conditional probability is a share within a group.
 - The two groups differ: all faulty pump-days, or all pump-days with an alarm.
 
 #### [day4#count-ten-thousand] Count 10,000 pump-days into four boxes
@@ -99,7 +101,7 @@ def bayes(detection, false_alarm, fault_rate):
 - Top: pump-days with a fault **and** an alarm. Bottom: all pump-days with an alarm.
 - Result: **0.1935**. The same division as 95 by 491.
 
-#### [day4#base-rate] The same alarm means more where faults are more common
+#### [day4#base-rate] What does the same alarm mean where faults are more common?
 
 *What moves the answer*
 
@@ -109,11 +111,14 @@ def bayes(detection, false_alarm, fault_rate):
 | fault rate 2% | 32.6% |
 | fault rate 10% | 72.5% |
 
-P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before any alarm is the **base rate**. Leaving it out of the reasoning is called base-rate neglect.
+P(fault | alarm) at detection 95%, false alarms 4%. The fault rate before any alarm is the base rate; ignoring it is base-rate neglect.
 
-#### [day4#simulate-with-seed] A seeded simulation agrees with the hand calculation, within its error
+#### [day4#simulate-with-seed] Does a simulation agree with the hand calculation?
 
-*Lab 4.1, steps 3 and 4*
+*Checking by simulation*
+
+- A seed fixes the random numbers: the run can be repeated exactly.
+- Each estimate has a standard error: how far it typically lands from the truth.
 
 | Source | alarms | with a fault | P(fault \| alarm) | standard error |
 | --- | --- | --- | --- | --- |
@@ -121,8 +126,7 @@ P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before a
 | simulation, one million pump-days | 48,965 | 9,547 | 0.1950 | 0.0018 |
 | the plant's log, one year | 749 | 154 | 0.2056 | 0.0148 |
 
-- A **seed** fixes the random numbers: the run can be repeated exactly.
-- The simulation is 0.8 standard errors from the exact value: agreement.
+The simulation is 0.8 standard errors from the exact value: agreement.
 
 #### [day4#what-alarm-supports] Say what the alarm can support, and what it cannot
 
@@ -131,7 +135,7 @@ P(fault | alarm) with detection 95% and false alarms 4%. The fault rate before a
 - **It can support.** Sending someone to inspect: one alarm in five is real. Trusting silence: with no alarm, a fault is about 1 in 1,900.
 - **It cannot support.** Stopping a pump automatically, recording a fault, or judging a crew by alarms on their shift: four in five are false.
 
-> **In the lab.** You write two sentences for the plant manager, with numbers she can repeat.
+> **In the lab:** two sentences for the plant manager, with numbers she can repeat.
 
 #### [day4#check-base-rate] How much is this flag worth?
 
@@ -169,6 +173,8 @@ Compute the chance that an alarm means a real fault from the alarm's three state
 - Compute "at least one" by the complement, and Poisson and binomial probabilities by hand
 - Match observed counts and measurement noise to a candidate distribution, and check it by simulating with a seed
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#four-distributions] A distribution lists the outcomes and how likely each is
 
 *A model of what can happen*
@@ -185,13 +191,15 @@ Choosing one for each uncertain quantity is modelling; checking it is this sessi
 *By hand*
 
 - **Binomial: 3 pumps, each fails with probability 0.1.** None fails: 0.9 × 0.9 × 0.9 = **0.729**
-  At least one fails: 1 - 0.729 = **0.271**
+  At least one fails, the complement of none, every other case: 1 - 0.729 = **0.271**
 - **Poisson: 0.8 failures a day on average.** P(k) = e^(-0.8) × 0.8^k / k!
   P(0) = **0.449**, P(1) = **0.359**, P(2) = **0.144**
 
-Multiplying 0.9 three times assumes the pumps fail independently. The next slide checks that assumption in a log.
+> **Recap.** **e** is a constant, about 2.718. **k!**, k factorial, is 1 × 2 × … × k, and 0! = 1.
 
-#### [day4#independence-check] Independent events multiply; a log can show that two are not
+Multiplying 0.9 three times assumes no pump's failure affects another's; the next slide checks this.
+
+#### [day4#independence-check] Does one pump's trip say anything about another's?
 
 *Before you multiply*
 
@@ -202,13 +210,13 @@ Multiplying 0.9 three times assumes the pumps fail independently. The next slide
 | both, if independent: 0.10 × 0.10 | 4 | 0.01 |
 | both, in the log | 16 | 0.04 |
 
-- **Independent**: P(A and B) = P(A) × P(B). Knowing A says nothing about B.
+- Independent events: P(A and B) = P(A) × P(B). Knowing A says nothing about B.
 - Here P(P08 | P07) = 16 / 40 = 0.40, not 0.10: a shared cause, the feed.
 - A spare pump on the same feed protects far less than the multiplication says.
 
 #### [day4#at-least-one] "At least one" is one minus "none"; adding the chances overcounts
 
-*Lab 4.2, step 2*
+*At least one failure*
 
 | Days with at least one failure among 40 pumps | share |
 | --- | --- |
@@ -221,18 +229,18 @@ Multiplying 0.9 three times assumes the pumps fail independently. The next slide
 
 #### [day4#fingerprint] A count of rare events has its variance equal to its mean
 
-*Lab 4.2, step 2*
+*A quick test*
 
 - **0.822** mean failures a day, 365 days
 - **0.842** variance
 - **44.4%** days with no failure
 
 - Mean and variance nearly equal: the fingerprint of a Poisson count.
-- A variance far above the mean would mean failures come in bursts; far below, that they are rationed.
+- A variance far above the mean means failures come in bursts; far below, that they are spread evenly.
 
-#### [day4#counts-table] Poisson and binomial fit the counts; the normal curve does not
+#### [day4#counts-table] Which model matches the observed days?
 
-*Lab 4.2, step 3*
+*Three candidates*
 
 | failures in a day | observed | Poisson | binomial, 40 pumps | normal |
 | --- | --- | --- | --- | --- |
@@ -246,23 +254,23 @@ Multiplying 0.9 three times assumes the pumps fail independently. The next slide
 
 #### [day4#normal-noise] Measurement noise is normal: most errors small, a few large
 
-*Lab 4.2, step 4*
+*Sensor noise*
 
 | 2,000 errors of a pressure transmitter | within 1 standard deviation | within 2 |
 | --- | --- | --- |
 | observed | 69.1% | 95.2% |
 | normal curve | 68.3% | 95.4% |
-| uniform band | 57.7% | 100% |
+| uniform band: any error equally likely | 57.7% | 100% |
 
 - Standard deviation 0.12 bar, mean error -0.002: no offset.
 - The two shares, 68% and 95%, are worth knowing by heart.
 
 #### [day4#check-by-simulation] A model fits when the real data look like a typical simulated set
 
-*Lab 4.2, step 5*
+*Checking a model*
 
 - Simulate a year from Poisson(0.822): 365 draws.
-- One simulated year never equals the real one. Two simulated years differ too.
+- No simulated year equals the real one; two simulated years differ too.
 - So simulate 1,000 years and ask where the real one falls among them.
 
 - **Days with no failure.** In 95% of 1,000 simulated years: between **39.5%** and **49.3%**.
@@ -304,6 +312,8 @@ Check two pumps on one feed for independence, compute "at least one" by hand and
 - Estimate an expectation by simulation with its Monte Carlo error
 - Show that the error shrinks with the square root of the sample size
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#expectation] The expectation is a dot product: values times probabilities
 
 *The long-run average*
@@ -328,9 +338,9 @@ Check two pumps on one feed for independence, compute "at least one" by hand and
 - **3.8** standard deviation, hours: its square root
 
 - The standard deviation is in the units of the quantity; the variance in their square.
-- Two quantities at once have a **covariance**: Day 2's table of how channels move together.
+- Two quantities together have a **covariance**, as on Day 2.
 
-#### [day4#monthly-downtime] Expected monthly downtime is 124.8 hours; no month is obliged to deliver it
+#### [day4#monthly-downtime] Expected monthly downtime is 124.8 hours; no single month delivers it
 
 *From one repair to a month*
 
@@ -341,7 +351,7 @@ Check two pumps on one feed for independence, compute "at least one" by hand and
 
 - **Five simulated months.** 108, 94, 134, 100, 118 hours Lab 4.3, step 2, seed 103.
 
-- The hand calculation gives the average over many months and nothing about one month.
+- The hand calculation gives the average over many months, not one month.
 - One month's standard deviation is about 32 hours.
 
 #### [day4#monte-carlo] A Monte Carlo estimate is the mean of many simulated cases
@@ -358,13 +368,13 @@ months = [simulate_month(rng) for _ in range(n)]
 estimate = np.mean(months)
 ```
 
-- **Law of large numbers**: the mean of more and more simulated months settles on the expectation.
+- Law of large numbers: the mean of more and more simulated months settles on the expectation.
 - It works where no formula exists: any model you can simulate, you can average.
 - Here a formula exists, so the simulation can be checked against it.
 
 #### [day4#standard-error] Every estimate comes with a standard error: the spread divided by √N
 
-*Lab 4.3, steps 3 and 4*
+*Error bars*
 
 Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standard errors. Dashed: the analytic value.
 
@@ -376,7 +386,7 @@ Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standa
 
 #### [day4#sqrt-law] A hundred times the sample buys one more digit
 
-*Lab 4.3, step 5*
+*The square-root law*
 
 | months N | standard error | × √N |
 | --- | --- | --- |
@@ -393,7 +403,7 @@ Figure: Estimate of expected monthly downtime, hours, with bars of ±1.96 standa
 *Why the bar is ±1.96*
 
 - One month's downtime is lumpy and skewed.
-- The **mean** of 100 months, computed again and again, piles up in a normal curve: the **central limit theorem**.
+- The **mean** of 100 months, computed again and again, piles up in a normal curve: the central limit theorem.
 - So 95% of estimates land within 1.96 standard errors.
 
 - **The stretch checks it.** 500 estimates from 100 months each: spread 3.28, average reported standard error 3.15. The bar contained 124.8 in 93.8% of runs.
@@ -434,6 +444,8 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 - Compare sets of predicted probabilities by their cross-entropy
 - Sample from a distribution at two temperatures with a seed and compare the frequencies
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#both-ends] Probability is at both ends of a model: the loss going in, the draw coming out
 
 *Where probability sits in a model*
@@ -443,16 +455,18 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 3. **Training** the loss: how much probability did the truth get?
 
 1. **Scores** the same
-2. **Probabilities** softmax, with a temperature
+2. **Probabilities** softmax, with a temperature that sharpens or flattens them
 3. **Generating** draw one answer from the distribution
 
 #### [day4#likelihood] Likelihood asks how probable the model made what actually happened
 
 *Scoring a model that predicts probabilities*
 
-- A model says: bearing 70%, seal 15%, electrical 10%, other 5%. The fault was a bearing: the truth got **0.70**.
-- Over many cases, multiply those probabilities: the **likelihood** of the data under the model.
-- Take the logarithm so the product becomes a sum; flip the sign and average: a **loss**, cross-entropy.
+- A **classifier**, a model that names the fault type, says: bearing 70%, seal 15%, electrical 10%, other 5%. It was a bearing: the truth got **0.70**.
+- Over many cases, multiply those probabilities: the likelihood of the data under the model.
+- Take the logarithm so the product becomes a sum; flip the sign and average: a loss called cross-entropy.
+
+> **Recap.** The natural logarithm **ln** undoes ex; the logarithm of a product is the sum of the logarithms.
 
 #### [day4#cross-entropy] Cross-entropy is minus the logarithm of the probability given to the truth
 
@@ -471,7 +485,7 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 
 #### [day4#three-models] The model that is right more often can have the worse loss
 
-*Lab 4.4, step 3*
+*Three sets of predictions*
 
 | Predictions for eight failures | top choice right | cross-entropy |
 | --- | --- | --- |
@@ -482,7 +496,7 @@ Compute the expected repair time and the expected monthly downtime by hand, then
 - Hedged scores ln(4) = 1.386: the loss of knowing nothing about four types.
 - Confident is wrong three times at 1%, and three losses of 4.6 outweigh five near zero.
 
-#### [day4#softmax] Softmax makes any list of scores positive and makes it sum to one
+#### [day4#softmax] Softmax makes any list of scores positive and sum to one
 
 *From scores to probabilities*
 
@@ -503,7 +517,7 @@ def softmax(scores, T=1.0):
 
 #### [day4#temperature] Temperature divides the scores; then one token is drawn
 
-*Lab 4.4, steps 4 and 5*
+*Temperature and sampling*
 
 | After "The bearing on pump P22 is" | score | T = 0.5 | T = 1 | T = 1.5 | drawn in 1,000 at T = 1.5 |
 | --- | --- | --- | --- | --- | --- |
@@ -550,7 +564,7 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 - **3 · An alarm.** What its alarm means, by Bayes rule and by seeded simulation with its error.
 
 - Each result beside a hand check, within a stated tolerance. Starter: `capstone_starter.ipynb`.
-- Then a ten-minute oral check: you rework one step with new numbers, without an assistant.
+- Then a ten-minute oral: rework one step with new numbers, without an assistant.
 
 #### [day4#wrap-up] What to keep
 
@@ -567,4 +581,4 @@ Compute the cross-entropy of three predictions by hand, compute it for three set
 Finish the notebook on the second plant, push it to a public repository, and rework one step in front of the assessor.
 
 - Bring your hand sheets from the four days: the oral draws on the same steps.
-- After the course: the twelve-item follow-up problem set in `labs/followup`, checked automatically and reviewed by a tutor.
+- After the course: twelve follow-up problems in `labs/followup`, checked automatically and reviewed by a tutor.

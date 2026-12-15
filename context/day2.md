@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,24 +53,28 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Fit energy against flow with array code
 - Check that the residuals are orthogonal to every input column
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#best-line-question] How much energy does one more thousand cubic metres of water cost?
 
 *The plant manager's question*
 
 - 90 days of plant flow and energy: 90 points.
-- A line through them: energy ≈ w0 + w1 × flow.
+- A line through them is our **model**: energy ≈ w0 + w1 × flow.
 - The slope w1 is the answer the plant manager wants.
 - No line passes through 90 points. Which one is **best**?
 
-- **The data.** Flow between 5.5 and 14.5 thousand cubic metres a day; energy in megawatt hours a day. File `daily.csv`, synthetic.
+- **The data.** Flow 5.5 to 14.5 thousand m³ a day; energy in MWh a day. Synthetic.
+
+> **Recap.** In y = m x + c, m is the **slope**, rise over run, and c the **intercept**, where the line meets the vertical axis.
 
 #### [day2#residuals-squared] Least squares picks the line with the smallest sum of squared leftovers
 
 *What best means*
 
-- A **residual** is what the line leaves over on one day: r = E - (w0 + w1 q).
-- Square each residual, add them up, make the sum as small as it can be.
-- Squares punish a large miss more than two small ones, and make the answer a formula.
+- A residual is what the line leaves over on one day: r = E - (w0 + w1 q).
+- Square each residual, add them up, make the sum as small as possible.
+- Squares punish one large miss more than two small ones, and give a formula.
 
 | Day | flow q | energy E |
 | --- | --- | --- |
@@ -79,7 +83,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 | 3 | 10 | 50 |
 | 4 | 12 | 64 |
 
-#### [day2#normal-equations] The best line solves two equations made of five sums
+#### [day2#normal-equations] The best line solves two equations of five sums, the normal equations
 
 *The formula*
 
@@ -94,9 +98,11 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Slope.** w1 = **6.25**
 - **Intercept.** w0 = **-12**
 
-#### [day2#design-matrix] With a design matrix, the normal equations are one line
+> **Recap.** **Σ** means "add them all up".
 
-*The same thing in array code*
+#### [day2#design-matrix] In matrix form, the normal equations are one line
+
+*In code*
 
 ```python
 X = np.column_stack([np.ones(n), q])   # (n, 2)
@@ -108,8 +114,8 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
           [ 36  344 ]              [ 1718 ]
 ```
 
-- The column of ones carries the intercept. `X.T @ X` and `X.T @ y` hold your five sums.
-- More inputs are more columns. The line of code does not change.
+- X, the **design matrix**, has a column of ones for the intercept. `X.T @ X` and `X.T @ y` hold your five sums.
+- More inputs, more columns; the code stays one line.
 
 #### [day2#orthogonal-residuals] The residuals are at a right angle to every input column
 
@@ -123,13 +129,15 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
 | 12 | 64 | 63 | 1 | 12 |
 |  |  | sum | 0 | 0 |
 
-- Σr = 0: the residuals are orthogonal to the ones column.
+- Σr = 0: r dotted with the ones column is 0, so they are orthogonal.
 - Σ(q × r) = 0: and to the flow column.
-- In code: `X.T @ r` is the zero vector. Nothing the inputs could explain is left.
+- In code, `X.T @ r` is zero: nothing the inputs could explain is left.
+
+The fitted values are the projection of E: the closest point the columns reach.
 
 #### [day2#plant-fit] On 90 days: about 7 MWh for each extra thousand cubic metres
 
-*Lab 2.1, step 2*
+*The plant's line*
 
 - **6.95** slope, MWh per thousand cubic metres a day
 - **-19.0** intercept, MWh
@@ -138,11 +146,11 @@ X.T @ X = [  4   36 ]    X.T @ y = [  177 ]
 
 #### [day2#residuals-bend] Orthogonal is not patternless: the residuals bend
 
-*Lab 2.1, step 4*
+*What the line misses*
 
 Figure: Residual in MWh against flow in thousand cubic metres a day, 90 days.
 
-- Mean residual on the low, middle and high third of the flows: **+0.76, -1.59, +0.83**.
+- Mean residual on the low, middle and high thirds of flow: **+0.76, -1.59, +0.83**.
 - The line is the best line. The model is too simple.
 - With a squared-flow column the spread of the residuals falls from 2.15 to 1.21 MWh.
 
@@ -181,35 +189,37 @@ Fit a line through four points by hand, fit the plant's 90 days of energy agains
 - Measure a condition number and say what it predicts
 - Show that the prediction stays stable while the coefficients swing
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#two-meters] The plant has two flow meters, so why not use both?
 
 *A reasonable idea*
 
-- **0.99992** correlation between meter A and meter B
+- **0.99992** correlation of meters A and B; at 1, two readings move in exact step
 - **0.025** mean difference, on flows near 10
 
 - Day 1: an **exact** combination lowers the rank, and you remove the column.
 - Today: a **near** copy. The rank is full, the fit runs, no error appears.
 
-#### [day2#hand-swing] Two nearly equal equations pin down the sum and not the split
+#### [day2#hand-swing] What do two nearly equal equations pin down?
 
 *By hand*
 
 ```text
 w1 +      w2 = 2
-w1 + 1.01 w2 = 2.01     ->  (1, 1)
+w1 + 1.01 w2 = 2.01
 
 w1 +      w2 = 2
-w1 + 1.01 w2 = 2.02     ->  (0, 2)
+w1 + 1.01 w2 = 2.02
 ```
 
 - One number moved by half a percent.
 - The answer moved from (1, 1) to (0, 2).
 - In both, w1 + w2 = 2.
 
-#### [day2#coefficients-swing] Fitted on two halves of the data, the coefficients change sign
+#### [day2#coefficients-swing] The two meters' coefficients, fitted on each half of the data
 
-*Lab 2.2, step 2*
+*Two halves of the data*
 
 | Fit on | intercept | meter A | meter B | A + B |
 | --- | --- | --- | --- | --- |
@@ -217,7 +227,7 @@ w1 + 1.01 w2 = 2.02     ->  (0, 2)
 | days 46 to 90 | -21.13 | 10.35 | -3.17 | 7.18 |
 | change |  | +24.81 | -24.33 | +0.48 |
 
-> **What goes wrong.** "Meter B drives energy use and meter A reduces it" is a sentence written from noise.
+> **What goes wrong.** The coefficients change sign: "meter B drives energy use and meter A reduces it" is written from noise.
 
 #### [day2#prediction-stable] The prediction stays put while the coefficients swing
 
@@ -227,7 +237,7 @@ w1 + 1.01 w2 = 2.02     ->  (0, 2)
 - **50.64** MWh predicted at a flow of 10, second fit
 
 - If you only **predict**, near-copies among the inputs do little harm.
-- If you **explain**, by reading a coefficient as the effect of one input, they make the reading worthless.
+- If you **explain**, reading each coefficient as one input's effect, they make the reading worthless.
 
 #### [day2#condition-number] The condition number says how far a small change in the data can move the answer
 
@@ -263,7 +273,7 @@ np.isclose(0.1 + 0.2, 0.3)   # True
 *What to do about it*
 
 - **Drop one.** Keep meter A. The slope is near 7 again and means something.
-- **Combine them.** Fit on the average of the two meters. The stretch of lab 2.2 does it: 6.70 and 7.18.
+- **Combine them.** Fit on the average of the two meters: 6.70 and 7.18 on the two halves.
 - **Penalise size.** Make large coefficients cost something. Day 3, session 4.
 
 > **First look, then fit.** Check the correlation between inputs, or the condition number, before reading any coefficient.
@@ -304,14 +314,16 @@ Solve a nearly singular 2 by 2 system by hand, then fit energy on two flow meter
 - Reduce eight channels to two components with array code
 - Read a component plot: groups, and a point that fits none
 
-#### [day2#covariance] Covariance is the average product of two centred channels
+Course map: Day 2 of 4, session 3 of 4
+
+#### [day2#covariance] Covariance is the average product of two channels, each minus its mean
 
 *Do two channels move together?*
 
-- Centre both channels. Multiply them pump by pump. Add up, divide by n - 1.
+- Subtract each channel's mean. Multiply pump by pump. Add up, divide by n - 1.
 - **Positive**: when one is above its mean, so is the other.
 - **Negative**: one above, the other below.
-- A channel with itself: its **variance**.
+- A channel with itself: its variance.
 
 | Scaled channels, 40 pumps | covariance |
 | --- | --- |
@@ -331,7 +343,7 @@ C = Z.T @ Z / (len(Z) - 1)    # (8, 8)
 - Symmetric: (i, j) equals (j, i).
 - The diagonal holds the eight variances.
 
-> **You have seen this product.** `X.T @ X` in the review question, and in the normal equations.
+> **Seen twice today:** `X.T @ X` in the review question and the normal equations.
 
 #### [day2#directions-hand] Some directions come back from the covariance matrix unchanged, only stretched
 
@@ -345,7 +357,7 @@ C (1,  1) = 5.33 × (1,  1)
 C (1, -1) = 1.33 × (1, -1)
 ```
 
-- Such a direction is an **eigenvector**; its stretch factor is its **eigenvalue**.
+- Such a direction is an eigenvector; its stretch factor is its eigenvalue.
 - The eigenvalue is the variance of the points along that direction.
 - Along (1, 1): 5.33 of a total of 6.67, or **80%**.
 
@@ -363,7 +375,7 @@ C (1, -1) = 1.33 × (1, -1)
 
 #### [day2#explained-variance] Two directions carry 89% of the variation in eight channels
 
-*Lab 2.3, step 3*
+*Share of the variation*
 
 | Item | Value |
 | --- | --- |
@@ -374,9 +386,9 @@ C (1, -1) = 1.33 × (1, -1)
 
 Each share is an eigenvalue divided by the sum of all eight. Eight channels do not hold eight independent stories: power follows flow and pressure, current follows power.
 
-#### [day2#pca-plot] Forty pumps on two components: one group apart, one pump alone
+#### [day2#pca-plot] Forty pumps on the first two components
 
-*Lab 2.3, step 4*
+*Reading the plot*
 
 Figure: Component 1 across, component 2 up. Squares: high-pressure. Circles: intake. Triangles: transfer.
 
@@ -389,12 +401,12 @@ Figure: Component 1 across, component 2 up. Squares: high-pressure. Circles: int
 *Reading with care*
 
 - Intake and transfer pumps overlap in the plot.
-- They differ on **component 3**: flow against current. Their means there are -0.89 and +1.01.
+- They differ on **component 3**, flow against current: means -0.89 and +1.01.
 - The sign of a component is arbitrary: a mirrored plot says the same thing.
 
 - **The singular value decomposition, in brief.** Libraries compute components from the singular values of Z: each squared and divided by n - 1 is an eigenvalue.
 
-#### [day2#check-pca] What is the first component?
+#### [day2#check-pca] What does the first component describe?
 
 *Checkpoint*
 
@@ -430,11 +442,13 @@ Find the principal directions of four points by hand, then reduce the eight chan
 - Explain what an embedding is, without the model
 - Measure one way embeddings carry the habits of their training text
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#text-as-vector] An embedding turns a sentence into a row of numbers
 
 *From readings to sentences*
 
-- A language model reads a text and returns a vector: here 384 numbers.
+- A language model, a program trained on much text, turns a text into a vector: here 384 numbers, its **dimensions**.
 - Texts with a similar meaning point in a similar direction.
 - Thirty notes become a (30, 384) matrix: the pump table, with sentences for pumps.
 
@@ -457,7 +471,7 @@ order = np.argsort(-S[1])
 
 #### [day2#ranking-example] "membrane cleaning" finds the membrane note in both languages
 
-*Lab 2.4, step 3*
+*One query*
 
 | Score | Note | Language | Topic |
 | --- | --- | --- | --- |
@@ -470,7 +484,7 @@ order = np.argsort(-S[1])
 
 #### [day2#six-queries] A ranking is a list of candidates, not an answer
 
-*Lab 2.4, step 4*
+*Six queries*
 
 - **6 of 6** queries with the wanted topic in the top three
 - **5 of 6** queries with the wanted topic ranked first
@@ -479,16 +493,16 @@ order = np.argsort(-S[1])
 
 #### [day2#language-gap] The same sentence in two languages has a cosine of 0.68, not 1
 
-*Lab 2.4, step 5*
+*Measuring the gap*
 
-- **0.68** mean cosine of a note with its own translation, 15 pairs
+- **0.68** a note against its translation, mean of 15 pairs
 - **0.45 to 0.89** the weakest and the strongest pair
-- **0.31** mean cosine of two notes on different topics in one language
+- **0.31** two notes on different topics, same language
 
 - Meaning is in the vectors: 0.68 is far above 0.31.
-- So is the language, and the wording: a search will rank some notes lower for how they are written.
+- So are language and wording: some notes rank lower for how they are written.
 
-#### [day2#inherit] Embeddings carry the habits and the biases of the text they were trained on
+#### [day2#inherit] Embeddings carry the habits and biases of their training text
 
 *Responsible use*
 
@@ -501,11 +515,9 @@ order = np.argsort(-S[1])
 
 *Where this goes*
 
-- **Tokens as vectors.** Each piece of text is looked up as a row of a large matrix.
-- **Layers as matrices.** Each layer multiplies, adds and compares with dot products.
+- **Tokens as vectors.** Each token, a piece of text, is looked up as a row of a large matrix.
+- **Layers as matrices.** Each layer, one stage of the model, multiplies, adds and compares with dot products.
 - **Scores as dot products.** The score of each possible next token is one more dot product. Day 4 turns scores into probabilities.
-
-FN-105 opens the model; this course supplies the algebra, gradients and probability it runs on.
 
 #### [day2#check-embeddings] Why did the search miss it?
 
@@ -548,4 +560,4 @@ Rank three toy notes against a query by hand, then rank 30 short Arabic and Engl
 Today a formula gave the best line. Tomorrow you find the best curve the way a model does: by walking downhill.
 
 - Bring paper: tomorrow has the longest hand calculation of the course.
-- Recall from school: the slope of a straight line.
+- Day 3 starts from the slope of a straight line.
