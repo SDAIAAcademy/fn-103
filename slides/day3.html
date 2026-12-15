@@ -31,34 +31,34 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Yesterday's line: about 7 MWh per thousand cubic metres, everywhere.</li>
-      <li>The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.</li>
-      <li>The <b>derivative</b> E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.</li>
+      <li class="frag">The plant's curve, E(q) = 14 + 0.35 q², gets steeper as the flow rises.</li>
+      <li class="frag">The <dfn>derivative</dfn> E'(q) is the slope of the curve at the flow q: the slope of the line that just touches it there.</li>
     </ul>
-    <table class="t">
+    <table class="t frag">
       <tr><th class="num">flow q</th><th class="num">slope E'(q) = 0.7 q</th></tr>
       <tr><td class="num">6</td><td class="num">4.2</td></tr>
       <tr><td class="num">10</td><td class="num">7.0</td></tr>
       <tr><td class="num">14</td><td class="num">9.8</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The slope of yesterday's line, 6.95, is close to the curve's slope in the middle of the data, 7.0 at q = 10: the line was an average of the slopes. For the plant manager: an extra thousand cubic metres costs 4.2 MWh on a quiet day and 9.8 on a busy one. Units of thousand cubic metres a day and MWh a day.</p></aside>
+  <aside class="notes"><p>Press 1: the curve. Press 2: the name for its slope at a point. Press 3: the slope at three flows. The slope of yesterday's line, 6.95, is close to the curve's slope in the middle of the data, 7.0 at q = 10: the line was an average of the slopes. For the plant manager: an extra thousand cubic metres costs 4.2 MWh on a quiet day and 9.8 on a busy one. Units of thousand cubic metres a day and MWh a day.</p></aside>
 </section>
 
 <section class="slide" id="three-rules" data-lo="LO3" data-label="Three rules">
   <div class="kicker">All the calculus this course needs</div>
   <h2>Three rules differentiate every model of this week</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Powers</h4><p class="small mb0">The derivative of q² is 2q. Of q it is 1. Of a constant, 0.</p></div>
-    <div class="card c-cyan"><h4>Sums and factors</h4><p class="small mb0">Differentiate term by term; a constant factor stays. So 2 + 1.5 q² gives 3q.</p></div>
-    <div class="card c-coral"><h4>Chains</h4><p class="small mb0">A function of a function: multiply the slopes. Session 2.</p></div>
+    <div class="card c-teal frag"><h4>Powers</h4><p class="small mb0">The derivative of q² is 2q. Of q it is 1. Of a constant, 0.</p></div>
+    <div class="card c-cyan frag"><h4>Sums and factors</h4><p class="small mb0">Differentiate term by term; a constant factor stays. So 2 + 1.5 q² gives 3q.</p></div>
+    <div class="card c-coral frag"><h4>Chains</h4><p class="small mb0">A function of a function: multiply the slopes. Session 2.</p></div>
   </div>
-  <div class="callout tip mt"><b>By hand in lab 3.1.</b> E(q) = 2 + 1.5 q², so E'(q) = 3q and E'(3) = 9.</div>
-  <aside class="notes"><p>Do not prove the power rule. If someone asks why, compute ((q + h)² - q²) / h = 2q + h on the board and let h go to zero: that is also the forward difference of the next slide.</p></aside>
+  <div class="callout tip mt frag"><b>By hand in lab 3.1.</b> E(q) = 2 + 1.5 q², so E'(q) = 3q and E'(3) = 9.</div>
+  <aside class="notes"><p>Presses 1 to 3: one rule each. Press 4: the lab's hand case; ask for E'(3) before it. Do not prove the power rule. If someone asks why, compute ((q + h)² - q²) / h = 2q + h on the board and let h go to zero: that is also the forward difference of the next slide.</p></aside>
 </section>
 
 <section class="slide" id="finite-difference" data-lo="LO3" data-label="Finite differences">
   <div class="kicker">How a computer measures a slope</div>
-  <h2>A finite difference estimates the slope from two nearby points</h2>
+  <h2>A <dfn>finite difference</dfn> estimates the slope from two nearby points</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">def forward(f, q, h):
     return (f(q + h) - f(q)) / h
@@ -68,19 +68,19 @@ def central(f, q, h):
     <table class="t">
       <tr><th>E(q) = 2 + 1.5 q² at q = 3</th><th class="num">estimate</th><th class="num">error</th></tr>
       <tr><td>forward, h = 1</td><td class="num">10.5</td><td class="num">1.5</td></tr>
-      <tr><td>forward, h = 0.1</td><td class="num">9.15</td><td class="num">0.15</td></tr>
-      <tr><td>exact</td><td class="num">9</td><td class="num">0</td></tr>
+      <tr class="frag"><td>forward, h = 0.1</td><td class="num">9.15</td><td class="num">0.15</td></tr>
+      <tr class="frag"><td>exact</td><td class="num">9</td><td class="num">0</td></tr>
     </table>
   </div>
-  <p class="small mt">Ten times smaller step, ten times smaller error. It needs no formula for the derivative: only the function.</p>
-  <aside class="notes"><p>The hand answers of lab 3.1, step 1: hide during that step. The obvious next question, "so make h as small as you can?", is the next slide.</p></aside>
+  <p class="small mt frag">Ten times smaller step, ten times smaller error. No formula for the derivative is needed: only the function.</p>
+  <aside class="notes"><p>The hand answers of lab 3.1, step 1: hide during that step. Press 1: a smaller step. Press 2: the exact value. Press 3: the pattern. Ask "so make h as small as you can?" and let the room answer before the next slide.</p></aside>
 </section>
 
 <section class="slide" id="two-errors" data-lo="LO3" data-label="Two errors">
-  <div class="kicker">Lab 3.1, steps 3 and 4</div>
-  <h2>The step can be too large and too small</h2>
+  <div class="kicker">Choosing the step</div>
+  <h2>How small should the step be?</h2>
   <div class="cols cols-32">
-    <div class="figure">
+    <div class="figure frag">
 <!--FIG:fd_error-->
 <svg viewBox="0 0 720 400" role="img" aria-label="Error of forward and central finite differences against the step size, on logarithmic axes: each falls, reaches a minimum and rises again">
 <rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
@@ -138,35 +138,35 @@ def central(f, q, h):
 <text x="576.9" y="324.9" text-anchor="start" font-size="15" fill="var(--teal)">central</text>
 </svg>
 <!--/FIG:fd_error-->
-      <div class="caption">Error of the estimate of E'(10) against the step h. Both axes are logarithmic.</div>
+      <div class="caption">Error of the estimate of E'(10) against the step h. Both axes are logarithmic: equal distances are equal ratios.</div>
     </div>
     <ul class="bullets">
-      <li><b>Too large</b>: the curve bends inside the step. Truncation error, shrinks with h.</li>
-      <li><b>Too small</b>: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise divided by a tiny h.</li>
-      <li>Forward: best near h = 1e-8, error 6e-7.</li>
+      <li class="frag"><b>Too large</b>: the curve bends inside the step, a <b>truncation error</b> that shrinks with h.</li>
+      <li class="frag"><b>Too small</b>: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise over a tiny h.</li>
+      <li class="frag">Forward: best near h = 1e-8, error 6e-7.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The forward errors of the lab at h = 1e-1, 1e-3, 1e-5, 1e-8, 1e-11 are 3.5e-2, 3.5e-4, 3.5e-6, 5.8e-7, 4.4e-4. The figure has more steps than the lab's five so the V shows. The central difference on this parabola is exact up to rounding, which is why its line only rises: on a cubic it shows a V too, with errors 0.010 against 0.610 for the forward one at h = 0.1. This is Day 2's floating-point slide at work.</p></aside>
+  <aside class="notes"><p>Lab 3.1, steps 3 and 4. Take the room's answers first. Press 1: the error against the step, a V. Press 2: the right side of the V. Press 3: the left side. Press 4: where the forward difference is best. The forward errors of the lab at h = 1e-1, 1e-3, 1e-5, 1e-8, 1e-11 are 3.5e-2, 3.5e-4, 3.5e-6, 5.8e-7, 4.4e-4. The figure has more steps than the lab's five so the V shows. The central difference on this parabola is exact up to rounding, which is why its line only rises: on a cubic it shows a V too, with errors 0.010 against 0.610 for the forward one at h = 0.1. This is Day 2's floating-point slide at work.</p></aside>
 </section>
 
 <section class="slide" id="partial-derivative" data-lo="LO3" data-label="Partial derivatives">
   <div class="kicker">More than one input</div>
-  <h2>A partial derivative moves one input and holds the others still</h2>
+  <h2>A <dfn>partial derivative</dfn> moves one input and holds the others still</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The <b>loss</b> of the model is the mean squared residual over the 90 days: L(a, b).</li>
-      <li>It has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.</li>
-      <li>Stacked into a vector they are the <b>gradient</b>. It points in the direction in which the loss rises fastest.</li>
+      <li>The model's <dfn data-term="parameter">parameters</dfn> a and b set its curve. Its <dfn>loss</dfn> L(a, b) is the mean squared residual over the 90 days.</li>
+      <li class="frag">L has two inputs, so two slopes: ∂L/∂a and ∂L/∂b.</li>
+      <li class="frag">Stacked into a vector they are the <dfn>gradient</dfn>. It points where the loss rises fastest.</li>
     </ul>
-    <table class="t">
+    <table class="t frag">
       <tr><th>At a = 10, b = 0.30</th><th class="num">value</th></tr>
       <tr><td>loss</td><td class="num">89.26</td></tr>
       <tr><td>∂L/∂a</td><td class="num">-18.22</td></tr>
       <tr><td>∂L/∂b</td><td class="num">-2,083</td></tr>
     </table>
   </div>
-  <div class="callout note mt"><b>Read the signs.</b> Both are negative: raising a or b lowers the loss from here.</div>
-  <aside class="notes"><p>Lab 3.1, step 5, by central differences and by formula. The two numbers differ by a factor of a hundred because b is multiplied by q squared, near 100, before it reaches the loss. That imbalance returns in session 3 as the reason to scale the input.</p></aside>
+  <div class="callout note mt frag"><b>Read the signs.</b> Both are negative: raising a or b lowers the loss from here.</div>
+  <aside class="notes"><p>Press 1: two slopes. Press 2: together, the gradient. Press 3: the values at one point. Ask what the signs mean before press 4. Lab 3.1, step 5, by central differences and by formula. The two numbers differ by a factor of a hundred because b is multiplied by q squared, near 100, before it reaches the loss. That imbalance returns in session 3 as the reason to scale the input.</p></aside>
 </section>
 
 <section class="slide" id="what-is-varied" data-lo="LO3" data-label="What is varied">
@@ -174,10 +174,10 @@ def central(f, q, h):
   <h2>To fit a model, differentiate the loss with respect to the parameters</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>The engineer's derivative</h4><p class="small mb0">E'(q): how energy changes with <b>flow</b>. The parameters a and b are fixed; the flow moves.</p></div>
-    <div class="card c-coral"><h4>The learner's derivative</h4><p class="small mb0">∂L/∂a, ∂L/∂b: how the <b>error</b> changes with the parameters. The data are fixed; a and b move.</p></div>
+    <div class="card c-coral frag"><h4>The learner's derivative</h4><p class="small mb0">∂L/∂a, ∂L/∂b: how the <b>error</b> changes with the parameters. The data are fixed; a and b move.</p></div>
   </div>
-  <p class="small mt">Same rules, different question. From here to the end of the day, the data stay still and the parameters move.</p>
-  <aside class="notes"><p>This switch confuses beginners more than any formula does. Say it twice. In training, the data are constants and the parameters are the variables.</p></aside>
+  <p class="small mt frag">Same rules, different question. From here to the end of the day, the data stay still and the parameters move.</p>
+  <aside class="notes"><p>Press 1: the other kind of derivative. Press 2: the rule for the rest of the day. This switch confuses beginners more than any formula does. Say it twice. In training, the data are constants and the parameters are the variables.</p></aside>
 </section>
 
 <section class="slide" id="check-step-size" data-lo="LO3">
@@ -205,23 +205,23 @@ def central(f, q, h):
 
 <section class="slide" id="computation-as-graph" data-lo="LO3" data-label="A graph">
   <div class="kicker">One day of the model, step by step</div>
-  <h2>A loss is a chain of small steps, drawn as a graph</h2>
+  <h2>A loss is a chain of small steps, drawn as a <dfn>computational graph</dfn></h2>
   <div class="flow">
     <div class="step c-teal"><b>u = q²</b>square the flow</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>v = b × u</b>the part that grows</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>p = a + v</b>predicted energy</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>r = p - E</b>the residual</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>L = r²</b>the loss</div>
+    <div class="arrow frag" data-frag="vp">→</div>
+    <div class="step c-cyan frag" data-frag="vp"><b>v = b × u</b>the part that grows</div>
+    <div class="arrow frag" data-frag="vp">→</div>
+    <div class="step c-purple frag" data-frag="vp"><b>p = a + v</b>predicted energy</div>
+    <div class="arrow frag" data-frag="rl">→</div>
+    <div class="step c-amber frag" data-frag="rl"><b>r = p - E</b>the residual</div>
+    <div class="arrow frag" data-frag="rl">→</div>
+    <div class="step c-coral frag" data-frag="rl"><b>L = r²</b>the loss</div>
   </div>
   <ul class="bullets mt">
-    <li>The <b>leaves</b> are what goes in: the data q and E, the parameters a and b.</li>
-    <li>Every box is one operation you can differentiate with the three rules.</li>
+    <li class="frag">The <b>leaves</b> are what goes in: the data q and E, the parameters a and b.</li>
+    <li class="frag">Every box is one operation you can differentiate with the three rules.</li>
   </ul>
-  <aside class="notes"><p>Draw it on the board with the leaves a and b entering from above at their boxes: the participants draw the same graph in lab 3.2, and that drawing is the evidence of the third outcome. Nothing here is new mathematics; it is the model written one operation per line.</p></aside>
+  <aside class="notes"><p>Press 1: the prediction. Press 2: the residual and the loss. Press 3: the leaves. Press 4: every box is easy. Draw it on the board with the leaves a and b entering from above at their boxes: the participants draw the same graph in lab 3.2, and that drawing is the evidence of the third outcome. Nothing here is new mathematics; it is the model written one operation per line.</p></aside>
 </section>
 
 <section class="slide" id="forward-pass" data-lo="LO3" data-label="Forward">
@@ -229,17 +229,18 @@ def central(f, q, h):
   <h2>The forward pass computes each box from the ones before it</h2>
   <div class="flow">
     <div class="step c-teal"><b>u = 9</b>3²</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>v = 13.5</b>1.5 × 9</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>p = 15.5</b>2 + 13.5</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>r = -4.5</b>15.5 - 20</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>L = 20.25</b>(-4.5)²</div>
+    <div class="arrow frag" data-frag="v">→</div>
+    <div class="step c-cyan frag" data-frag="v"><b>v = 13.5</b>1.5 × 9</div>
+    <div class="arrow frag" data-frag="p">→</div>
+    <div class="step c-purple frag" data-frag="p"><b>p = 15.5</b>2 + 13.5</div>
+    <div class="arrow frag" data-frag="r">→</div>
+    <div class="step c-amber frag" data-frag="r"><b>r = -4.5</b>15.5 - 20</div>
+    <div class="arrow frag" data-frag="l">→</div>
+    <div class="step c-coral frag" data-frag="l"><b>L = 20.25</b>(-4.5)²</div>
   </div>
-  <p class="small mt">One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5. The model predicts 15.5 where 20 was measured.</p>
-  <aside class="notes"><p>These are hand answers of lab 3.2, step 1: hide this slide and the next during that step. Keep every intermediate value: the backward pass needs them.</p></aside>
+  <p class="small mt">One day: flow q = 3, measured energy E = 20, parameters a = 2 and b = 1.5.</p>
+  <p class="small frag" data-frag="l">The model predicts 15.5 where 20 was measured.</p>
+  <aside class="notes"><p>These are hand answers of lab 3.2, step 1: hide this slide and the next during that step. The inputs show first; ask for each box before its press, four presses. Keep every intermediate value: the backward pass needs them.</p></aside>
 </section>
 
 <section class="slide" id="chain-rule" data-lo="LO3" data-label="The chain rule">
@@ -248,10 +249,10 @@ def central(f, q, h):
   <div class="cols cols-2">
     <ul class="bullets">
       <li>If r changes 1 for each unit of p, and L changes 2r for each unit of r, then L changes 2r × 1 for each unit of p.</li>
-      <li>Each box knows only its <b>local slope</b>: how its output moves with each input.</li>
-      <li>The slope of the loss for anything is the product of the local slopes on the path to it.</li>
+      <li class="frag" data-frag="loc">Each box knows only its <b>local slope</b>: how its output moves with each input.</li>
+      <li class="frag">The <dfn>chain rule</dfn>: the slope of the loss for anything is the product of the local slopes on the path to it.</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="loc">
       <tr><th>Box</th><th>Local slopes</th></tr>
       <tr><td>L = r²</td><td>dL/dr = 2r</td></tr>
       <tr><td>r = p - E</td><td>dr/dp = 1</td></tr>
@@ -259,32 +260,32 @@ def central(f, q, h):
       <tr><td>v = b × u</td><td>dv/db = u, dv/du = b</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Gears make a good picture: if one gear turns twice for each turn of the next, and that one three times for the next, the first turns six times for the last. The table is given in the lab; the work is applying it.</p></aside>
+  <aside class="notes"><p>Press 1: local slopes, with the table of them. Press 2: the rule, by name. Gears make a good picture: if one gear turns twice for each turn of the next, and that one three times for the next, the first turns six times for the last. The table is given in the lab; the work is applying it.</p></aside>
 </section>
 
 <section class="slide" id="backward-pass" data-lo="LO3" data-label="Backward">
   <div class="kicker">Backward</div>
-  <h2>The backward pass starts at the loss and multiplies its way to the leaves</h2>
+  <h2>The <dfn>backward pass</dfn> starts at the loss and multiplies its way to the leaves</h2>
   <div class="flow">
     <div class="step c-coral"><b>dL/dL = 1</b>start</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>dL/dr = -9</b>1 × 2r</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>dL/dp = -9</b>-9 × 1</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>dL/dv = -9</b>-9 × 1</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>dL/db = -81</b>-9 × u</div>
+    <div class="arrow frag" data-frag="rp">→</div>
+    <div class="step c-amber frag" data-frag="rp"><b>dL/dr = -9</b>1 × 2r</div>
+    <div class="arrow frag" data-frag="rp">→</div>
+    <div class="step c-purple frag" data-frag="rp"><b>dL/dp = -9</b>-9 × 1</div>
+    <div class="arrow frag" data-frag="vb">→</div>
+    <div class="step c-cyan frag" data-frag="vb"><b>dL/dv = -9</b>-9 × 1</div>
+    <div class="arrow frag" data-frag="vb">→</div>
+    <div class="step c-teal frag" data-frag="vb"><b>dL/db = -81</b>-9 × u</div>
   </div>
   <ul class="bullets mt">
-    <li>At the box p = a + v the value -9 also goes to the leaf a: <b>dL/da = -9</b>.</li>
-    <li>b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.</li>
+    <li class="frag">At the box p = a + v the value -9 also goes to the leaf a: <b>dL/da = -9</b>.</li>
+    <li class="frag">b is nine times as loud as a, because it is multiplied by u = 9 on its way to the loss.</li>
   </ul>
-  <aside class="notes"><p>Walk it on the board's graph, writing each value next to its arrow. Both gradients are negative: the model predicts too little, so raising either parameter helps. The finite-difference check of the lab gives -9.0000 and -81.0000.</p></aside>
+  <aside class="notes"><p>Press 1: through r and p. Press 2: through v to b. Press 3: the branch to a. Press 4: why b is louder. Walk it on the board's graph, writing each value next to its arrow. Both gradients are negative: the model predicts too little, so raising either parameter helps. The finite-difference check of the lab gives -9.0000 and -81.0000.</p></aside>
 </section>
 
 <section class="slide" id="tape" data-lo="LO3" data-label="A tape">
-  <div class="kicker">Lab 3.2, step 3</div>
+  <div class="kicker">Gradients in code</div>
   <h2>The bookkeeping is mechanical, so a program does it</h2>
   <div class="cols cols-2">
     <pre class="code s"><code class="language-python">def __mul__(self, other):
@@ -297,17 +298,17 @@ def backward(self):
         for parent, slope in node.inputs:
             parent.grad += node.grad * slope</code></pre>
     <ul class="bullets">
-      <li>Each value remembers its inputs and the local slope to each.</li>
-      <li><code>backward</code> walks from the loss to the leaves and multiplies: your arrows.</li>
-      <li>About 30 lines. You write the rule for × and for the square.</li>
+      <li class="frag">Each value remembers its inputs and the local slope to each.</li>
+      <li class="frag"><code>backward</code> walks from the loss to the leaves and multiplies: your arrows.</li>
+      <li class="frag">About 30 lines. You write the rule for × and for the square.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The += matters: a value used in two places collects a contribution from each path, which the stretch shows with two days. The tape returns L = 20.25, dL/da = -9, dL/db = -81 and, without being asked, dL/dq = -81.</p></aside>
+  <aside class="notes"><p>Lab 3.2, step 3. One press per line. The += matters: a value used in two places collects a contribution from each path, which the stretch shows with two days. The tape returns L = 20.25, dL/da = -9, dL/db = -81 and, without being asked, dL/dq = -81.</p></aside>
 </section>
 
 <section class="slide" id="autodiff" data-lo="LO3" data-label="Automatic differentiation">
   <div class="kicker">The chain rule in code</div>
-  <h2>Automatic differentiation gives every gradient in one backward walk</h2>
+  <h2><dfn>Automatic differentiation</dfn> gives every gradient in one backward walk</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">import jax, jax.numpy as jnp
 
@@ -319,13 +320,13 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
     <table class="t">
       <tr><th>Route</th><th class="num">dL/da</th><th class="num">dL/db</th></tr>
       <tr><td>by hand</td><td class="num">-9</td><td class="num">-81</td></tr>
-      <tr><td>finite differences</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
-      <tr><td>your tape</td><td class="num">-9.0</td><td class="num">-81.0</td></tr>
-      <tr><td>a library</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
+      <tr class="frag"><td>finite differences</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
+      <tr class="frag" data-frag="lib"><td>your tape</td><td class="num">-9.0</td><td class="num">-81.0</td></tr>
+      <tr class="frag" data-frag="lib"><td>a library</td><td class="num">-9.0000</td><td class="num">-81.0000</td></tr>
     </table>
   </div>
-  <div class="callout tip mt"><b>Why it matters.</b> Finite differences cost two loss evaluations per parameter. One backward walk serves a million parameters. Training neural networks rests on it, under the name backpropagation.</div>
-  <aside class="notes"><p>JAX is one such library, PyTorch another; they are interchangeable for this purpose. Library floats are 32-bit by default: about seven digits, so compare with a tolerance. Sources: the JAX guide to automatic differentiation, on the course page.</p></aside>
+  <div class="callout tip mt frag"><b>Why it matters.</b> Finite differences cost two loss evaluations per parameter; one backward walk serves a million. Training a <b>neural network</b>, a model of many layers, rests on it, as <dfn>backpropagation</dfn>.</div>
+  <aside class="notes"><p>Press 1: finite differences agree with the hand values. Press 2: the tape and a library agree too. Press 3: why it matters. JAX is one such library, PyTorch another; they are interchangeable for this purpose. Library floats are 32-bit by default: about seven digits, so compare with a tolerance. Sources: the JAX guide to automatic differentiation, on the course page.</p></aside>
 </section>
 
 <section class="slide" id="check-chain" data-lo="LO3">
@@ -357,14 +358,14 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Picture the loss as a landscape over the parameters. You stand somewhere on it, in fog.</li>
-      <li>The gradient tells you which way is up, where you stand.</li>
-      <li>Take a small step the opposite way. Measure the gradient again. Repeat.</li>
+      <li class="frag">The gradient tells you which way is up, where you stand.</li>
+      <li class="frag" data-frag="step">Take a small step the opposite way. Measure the gradient again. Repeat.</li>
     </ul>
-    <pre class="code l"><code class="language-python">for _ in range(steps):
+    <pre class="code l frag" data-frag="step"><code class="language-python">for _ in range(steps):
     w = w - rate * gradient(w)</code></pre>
   </div>
-  <div class="callout tip mt"><b>That is the whole algorithm.</b> The number <code>rate</code> is the step size, called the learning rate.</div>
-  <aside class="notes"><p>Two lines of code. Everything else in training a model is about making those two lines work: where to start, how big a step, when to stop.</p></aside>
+  <div class="callout tip mt frag"><b>That is the whole algorithm,</b> <dfn>gradient descent</dfn>. The step size <code>rate</code> is the <dfn>learning rate</dfn>.</div>
+  <aside class="notes"><p>Press 1: what the gradient tells you. Press 2: the step, in words and in code. Press 3: the names. Two lines of code. Everything else in training a model is about making those two lines work: where to start, how big a step, when to stop.</p></aside>
 </section>
 
 <section class="slide" id="one-parameter" data-lo="LO4" data-label="By hand">
@@ -372,12 +373,12 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
   <h2>On L(w) = (w - 3)², each step multiplies the distance to 3 by 1 - 2 × rate</h2>
   <table class="t">
     <tr><th>Step size</th><th class="num">start</th><th class="num">after 1 step</th><th class="num">after 2 steps</th><th>factor</th></tr>
-    <tr><td>0.1</td><td class="num">0</td><td class="num">0.6</td><td class="num">1.08</td><td>0.8: steady</td></tr>
-    <tr><td>0.5</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td>0: there in one step</td></tr>
-    <tr><td>1.1</td><td class="num">0</td><td class="num">6.6</td><td class="num">-1.32</td><td>-1.2: overshoots, farther each time</td></tr>
+    <tr class="frag"><td>0.1</td><td class="num">0</td><td class="num">0.6</td><td class="num">1.08</td><td>0.8: steady</td></tr>
+    <tr class="frag"><td>0.5</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td>0: there in one step</td></tr>
+    <tr class="frag"><td>1.1</td><td class="num">0</td><td class="num">6.6</td><td class="num">-1.32</td><td>-1.2: overshoots, farther each time</td></tr>
   </table>
   <p class="small mt">The update is w ← w - rate × 2 (w - 3). The lowest point is w = 3.</p>
-  <aside class="notes"><p>Hand answers of lab 3.3, step 1: hide during that step. With rate 1.1 the distance to 3 goes 3, 3.6, 4.32: it grows by a fifth each step and changes side. Above rate 1 this loss diverges; the limit depends on how curved the loss is, which nobody knows in advance for a real model.</p></aside>
+  <aside class="notes"><p>Hand answers of lab 3.3, step 1: hide during that step. One press per step size; ask for the two steps before each. With rate 1.1 the distance to 3 goes 3, 3.6, 4.32: it grows by a fifth each step and changes side. Above rate 1 this loss diverges; the limit depends on how curved the loss is, which nobody knows in advance for a real model.</p></aside>
 </section>
 
 <section class="slide" id="scale-the-input" data-lo="LO4" data-label="Scale the input">
@@ -386,21 +387,21 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Raw q² runs from 30 to 210. The loss is then a hundred times steeper along b than along a.</li>
-      <li>A rate small enough for the steep side crawls along the flat one.</li>
-      <li>Scaled to mean 0 and spread 1, both directions are equally steep.</li>
+      <li class="frag">A rate small enough for the steep side crawls along the flat one.</li>
+      <li class="frag">Scaled to mean 0 and spread 1, both directions are equally steep.</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag">
       <tr><th>Input</th><th class="num">rate</th><th class="num">steps</th><th class="num">loss</th></tr>
       <tr><td>raw q²</td><td class="num">0.3</td><td class="num">5</td><td class="num">1.7e42</td></tr>
       <tr><td>raw q²</td><td class="num">0.00005</td><td class="num">200,000</td><td class="num">1.556</td></tr>
       <tr class="hl"><td>scaled</td><td class="num">0.3</td><td class="num">10</td><td class="num">1.468</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The stretch of lab 3.3. With raw inputs, 200,000 steps still have not reached the floor of 1.468. This is Day 1's scaling matrix and Day 2's condition number in a third costume: badly scaled inputs make every method struggle.</p></aside>
+  <aside class="notes"><p>Press 1: what a narrow valley does to the rate. Press 2: the cure. Press 3: three runs. The stretch of lab 3.3. With raw inputs, 200,000 steps still have not reached the floor of 1.468. This is Day 1's scaling matrix and Day 2's condition number in a third costume: badly scaled inputs make every method struggle.</p></aside>
 </section>
 
 <section class="slide" id="three-curves" data-lo="LO4" data-label="Three loss curves">
-  <div class="kicker">Lab 3.3, step 4</div>
+  <div class="kicker">Loss curves</div>
   <h2>Three learning rates draw three shapes of loss curve</h2>
   <div class="cols cols-32">
     <div class="figure">
@@ -433,42 +434,42 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
 <text x="128.0" y="44.7" text-anchor="start" font-size="17" fill="var(--coral)">1.05</text>
 </svg>
 <!--/FIG:loss_curves-->
-      <div class="caption">Loss against step, 60 steps, logarithmic vertical axis. Energy curve of the plant, 90 days.</div>
+      <div class="caption">Loss against step, 60 steps; on the logarithmic vertical axis each mark is ten times the one below. Energy curve of the plant, 90 days.</div>
     </div>
-    <table class="t small">
+    <table class="t small frag">
       <tr><th class="num">rate</th><th class="num">step 0</th><th class="num">step 10</th><th class="num">step 59</th></tr>
       <tr><td class="num">0.005</td><td class="num">2,760</td><td class="num">2,258</td><td class="num">844</td></tr>
       <tr><td class="num">0.3</td><td class="num">2,760</td><td class="num">1.468</td><td class="num">1.468</td></tr>
       <tr><td class="num">1.05</td><td class="num">2,760</td><td class="num">18,560</td><td class="num">211 million</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Solution run of lab 3.3. This slide is the fourth outcome: participants produce these curves and a reading of each. Do not read them out yet; the next slide does, after the room has tried.</p></aside>
+  <aside class="notes"><p>Lab 3.3, step 4. Press 1: the numbers behind the curves. Solution run of lab 3.3. This slide is the fourth outcome: participants produce these curves and a reading of each. Do not read them out yet; the next slide does, after the room has tried.</p></aside>
 </section>
 
 <section class="slide" id="reading-curves" data-lo="LO4" data-label="Reading a loss curve">
   <div class="kicker">Three shapes to recognise</div>
   <h2>The loss curve tells you what is wrong with the step size</h2>
   <div class="cols cols-3">
-    <div class="card c-cyan"><h4>Still sloping down</h4><p class="small mb0">Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.</p></div>
-    <div class="card c-teal"><h4>Falls, then flat</h4><p class="small mb0">Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.</p></div>
-    <div class="card c-coral"><h4>Rising</h4><p class="small mb0">Rate 1.05: every step overshoots and lands higher. Too large: lower it first.</p></div>
+    <div class="card c-cyan frag"><h4>Still sloping down</h4><p class="small mb0">Rate 0.005: the loss falls and has not flattened when the steps run out. Too small, or too few steps.</p></div>
+    <div class="card c-teal frag"><h4>Falls, then flat</h4><p class="small mb0">Rate 0.3: at the floor within ten steps. Good. The floor, 1.468, is the noise.</p></div>
+    <div class="card c-coral frag"><h4>Rising</h4><p class="small mb0">Rate 1.05: every step overshoots and lands higher. Too large: lower it first.</p></div>
   </div>
-  <div class="callout warn mt"><b>The floor is not zero.</b> A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.</div>
-  <aside class="notes"><p>Plot the loss, always, before looking at anything else about a training run. A fourth shape exists, a noisy plateau, and belongs to later courses where the gradient comes from a sample of the data.</p></aside>
+  <div class="callout warn mt frag"><b>The floor is not zero.</b> A loss of 1.468 is a typical miss of 1.21 MWh a day: what no curve of this form can explain.</div>
+  <aside class="notes"><p>Ask the room to read each curve before its press. Press 4: why the floor is not zero. Plot the loss, always, before looking at anything else about a training run. A fourth shape exists, a noisy plateau, and belongs to later courses where the gradient comes from a sample of the data.</p></aside>
 </section>
 
 <section class="slide" id="same-answer" data-lo="LO4" data-label="Same answer">
-  <div class="kicker">Lab 3.3, step 5</div>
+  <div class="kicker">Descent against the formula</div>
   <h2>Descent arrives where the normal equations said it would</h2>
   <div class="cols cols-2">
     <div class="stat"><div class="big">13.77 + 0.3513 q²</div><div class="lbl">fitted by gradient descent at rate 0.3, in the plant's units</div></div>
-    <div class="stat"><div class="big">14 + 0.35 q²</div><div class="lbl">what the synthetic data were made with</div></div>
+    <div class="stat frag"><div class="big">14 + 0.35 q²</div><div class="lbl">what the synthetic data were made with</div></div>
   </div>
   <ul class="bullets mt">
-    <li>This model is linear in a and b, so Day 2's formula gives the same answer in one step.</li>
-    <li>Descent is for the models with no formula: it needs only a loss and its gradient.</li>
+    <li class="frag">This model is linear in a and b, so Day 2's formula gives the same answer in one step.</li>
+    <li class="frag">Descent is for the models with no formula: it needs only a loss and its gradient.</li>
   </ul>
-  <aside class="notes"><p>Gradient descent and least squares agree to six decimals in the lab. Being able to check descent against an exact answer is a luxury of small models; use it.</p></aside>
+  <aside class="notes"><p>Lab 3.3, step 5. Press 1: what the data were made with. Press 2: the formula gives the same. Press 3: what descent is for. Gradient descent and least squares agree to six decimals in the lab. Being able to check descent against an exact answer is a luxury of small models; use it.</p></aside>
 </section>
 
 <section class="slide" id="check-loss-curve" data-lo="LO4">
@@ -496,18 +497,18 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
 
 <section class="slide" id="penalty-idea" data-lo="LO4" data-label="A penalty">
   <div class="kicker">Changing what "best" means</div>
-  <h2>A penalty makes large coefficients cost something</h2>
+  <h2>A <dfn>penalty</dfn> makes large coefficients cost something</h2>
   <div class="cols cols-2">
     <pre class="code l"><code class="language-text">J(w) = fit error + λ × size of w
 
 J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
     <ul class="bullets">
-      <li>The loss now has two parts that pull against each other.</li>
-      <li>λ (lambda) sets the exchange rate: how much fit you give up for smaller coefficients.</li>
-      <li>λ = 0 is plain least squares.</li>
+      <li class="frag">The loss now has two parts that pull against each other.</li>
+      <li class="frag">λ (lambda) sets the exchange rate: how much fit you give up for smaller coefficients.</li>
+      <li class="frag">λ = 0 is plain least squares.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The intercept is left out of the penalty: it is a level, not an effect. The squared-size penalty is called ridge regression in statistics and weight decay in neural network training.</p></aside>
+  <aside class="notes"><p>One press per line. The intercept is left out of the penalty: it is a level, not an effect. The squared-size penalty is called ridge regression in statistics and weight decay in neural network training.</p></aside>
 </section>
 
 <section class="slide" id="shrinkage-hand" data-lo="LO4" data-label="Shrinkage by hand">
@@ -516,29 +517,29 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <table class="t">
     <tr><th class="num">λ</th><th class="num">best w</th><th class="num">fit part (w - 3)²</th></tr>
     <tr><td class="num">0</td><td class="num">3</td><td class="num">0</td></tr>
-    <tr><td class="num">0.5</td><td class="num">2</td><td class="num">1</td></tr>
-    <tr><td class="num">2</td><td class="num">1</td><td class="num">4</td></tr>
+    <tr class="frag"><td class="num">0.5</td><td class="num">2</td><td class="num">1</td></tr>
+    <tr class="frag"><td class="num">2</td><td class="num">1</td><td class="num">4</td></tr>
   </table>
   <p class="small mt">J(w) = (w - 3)² + λ w². Its slope is 2 (w - 3) + 2 λ w; set to zero, w = 3 / (1 + λ).</p>
-  <div class="callout note mt"><b>The trade, in one table.</b> A penalty buys a smaller coefficient and pays in fit.</div>
-  <aside class="notes"><p>Hand answers of lab 3.4, step 1: hide during that step. The slope of the penalty, 2 λ w, is a pull towards zero that grows with the coefficient: that is all a penalty adds to the gradient.</p></aside>
+  <div class="callout note mt frag"><b>The trade, in one table.</b> A penalty buys a smaller coefficient and pays in fit.</div>
+  <aside class="notes"><p>Hand answers of lab 3.4, step 1: hide during that step. Ask for best w at each λ before its press; press 3 is the trade. The slope of the penalty, 2 λ w, is a pull towards zero that grows with the coefficient: that is all a penalty adds to the gradient.</p></aside>
 </section>
 
 <section class="slide" id="penalty-on-meters" data-lo="LO4" data-label="The two meters again">
-  <div class="kicker">Lab 3.4, step 4</div>
+  <div class="kicker">The two meters again</div>
   <h2>A small penalty removes the arbitrary split and costs almost no fit</h2>
   <table class="t">
     <tr><th class="num">λ</th><th class="num">meter A</th><th class="num">meter B</th><th class="num">A + B</th><th class="num">fit error, MWh</th></tr>
     <tr><td class="num">0</td><td class="num">-12.58</td><td class="num">27.42</td><td class="num">14.84</td><td class="num">2.119</td></tr>
-    <tr class="hl"><td class="num">0.01</td><td class="num">7.22</td><td class="num">7.55</td><td class="num">14.77</td><td class="num">2.135</td></tr>
-    <tr><td class="num">0.1</td><td class="num">7.05</td><td class="num">7.08</td><td class="num">14.13</td><td class="num">2.248</td></tr>
-    <tr><td class="num">1</td><td class="num">4.95</td><td class="num">4.95</td><td class="num">9.89</td><td class="num">5.388</td></tr>
+    <tr class="hl frag" data-frag="small"><td class="num">0.01</td><td class="num">7.22</td><td class="num">7.55</td><td class="num">14.77</td><td class="num">2.135</td></tr>
+    <tr class="frag" data-frag="large"><td class="num">0.1</td><td class="num">7.05</td><td class="num">7.08</td><td class="num">14.13</td><td class="num">2.248</td></tr>
+    <tr class="frag" data-frag="large"><td class="num">1</td><td class="num">4.95</td><td class="num">4.95</td><td class="num">9.89</td><td class="num">5.388</td></tr>
   </table>
   <ul class="bullets mt">
-    <li>λ = 0.01: the split becomes even, the sum and the fit barely move. What was removed was noise.</li>
-    <li>λ = 1: the sum itself shrinks by a third and the fit error more than doubles. Now the real effect is being shrunk.</li>
+    <li class="frag" data-frag="small">λ = 0.01: the split becomes even, the sum and the fit barely move. What was removed was noise.</li>
+    <li class="frag" data-frag="large">λ = 1: the sum itself shrinks by a third and the fit error more than doubles. Now the real effect is being shrunk.</li>
   </ul>
-  <aside class="notes"><p>Solution run; the two meters are scaled, so the coefficients are per standard deviation of flow and differ from lab 2.2's raw units. Between the two halves of the data, meter A's coefficient moves from -30.86 to 22.07 without a penalty and from 6.77 to 7.30 with λ = 0.1.</p></aside>
+  <aside class="notes"><p>Lab 3.4, step 4. Press 1: a small penalty and what it removed. Press 2: larger penalties and what they cost. Solution run; the two meters are scaled, so the coefficients are per standard deviation of flow and differ from lab 2.2's raw units. Between the two halves of the data, meter A's coefficient moves from -30.86 to 22.07 without a penalty and from 6.77 to 7.30 with λ = 0.1.</p></aside>
 </section>
 
 <section class="slide" id="flat-valley" data-lo="LO4" data-label="A flat valley">
@@ -547,23 +548,23 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Raise one meter's coefficient and lower the other's: the loss hardly changes. The floor is flat that way.</li>
-      <li>Least squares picks the lowest point of an almost level floor, wherever the noise put it. Descent crawls.</li>
-      <li>A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.</li>
+      <li class="frag">Least squares picks the lowest point of an almost level floor, wherever the noise put it. Descent crawls.</li>
+      <li class="frag">A penalty tilts the floor towards small coefficients: one clear lowest point, reached quickly.</li>
     </ul>
-    <div class="card c-purple"><h4>Day 2 called it</h4><p class="small mb0">A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.</p></div>
+    <div class="card c-purple frag"><h4>Day 2 called it</h4><p class="small mb0">A condition number of 156.6. Day 3 calls it a flat valley: one fact about the inputs.</p></div>
   </div>
-  <aside class="notes"><p>This is why the lab's row for λ = 0 uses the exact least-squares answer and not descent: say so, or a sharp participant will ask. With any penalty of 0.01 or more, 4,000 steps reach the exact penalised minimiser to four decimals.</p></aside>
+  <aside class="notes"><p>Press 1: what least squares and descent do on a flat floor. Press 2: what the penalty does. Press 3: the same fact in Day 2's words. This is why the lab's row for λ = 0 uses the exact least-squares answer and not descent: say so, or a sharp participant will ask. With any penalty of 0.01 or more, 4,000 steps reach the exact penalised minimiser to four decimals.</p></aside>
 </section>
 
 <section class="slide" id="convexity" data-lo="LO4" data-label="Convex or not">
   <div class="kicker">One valley or several</div>
-  <h2>On a convex loss descent finds the bottom; on others, a bottom</h2>
+  <h2>Does descent always find the lowest point?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Convex: one valley</h4><p class="small mb0">Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.</p></div>
-    <div class="card c-coral"><h4>Not convex: several valleys</h4><p class="small mb0">f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a <b>local minimum</b>.</p></div>
+    <div class="card c-teal"><h4><dfn>Convex</dfn>: one valley</h4><p class="small mb0">Every loss of this week so far, with or without the penalty. From any start, descent with a sensible rate reaches the same lowest point.</p></div>
+    <div class="card c-coral frag"><h4>Not convex: several valleys</h4><p class="small mb0">f(w) = w⁴ - 3w² + w. From -2 descent ends at w = -1.30 with f = -3.51. From +2 it ends at w = 1.13 with f = -1.07: a <dfn>local minimum</dfn>.</p></div>
   </div>
-  <p class="small mt">Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.</p>
-  <aside class="notes"><p>Numbers from the stretch of lab 3.4. Keep it to this: one picture of two valleys, drawn on the board, and the sentence that a model's training run is one path through such a landscape. FN-105 takes it from there.</p></aside>
+  <p class="small mt frag">Descent sees only the slope where it stands. Neural network losses are not convex: the start and the step change where you end.</p>
+  <aside class="notes"><p>Ask the question; the left card answers it for this week's losses. Press 1: a loss with two valleys. Press 2: why. Numbers from the stretch of lab 3.4. Keep it to this: one picture of two valleys, drawn on the board, and the sentence that a model's training run is one path through such a landscape. FN-105 takes it from there.</p></aside>
 </section>
 
 <section class="slide" id="choosing-lambda" data-lo="LO4" data-label="Choosing the strength">
@@ -571,11 +572,11 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <h2>The penalty strength is a choice, and the data used to fit cannot make it</h2>
   <ul class="bullets">
     <li>On the data you fit, the fit error is always lowest at λ = 0: the table above says so.</li>
-    <li>The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.</li>
-    <li>Choose the λ that predicts the unseen days best, and report how you chose.</li>
+    <li class="frag">The honest test is data the fit has not seen: fit on days 1 to 45, measure on days 46 to 90.</li>
+    <li class="frag">Choose the λ that predicts the unseen days best, and report how you chose.</li>
   </ul>
-  <div class="callout tip mt"><b>Carry this forward.</b> Holding data back to choose a setting is the central habit of both badge tracks.</div>
-  <aside class="notes"><p>One slide, no lab step: the entry lists penalties, not validation. It is here so that nobody leaves thinking λ is picked by taste. The two-halves step of the lab is the seed of the idea.</p></aside>
+  <div class="callout tip mt frag"><b>Carry this forward.</b> Holding data back to choose a setting is the central habit of both badge tracks.</div>
+  <aside class="notes"><p>Ask how to choose λ, if not on the fitted data, before press 1. Press 2: the rule. Press 3: the habit. One slide, no lab step: the entry lists penalties, not validation. It is here so that nobody leaves thinking λ is picked by taste. The two-halves step of the lab is the seed of the idea.</p></aside>
 </section>
 
 <section class="slide" id="check-penalty" data-lo="LO4">
@@ -602,11 +603,11 @@ J(w) = mean(r²) + λ (w1² + w2²)</code></pre>
   <div class="kicker">Day 3 in three lines</div>
   <h2>What to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Slopes multiply</h4><p class="small mb0">The chain rule on a graph, walked backward, gives every gradient at once.</p></div>
-    <div class="card c-cyan"><h4>Read the loss curve</h4><p class="small mb0">Still falling, flat at a floor, or rising: the step size is too small, good, or too large.</p></div>
-    <div class="card c-coral"><h4>Check every gradient</h4><p class="small mb0">A central difference is slow and nearly always right. Use it to check the fast way.</p></div>
+    <div class="card c-teal frag"><h4>Slopes multiply</h4><p class="small mb0">The chain rule on a graph, walked backward, gives every gradient at once.</p></div>
+    <div class="card c-cyan frag"><h4>Read the loss curve</h4><p class="small mb0">Still falling, flat at a floor, or rising: the step size is too small, good, or too large.</p></div>
+    <div class="card c-coral frag"><h4>Check every gradient</h4><p class="small mb0">A central difference is slow and nearly always right. Use it to check the fast way.</p></div>
   </div>
-  <aside class="notes"><p>Collect or photograph the hand-drawn graphs of lab 3.2: they are the evidence of the third outcome, with the finite-difference check beside them.</p></aside>
+  <aside class="notes"><p>Ask the room for each line before its press. Collect or photograph the hand-drawn graphs of lab 3.2: they are the evidence of the third outcome, with the finite-difference check beside them.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
