@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Source: a check of the questions in the speaker notes against what the slide already shows. What the course teaches is unchanged.
+
+- Changed: the notes of `reading-is-vector` (day 1) no longer ask what one row is, which the heading answers; they ask what would go wrong if one pump's numbers were written in another order.
+
 ## 2027.3.0 (2026-12-16)
 
 Source: the editorial pass on pacing (the course stands alone, no term before its introduction, ideas revealed at an even pace). What the course teaches is unchanged.
