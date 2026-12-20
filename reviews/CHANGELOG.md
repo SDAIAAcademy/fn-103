@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab step, data, checkpoint key or practice question changed.
+
+- The supervised paper check of 60 minutes is removed from the README, the labs' README, the tutor instruction and the trainer notes: the course holds no items for it. It was run outside the decks, so no day changes.
+- Its 40% is shared among the other parts in proportion: the capstone notebook counts 65% (was 40%) and the oral rework 35% (was 20%). The points inside the notebook rubric stay.
+- A pass needs 70% overall. The condition of 60% on the paper check went with the check.
+- Assistants stay off for every hand calculation and for the oral check.
+
 ## 2027.4.1 (2026-12-20)
 
 Source: a check of every figure and claim against the lab runs. What the course teaches is unchanged; no answer key, data or lab computation changed.

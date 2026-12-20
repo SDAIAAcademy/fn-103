@@ -21,7 +21,7 @@ Run `00_setup_check.ipynb` once before Day 1.
 
 **How a lab works.** Step 1 is on paper, without an assistant. You type your hand answers into `my_hand_answers`; a check cell compares them with what the code computes and prints ✅ or ❌ per answer. Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you write them; the cell after each exercise has a safety net, so the rest of the notebook runs if you skip one. Complete reference versions are in `solutions/`. Cells marked **✱ Stretch** are optional.
 
-**The tutor.** For the array-code steps you may use an assistant as a hint-only tutor: paste the text of [`tutor_instruction.md`](tutor_instruction.md) into an assistant your organisation has approved. Hand calculations, the paper check and the oral check are done without one.
+**The tutor.** For the array-code steps you may use an assistant as a hint-only tutor: paste the text of [`tutor_instruction.md`](tutor_instruction.md) into an assistant your organisation has approved. Hand calculations and the oral check are done without one.
 
 ## Notebooks
 

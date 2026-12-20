@@ -85,17 +85,16 @@ A short analysis of a second synthetic desalination plant in three parts: the pr
 
 | Part | Share |
 |---|---|
-| Supervised paper check of 60 minutes, without an assistant: hand computations across the three strands | 40% |
-| Capstone notebook, by the rubric above | 40% |
-| Oral rework of one step with new numbers | 20% |
+| Capstone notebook, by the rubric above | 65% |
+| Oral rework of one step with new numbers | 35% |
 
-A pass needs 70% overall and at least 60% on the paper check. The items of the paper check are not in this repository. The paper check is supervised; in the oral check the assessor supplies the new numbers; the notebook's run history stays in the participant's repository. The certificate records completion with assessed work.
+A pass needs 70% overall. In the oral check the assessor supplies the new numbers; the notebook's run history stays in the participant's repository. The certificate records completion with assessed work.
 
 The practice questions on the course page (`assessments/bank.json`, 70 questions) are for self-study and do not count.
 
 ## How assistants are used
 
-- **Off** for every hand calculation, which comes first in each lab, for the paper check and for the oral check.
+- **Off** for every hand calculation, which comes first in each lab, and for the oral check.
 - **As a hint-only tutor** for the array-code steps of each lab: `labs/tutor_instruction.md` is an instruction to paste into an approved assistant, which then gives hints tied to the instructor's worked solution in `labs/solutions/` and never the finished code.
 - **Freely** for the code of the capstone. The hand checks and the oral check remain the participant's own.
 
