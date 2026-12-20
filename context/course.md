@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.3.0"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"

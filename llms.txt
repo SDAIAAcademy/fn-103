@@ -1,6 +1,6 @@
 # Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-> Compute the mathematics that machine learning rests on twice, by hand and in array code, and trust the code because the two agree. SDAIA Academy course FN-103, version 2027.3.0, in English.
+> Compute the mathematics that machine learning rests on twice, by hand and in array code, and trust the code because the two agree. SDAIA Academy course FN-103, version 2027.4.0, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 

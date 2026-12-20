@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-103/index.html"
@@ -199,4 +199,4 @@ A short analysis of a second synthetic plant: principal components of its sensor
 
 SDAIA Academy · Data & AI Foundations Track · Mathematics for Machine Learning: Vectors, Gradients and Probability
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit e266269
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit e88cfc7
