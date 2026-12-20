@@ -206,7 +206,7 @@ def stretch():
     print("rank after rounding:", np.linalg.matrix_rank(Hr))
     print("singular values:", np.linalg.svd(Hr, compute_uv=False))
     # The rank says 10: rounding errors of 0.005 are far above the default tolerance. The two smallest
-    # singular values are still hundreds of times smaller than the eighth: the relations hold "nearly".
+    # singular values are still about fifty times smaller than the eighth: the relations hold "nearly".
     # END SOLUTION
 
 

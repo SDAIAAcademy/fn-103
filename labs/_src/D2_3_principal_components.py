@@ -202,7 +202,7 @@ U.check(odd == "P22", "P22 stands apart")
 # **Look at.** Component 1 separates the high-pressure pumps from the rest: pressure, power and speed weigh
 # on it with one sign, flow with the other. Component 2 is wear: running hours and vibration. P22 is a
 # high-pressure pump far up on the wear axis: 41 thousand running hours, vibration 7.1 mm/s against a group
-# mean near 3. Two components do **not** separate the intake pumps from the transfer pumps: that difference
+# mean of 3.6. Two components do **not** separate the intake pumps from the transfer pumps: that difference
 # lives on component 3. A two-dimensional plot shows the two largest differences, not all of them.
 
 # %% [markdown]

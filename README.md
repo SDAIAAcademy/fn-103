@@ -91,7 +91,7 @@ A short analysis of a second synthetic desalination plant in three parts: the pr
 
 A pass needs 70% overall and at least 60% on the paper check. The items of the paper check are not in this repository. The paper check is supervised; in the oral check the assessor supplies the new numbers; the notebook's run history stays in the participant's repository. The certificate records completion with assessed work.
 
-The practice questions on the course page (`assessments/bank.json`, 50 questions) are for self-study and do not count.
+The practice questions on the course page (`assessments/bank.json`, 70 questions) are for self-study and do not count.
 
 ## How assistants are used
 

@@ -150,7 +150,7 @@ U.check(err_f[4] > err_f[3], "at h = 1e-11 the error is larger again")
 #   keeps only the last few digits, and dividing by a tiny h blows the rounding up. This error grows as h
 #   shrinks.
 #
-# The best step sits between the two, near 1e-8 for a forward difference.
+# The best step sits between the two: 1e-8 among these five, and near 1e-7 if you try the steps between.
 
 # %% [markdown]
 # ## 4 · The central difference (5')
@@ -183,7 +183,7 @@ U.check(err_c[4] > err_c[1], "rounding still ruins it at h = 1e-11")
 # %% [markdown]
 # ## 5 · Partial derivatives of the loss (3')
 #
-# Tomorrow's question is not "how does energy change with flow" but "how does the **error of the model**
+# The next question is not "how does energy change with flow" but "how does the **error of the model**
 # change with its two parameters". The loss L(a, b) is the mean squared difference between a + b q² and the
 # measured energy. It has two slopes: one when only `a` moves (the **partial derivative** with respect to
 # a), one when only `b` moves. Together they form the **gradient**.

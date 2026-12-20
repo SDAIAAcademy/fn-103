@@ -10,7 +10,7 @@
   <div class="kicker">Review of Day 3</div>
   <h2>What does the loss curve say?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 1.2 million. What do you change first?</p>
+    <p class="lead">A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 125,000. What do you change first?</p>
     <div class="opts">
       <div class="opt" data-ok>The learning rate: make it smaller</div>
       <div class="opt" data-why="Treats divergence as slowness: more steps of an overshooting run go farther away">The number of steps: run longer</div>
@@ -19,7 +19,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> A loss that rises from step to step means every step jumps over the valley and lands higher: the step size is too large.</div>
   </div>
-  <aside class="notes"><p>Answer: A. The first two numbers are yesterday's run at rate 1.05.</p></aside>
+  <aside class="notes"><p>Answer: A. The numbers are yesterday's run at rate 1.05.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -230,7 +230,7 @@
     <tr><td class="num">3</td><td class="num">0.033</td><td class="num">0.041</td><td class="num">0.040</td><td class="num">0.032</td></tr>
   </table>
   <ul class="bullets mt">
-    <li class="frag">Forty pumps that each fail rarely <b>is</b> a count of rare events: the two agree to two decimals.</li>
+    <li class="frag">Forty pumps that each fail rarely <b>is</b> a count of rare events: the two agree to within 0.005.</li>
     <li class="frag">The normal curve has the right mean and spread, the wrong shape, and 7.5% of days below zero.</li>
   </ul>
   <aside class="notes"><p>Lab 4.2, step 3. Let the room compare the columns first. Press 1: why Poisson and binomial agree. Press 2: what is wrong with the normal curve. Solution run. Total gap to the observed shares: 0.032 for Poisson, 0.039 for binomial, 0.262 for normal. The lesson about the normal curve matters: matching a mean and a standard deviation is not fitting a distribution.</p></aside>
@@ -518,7 +518,7 @@ estimate = np.mean(months)</code></pre>
   <h2>The model that is right more often can have the worse loss</h2>
   <table class="t">
     <tr><th>Predictions for eight failures</th><th class="num">top choice right</th><th class="num">cross-entropy</th></tr>
-    <tr class="hl"><td>careful: 55% to 70% on its choice</td><td class="num">8 of 8</td><td class="num">0.544</td></tr>
+    <tr class="hl"><td>careful: 40% to 70% on its choice</td><td class="num">8 of 8</td><td class="num">0.544</td></tr>
     <tr class="frag" data-frag="h"><td>hedged: 25% on every type</td><td class="num">none, a tie</td><td class="num">1.386</td></tr>
     <tr class="frag" data-frag="c"><td>confident: 97% on its choice</td><td class="num">5 of 8</td><td class="num">1.746</td></tr>
   </table>

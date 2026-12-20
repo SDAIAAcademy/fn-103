@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-103",
   "code": "FN-103",
-  "version": "2027.4.0",
+  "version": "2027.4.1",
   "lang": "en",
   "title": {
     "en": "Mathematics for Machine Learning: Vectors, Gradients and Probability",
@@ -194,7 +194,7 @@
                 "minutes": 4
               }
             ],
-            "stretch": "Find the pair that cosine calls identical and distance calls far apart"
+            "stretch": "Find the pair that cosine calls alike and distance calls far apart"
           }
         },
         {

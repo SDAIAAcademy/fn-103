@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Source: a check of every figure and claim against the lab runs. What the course teaches is unchanged; no answer key, data or lab computation changed.
+
+- Corrected (day 2): the notes of `residuals-bend`, `wrap-up` and `next` (which problems are planted, which labs use the energy curve), and of `same-cosine` (what a vector database does).
+- Corrected (day 3): the best forward step in `two-errors` is near 1e-7, with an error of 6e-8, and its figure description says the central error only rises; `check-step-size` quotes 6.9996; `backward-pass` compares the slopes dL/db and dL/da, not b and a; the curve for rate 1.05 in `three-curves` leaves the chart instead of running flat along its top; the notes of `agenda` and `lab-3-3`.
+- Corrected (day 4): the losses in `review-day3` are those of one run (the third is 125,000); Poisson and binomial agree to within 0.005 in `counts-table`; the careful model gives 40% to 70% in `three-models`.
+- Corrected (labs): the "Look at" texts of labs 2.2, 2.3, 3.1 and 4.2, the stretch comment in the solution of lab 1.4, and the stretch of lab 1.1 (the pair cosine calls "alike"). Notebooks regenerated; every result is the same.
+- Reworded: option C of `check-embeddings`; practice questions `q-rank-02`, `q-emb-02` and `q-gd-03`, so that only the key is right and the numbers follow from each other.
+- Corrected: the number of practice questions in the README (70), the strands of the follow-up problem set, and the day 1 note on planted problems.
+
 ## 2027.4.0 (2026-12-20)
 
 Source: a check of the questions in the speaker notes against what the slide already shows. What the course teaches is unchanged.

@@ -3,7 +3,7 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Slope, slope of a chain, walking along the slope, and a pull on the walk. One model all day: energy = a + b × flow squared, the curve that lab 2.1 found the line could not follow.</p></aside>
+  <aside class="notes"><p>Slope, slope of a chain, walking along the slope, and a pull on the walk. One model for labs 3.1 to 3.3: energy = a + b × flow squared, the curve that lab 2.1 found the line could not follow. Lab 3.4 returns to the two flow meters.</p></aside>
 </section>
 
 <section class="slide" id="review-day2" data-lo="LO2" data-label="Review">
@@ -82,7 +82,7 @@ def central(f, q, h):
   <div class="cols cols-32">
     <div class="figure frag">
 <!--FIG:fd_error-->
-<svg viewBox="0 0 720 400" role="img" aria-label="Error of forward and central finite differences against the step size, on logarithmic axes: each falls, reaches a minimum and rises again">
+<svg viewBox="0 0 720 400" role="img" aria-label="Error of forward and central finite differences against the step size, on logarithmic axes: as the step shrinks, the forward error falls, reaches a minimum near 1e-7 and rises again; the central error only rises">
 <rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
 <line x1="133.8" x2="133.8" y1="360" y2="365" stroke="var(--muted)"/>
 <text x="133.8" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">1e-12</text>
@@ -143,10 +143,10 @@ def central(f, q, h):
     <ul class="bullets">
       <li class="frag"><b>Too large</b>: the curve bends inside the step, a <b>truncation error</b> that shrinks with h.</li>
       <li class="frag"><b>Too small</b>: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise over a tiny h.</li>
-      <li class="frag">Forward: best near h = 1e-8, error 6e-7.</li>
+      <li class="frag">Forward: best near h = 1e-7, error 6e-8.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 3.1, steps 3 and 4. Take the room's answers first. Press 1: the error against the step, a V. Press 2: the right side of the V. Press 3: the left side. Press 4: where the forward difference is best. The forward errors of the lab at h = 1e-1, 1e-3, 1e-5, 1e-8, 1e-11 are 3.5e-2, 3.5e-4, 3.5e-6, 5.8e-7, 4.4e-4. The figure has more steps than the lab's five so the V shows. The central difference on this parabola is exact up to rounding, which is why its line only rises: on a cubic it shows a V too, with errors 0.010 against 0.610 for the forward one at h = 0.1. This is Day 2's floating-point slide at work.</p></aside>
+  <aside class="notes"><p>Lab 3.1, steps 3 and 4. Take the room's answers first. Press 1: the error against the step, a V. Press 2: the right side of the V. Press 3: the left side. Press 4: where the forward difference is best. The forward errors of the lab at h = 1e-1, 1e-3, 1e-5, 1e-8, 1e-11 are 3.5e-2, 3.5e-4, 3.5e-6, 5.8e-7, 4.4e-4. The best of those five is 1e-8; the figure has more steps, so the V shows, with its lowest point at 1e-7. The central difference on this parabola is exact up to rounding, which is why its line only rises: on a cubic it shows a V too, with errors 0.010 against 0.610 for the forward one at h = 0.1. This is Day 2's floating-point slide at work.</p></aside>
 </section>
 
 <section class="slide" id="partial-derivative" data-lo="LO3" data-label="Partial derivatives">
@@ -184,7 +184,7 @@ def central(f, q, h):
   <div class="kicker">Checkpoint</div>
   <h2>Why did the smaller step do worse?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 7.0004 with h = 1e-11. Why is the smaller step worse?</p>
+    <p class="lead">The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 6.9996 with h = 1e-11. Why is the smaller step worse?</p>
     <div class="opts">
       <div class="opt" data-ok>The two function values agree in nearly all their digits, so their difference is mostly rounding</div>
       <div class="opt" data-why="Applies the truncation argument in the wrong direction: the bend inside the step shrinks with h">The curve bends more inside a smaller step</div>
@@ -279,7 +279,7 @@ def central(f, q, h):
   </div>
   <ul class="bullets mt">
     <li class="frag">At the box p = a + v the value -9 also goes to the leaf a: <b>dL/da = -9</b>.</li>
-    <li class="frag">b is nine times as large as a, because it is multiplied by u = 9 on its way to the loss.</li>
+    <li class="frag">dL/db is nine times dL/da, because b is multiplied by u = 9 on its way to the loss.</li>
   </ul>
   <aside class="notes"><p>Press 1: through r and p. Press 2: through v to b. Press 3: the branch to a. Press 4: why b is louder. Walk it on the board's graph, writing each value next to its arrow. Both gradients are negative: the model predicts too little, so raising either parameter helps. The finite-difference check of the lab gives -9.0000 and -81.0000.</p></aside>
 </section>
@@ -406,7 +406,7 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
   <div class="cols cols-32">
     <div class="figure">
 <!--FIG:loss_curves-->
-<svg viewBox="0 0 720 400" role="img" aria-label="Loss against step for three learning rates, on a logarithmic axis: 0.005 falls slowly, 0.3 falls to the floor within ten steps, 1.05 rises without limit">
+<svg viewBox="0 0 720 400" role="img" aria-label="Loss against step for three learning rates, on a logarithmic axis: 0.005 falls slowly, 0.3 falls to the floor within ten steps, 1.05 rises without limit and leaves the top of the chart after step 12">
 <rect x="60" y="16" width="640" height="344" fill="none" stroke="var(--line)"/>
 <line x1="60.0" x2="60.0" y1="360" y2="365" stroke="var(--muted)"/>
 <text x="60.0" y="380" text-anchor="middle" font-size="14" fill="var(--muted)">0</text>
@@ -430,8 +430,9 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
 <text x="597.3" y="108.9" text-anchor="start" font-size="17" fill="var(--cyan)">0.005</text>
 <polyline points="60.0,88.9 70.7,143.5 81.3,197.8 92.0,249.5 102.7,290.2 113.3,308.8 124.0,313.2 134.7,314.0 145.3,314.1 156.0,314.1 166.7,314.1 177.3,314.1 188.0,314.1 198.7,314.1 209.3,314.1 220.0,314.1 230.7,314.1 241.3,314.1 252.0,314.1 262.7,314.1 273.3,314.1 284.0,314.1 294.7,314.1 305.3,314.1 316.0,314.1 326.7,314.1 337.3,314.1 348.0,314.1 358.7,314.1 369.3,314.1 380.0,314.1 390.7,314.1 401.3,314.1 412.0,314.1 422.7,314.1 433.3,314.1 444.0,314.1 454.7,314.1 465.3,314.1 476.0,314.1 486.7,314.1 497.3,314.1 508.0,314.1 518.7,314.1 529.3,314.1 540.0,314.1 550.7,314.1 561.3,314.1 572.0,314.1 582.7,314.1 593.3,314.1 604.0,314.1 614.7,314.1 625.3,314.1 636.0,314.1 646.7,314.1 657.3,314.1 668.0,314.1 678.7,314.1 689.3,314.1 700.0,314.1" fill="none" stroke="var(--teal)" stroke-width="3"/>
 <text x="298.7" y="304.1" text-anchor="start" font-size="17" fill="var(--teal)">0.3</text>
-<polyline points="60.0,88.9 70.7,83.2 81.3,77.5 92.0,71.8 102.7,66.1 113.3,60.4 124.0,54.7 134.7,49.0 145.3,43.3 156.0,37.6 166.7,31.9 177.3,26.2 188.0,20.5 198.7,14.8 209.3,14.0 220.0,14.0 230.7,14.0 241.3,14.0 252.0,14.0 262.7,14.0 273.3,14.0 284.0,14.0 294.7,14.0 305.3,14.0 316.0,14.0 326.7,14.0 337.3,14.0 348.0,14.0 358.7,14.0 369.3,14.0 380.0,14.0 390.7,14.0 401.3,14.0 412.0,14.0 422.7,14.0 433.3,14.0 444.0,14.0 454.7,14.0 465.3,14.0 476.0,14.0 486.7,14.0 497.3,14.0 508.0,14.0 518.7,14.0 529.3,14.0 540.0,14.0 550.7,14.0 561.3,14.0 572.0,14.0 582.7,14.0 593.3,14.0 604.0,14.0 614.7,14.0 625.3,14.0 636.0,14.0 646.7,14.0 657.3,14.0 668.0,14.0 678.7,14.0 689.3,14.0 700.0,14.0" fill="none" stroke="var(--coral)" stroke-width="3"/>
-<text x="128.0" y="44.7" text-anchor="start" font-size="17" fill="var(--coral)">1.05</text>
+<polyline points="60.0,88.9 70.7,83.2 81.3,77.5 92.0,71.8 102.7,66.1 113.3,60.4 124.0,54.7 134.7,49.0 145.3,43.3 156.0,37.6 166.7,31.9 177.3,26.2 188.0,20.5 196.4,16.0" fill="none" stroke="var(--coral)" stroke-width="3"/>
+<polygon points="196.4,16.0 187.8,27.4 182.2,16.8" fill="var(--coral)"/>
+<text x="206.0" y="36.0" text-anchor="start" font-size="17" fill="var(--coral)">1.05</text>
 </svg>
 <!--/FIG:loss_curves-->
       <div class="caption">Loss against step, 60 steps; on the logarithmic vertical axis each mark is ten times the one below. Energy curve of the plant, 90 days.</div>
@@ -443,7 +444,7 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
       <tr><td class="num">1.05</td><td class="num">2,760</td><td class="num">18,560</td><td class="num">211 million</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Lab 3.3, step 4. Press 1: the numbers behind the curves. Solution run of lab 3.3. This slide is the fourth outcome: participants produce these curves and a reading of each. Do not read them out yet; the next slide does, after the room has tried.</p></aside>
+  <aside class="notes"><p>Lab 3.3, step 4. Press 1: the numbers behind the curves. The curve for 1.05 leaves the chart after step 12 and keeps rising to 211 million. Solution run of lab 3.3. This slide is the fourth outcome: participants produce these curves and a reading of each. Do not read them out yet; the next slide does, after the room has tried.</p></aside>
 </section>
 
 <section class="slide" id="reading-curves" data-lo="LO4" data-label="Reading a loss curve">
@@ -489,7 +490,7 @@ jax.grad(model_loss)(jnp.array([2.0, 1.5]))
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>Step 1 on paper; hide the by-hand slide. Typical problems: appending the loss after the update, which shifts the curve by one step; forgetting the factor 2 in the gradient, which the finite-difference check catches. Overflow warnings at rate 1.05 are the lesson, not a bug. The lab loads daily.csv and needs nothing from labs 3.1 or 3.2.</p></aside>
+  <aside class="notes"><p>Step 1 on paper; hide the by-hand slide. Typical problems: appending the loss after the update, which shifts the curve by one step; forgetting the factor 2 in the gradient, which the finite-difference check catches. The loss of 211 million at rate 1.05 is the lesson, not a bug. The lab loads daily.csv and needs nothing from labs 3.1 or 3.2.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->

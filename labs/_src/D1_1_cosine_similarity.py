@@ -19,7 +19,7 @@
 # - [ ] 3 · A cosine function for any two vectors (4')
 # - [ ] 4 · All 40 pumps: a 40 by 40 similarity matrix in one product (6')
 # - [ ] 5 · Raw units against scaled channels: which pumps look alike (4')
-# - [ ] ✱ Stretch · Find the pair that cosine calls identical and distance calls far apart
+# - [ ] ✱ Stretch · Find the pair that cosine calls alike and distance calls far apart
 
 # %%
 import os, sys, subprocess

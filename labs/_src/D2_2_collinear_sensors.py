@@ -174,8 +174,8 @@ U.check(abs(k_two_sq / k_two ** 2 - 1) < 1e-3, "forming X.T @ X squares the cond
 
 # %% [markdown]
 # **Look at.** The normal equations work on `X.T @ X`, whose condition number is the square of that of `X`.
-# With well-behaved inputs that costs nothing. With near-copies it throws away half of the 16 digits a float
-# has. Library routines such as `np.linalg.lstsq` avoid forming `X.T @ X` for that reason. The cure for the
+# With well-behaved inputs that costs nothing. With near-copies it doubles the digits lost: here about four
+# of the 16 a float has, against about two with `X` itself. Library routines such as `np.linalg.lstsq` avoid forming `X.T @ X` for that reason. The cure for the
 # swing itself is not numerical: drop one meter, or average the two.
 
 # %% [markdown]

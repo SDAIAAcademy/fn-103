@@ -376,11 +376,11 @@
     {
       "id": "q-rank-02",
       "type": "numeric",
-      "prompt": "An hourly log has 6 tags. The rank of its table is 4. How many tags can be computed exactly from the others?",
+      "prompt": "An hourly log has 6 tags. The rank of its table is 4. What is the largest number of tags you can drop and still compute exactly from the tags you keep?",
       "answer": 2,
       "tolerance": 0,
       "unit": "tags",
-      "explanation": "The rank counts the independent columns. 6 columns with rank 4 leave 6 - 4 = 2 columns that are combinations of the others.",
+      "explanation": "The rank counts the independent columns. Keep 4 independent columns: the other 6 - 4 = 2 are exact combinations of them.",
       "lo": [
         "LO1"
       ],
@@ -854,7 +854,7 @@
     {
       "id": "q-emb-02",
       "type": "single",
-      "prompt": "An English query about a leaking seal scores 0.82 with the English note on that leak and 0.55 with the same note in Arabic. Two unrelated English notes score 0.60. What does this show about the supplied embeddings?",
+      "prompt": "An English query about a leaking seal scores 0.82 with the English note on that leak and 0.55 with a correct Arabic translation of the same note. Two unrelated English notes score 0.60. What does this show about the supplied embeddings?",
       "options": [
         "The Arabic note is a poor translation of the English one",
         "A note and its translation are near but not equal, so language shifts the ranking",
@@ -1211,7 +1211,7 @@
     {
       "id": "q-gd-03",
       "type": "single",
-      "prompt": "The loss of a gradient-descent run is 400, 396, 392 and 388 at its first four steps. After 60 steps it is 250 and still falling at the same pace. What is the best reading?",
+      "prompt": "The loss of a gradient-descent run is 400, 396, 392 and 388 at its first four steps. After 60 steps it is 219 and still falling at the same rate, about 1% a step. What is the best reading?",
       "options": [
         "The learning rate is too small: raise it",
         "The learning rate is too large: lower it",

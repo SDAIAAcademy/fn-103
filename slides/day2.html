@@ -255,7 +255,7 @@ w = np.linalg.solve(X.T @ X, X.T @ y)</code></pre>
       <li class="frag">With a squared-flow column the spread of the residuals falls from 2.15 to 1.21 MWh.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.1, step 4. The plot shows first: point at the two ends and the middle. Press 1: the three thirds in numbers. Press 2: the verdict. Press 3: what a squared-flow column does. Second planted problem of the day. The data were generated from energy = 14 + 0.35 × flow squared plus noise; the stretch recovers a curve with residual thirds near zero. Day 3 fits that curve by gradient descent. Always plot residuals against the input.</p></aside>
+  <aside class="notes"><p>Lab 2.1, step 4. The plot shows first: point at the two ends and the middle. Press 1: the three thirds in numbers. Press 2: the verdict. Press 3: what a squared-flow column does. First planted problem of the day. The data were generated from energy = 14 + 0.35 × flow squared plus noise; the stretch recovers a curve with residual thirds near zero. Day 3 fits that curve by gradient descent. Always plot residuals against the input.</p></aside>
 </section>
 
 <section class="slide" id="check-orthogonal" data-lo="LO2">
@@ -637,7 +637,7 @@ order = np.argsort(-S[1])</code></pre>
       <li class="frag">Sort each row of scores from high to low.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the code first; then one press per line of text. This is lab 1.1, step 4 with different matrices. A vector database does this product faster and for millions of rows; it does not do anything else.</p></aside>
+  <aside class="notes"><p>Read the code first; then one press per line of text. This is lab 1.1, step 4 with different matrices. A vector database does this product faster and for millions of rows, often approximately; many also filter the results by stored fields.</p></aside>
 </section>
 
 <section class="slide" id="ranking-example" data-lo="LO2" data-label="One query">
@@ -714,7 +714,7 @@ order = np.argsort(-S[1])</code></pre>
     <div class="opts">
       <div class="opt" data-why="Blames the arithmetic: the product and the sort are exact, and gave what the vectors imply">The cosine was computed wrongly</div>
       <div class="opt" data-ok>The model places this dialect far from English text of the same meaning</div>
-      <div class="opt" data-why="Thinks the search matches words: it compares directions, and found other notes without shared words">The note shares no word with the query</div>
+      <div class="opt" data-why="Thinks the search matches words: it compares directions, and found other notes without shared words">The search needs a shared word, and this note has none</div>
       <div class="opt" data-why="Thinks more dimensions would fix a gap that comes from the training text">The vectors have too few dimensions</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The ranking is only as good as the vectors, and the vectors reflect how much text of each language and dialect the model was trained on.</div>
@@ -734,7 +734,7 @@ order = np.argsort(-S[1])</code></pre>
     <div class="card c-coral frag"><h4>Near-copies swing</h4><p class="small mb0">Inputs that say the same thing fix a sum and a prediction, never a split.</p></div>
     <div class="card c-cyan frag"><h4>Directions summarise</h4><p class="small mb0">Principal components and embeddings both describe things by direction; both need a careful reader.</p></div>
   </div>
-  <aside class="notes"><p>Ask the room for each line before its press. Then ask which of today's four planted problems would have reached a report if nobody had looked: the bend, the swing, the worn pump, the language gap.</p></aside>
+  <aside class="notes"><p>Ask the room for each line before its press. Then ask which of today's four problems would have reached a report if nobody had looked: the bend, the swing, the worn pump, the language gap. The first three are planted; the language gap is in real embeddings.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
@@ -745,5 +745,5 @@ order = np.argsort(-S[1])</code></pre>
     <li>Bring paper: tomorrow has the longest hand calculation of the course.</li>
     <li>Day 3 starts from the slope of a straight line.</li>
   </ul>
-  <aside class="notes"><p>The energy curve of lab 2.1 returns tomorrow in every lab, and the two meters of lab 2.2 return in lab 3.4.</p></aside>
+  <aside class="notes"><p>The energy curve of lab 2.1 returns tomorrow in labs 3.1 to 3.3, and the two meters of lab 2.2 return in lab 3.4.</p></aside>
 </section>

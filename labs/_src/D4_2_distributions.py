@@ -169,7 +169,7 @@ print(f"the normal candidate also puts {normal_bin(-1, mean, math.sqrt(var)) + n
 U.check(gap["Poisson"] < gap["normal"] / 2 and gap["binomial"] < gap["normal"] / 2, "Poisson and binomial fit; the normal curve does not")
 
 # %% [markdown]
-# **Look at.** Poisson and binomial agree with each other to two decimals: 40 pumps that each fail rarely
+# **Look at.** Poisson and binomial agree with each other to within 0.005: 40 pumps that each fail rarely
 # *is* a count of rare events, and the Poisson is the simpler description (one number, λ). The normal curve
 # has the right mean and spread and the wrong shape: it is symmetric, the counts are not, and it gives real
 # weight to a negative number of failures.
