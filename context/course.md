@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -216,7 +216,7 @@ Compute the cosine between three small pump profiles by hand, then between all 4
 - [ ] A cosine function for any two vectors (4 min)
 - [ ] All 40 pumps: a 40 by 40 similarity matrix in one product (6 min)
 - [ ] Raw units against scaled channels: which pumps look alike (4 min)
-- [ ] ✱ Stretch: Find the pair that cosine calls identical and distance calls far apart
+- [ ] ✱ Stretch: Find the pair that cosine calls alike and distance calls far apart
 
 ### Session 2: Matrices as transformations
 
@@ -1105,7 +1105,7 @@ order = np.argsort(-S[1])
 
 - A. The cosine was computed wrongly
 - B. The model places this dialect far from English text of the same meaning
-- C. The note shares no word with the query
+- C. The search needs a shared word, and this note has none
 - D. The vectors have too few dimensions
 
 #### [day2#lab-2-4] Ranking maintenance notes with supplied embeddings
@@ -1236,7 +1236,7 @@ Figure: Error of the estimate of E'(10) against the step h. Both axes are logari
 
 - **Too large**: the curve bends inside the step, a **truncation error** that shrinks with h.
 - **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise over a tiny h.
-- Forward: best near h = 1e-8, error 6e-7.
+- Forward: best near h = 1e-7, error 6e-8.
 
 #### [day3#partial-derivative] A partial derivative moves one input and holds the others still
 
@@ -1267,7 +1267,7 @@ Same rules, different question. From here to the end of the day, the data stay s
 
 *Checkpoint*
 
-**Question:** The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 7.0004 with h = 1e-11. Why is the smaller step worse?
+**Question:** The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 6.9996 with h = 1e-11. Why is the smaller step worse?
 
 - A. The two function values agree in nearly all their digits, so their difference is mostly rounding
 - B. The curve bends more inside a smaller step
@@ -1346,7 +1346,7 @@ The model predicts 15.5 where 20 was measured.
 **dL/dL = 1** start → **dL/dr = -9** 1 × 2r → **dL/dp = -9** -9 × 1 → **dL/dv = -9** -9 × 1 → **dL/db = -81** -9 × u
 
 - At the box p = a + v the value -9 also goes to the leaf a: **dL/da = -9**.
-- b is nine times as large as a, because it is multiplied by u = 9 on its way to the loss.
+- dL/db is nine times dL/da, because b is multiplied by u = 9 on its way to the loss.
 
 #### [day3#tape] The bookkeeping is mechanical, so a program does it
 
@@ -1678,7 +1678,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *Review of Day 3*
 
-**Question:** A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 1.2 million. What do you change first?
+**Question:** A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 125,000. What do you change first?
 
 - A. The learning rate: make it smaller
 - B. The number of steps: run longer
@@ -1891,7 +1891,7 @@ Multiplying 0.9 three times assumes no pump's failure affects another's; the nex
 | 2 | 0.156 | 0.148 | 0.150 | 0.196 |
 | 3 | 0.033 | 0.041 | 0.040 | 0.032 |
 
-- Forty pumps that each fail rarely **is** a count of rare events: the two agree to two decimals.
+- Forty pumps that each fail rarely **is** a count of rare events: the two agree to within 0.005.
 - The normal curve has the right mean and spread, the wrong shape, and 7.5% of days below zero.
 
 #### [day4#normal-noise] Measurement noise is normal: most errors small, a few large
@@ -2131,7 +2131,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 | Predictions for eight failures | top choice right | cross-entropy |
 | --- | --- | --- |
-| careful: 55% to 70% on its choice | 8 of 8 | 0.544 |
+| careful: 40% to 70% on its choice | 8 of 8 | 0.544 |
 | hedged: 25% on every type | none, a tie | 1.386 |
 | confident: 97% on its choice | 5 of 8 | 1.746 |
 

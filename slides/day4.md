@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *Review of Day 3*
 
-**Question:** A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 1.2 million. What do you change first?
+**Question:** A gradient descent run prints the loss every ten steps: 2,760, then 18,560, then 125,000. What do you change first?
 
 - A. The learning rate: make it smaller
 - B. The number of steps: run longer
@@ -249,7 +249,7 @@ Multiplying 0.9 three times assumes no pump's failure affects another's; the nex
 | 2 | 0.156 | 0.148 | 0.150 | 0.196 |
 | 3 | 0.033 | 0.041 | 0.040 | 0.032 |
 
-- Forty pumps that each fail rarely **is** a count of rare events: the two agree to two decimals.
+- Forty pumps that each fail rarely **is** a count of rare events: the two agree to within 0.005.
 - The normal curve has the right mean and spread, the wrong shape, and 7.5% of days below zero.
 
 #### [day4#normal-noise] Measurement noise is normal: most errors small, a few large
@@ -489,7 +489,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 | Predictions for eight failures | top choice right | cross-entropy |
 | --- | --- | --- |
-| careful: 55% to 70% on its choice | 8 of 8 | 0.544 |
+| careful: 40% to 70% on its choice | 8 of 8 | 0.544 |
 | hedged: 25% on every type | none, a tie | 1.386 |
 | confident: 97% on its choice | 5 of 8 | 1.746 |
 

@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -200,7 +200,7 @@ Compute the cosine between three small pump profiles by hand, then between all 4
 - [ ] A cosine function for any two vectors (4 min)
 - [ ] All 40 pumps: a 40 by 40 similarity matrix in one product (6 min)
 - [ ] Raw units against scaled channels: which pumps look alike (4 min)
-- [ ] ✱ Stretch: Find the pair that cosine calls identical and distance calls far apart
+- [ ] ✱ Stretch: Find the pair that cosine calls alike and distance calls far apart
 
 ### Session 2: Matrices as transformations
 

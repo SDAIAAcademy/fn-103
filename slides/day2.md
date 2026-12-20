@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -527,7 +527,7 @@ order = np.argsort(-S[1])
 
 - A. The cosine was computed wrongly
 - B. The model places this dialect far from English text of the same meaning
-- C. The note shares no word with the query
+- C. The search needs a shared word, and this note has none
 - D. The vectors have too few dimensions
 
 #### [day2#lab-2-4] Ranking maintenance notes with supplied embeddings

@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -107,7 +107,7 @@ Figure: Error of the estimate of E'(10) against the step h. Both axes are logari
 
 - **Too large**: the curve bends inside the step, a **truncation error** that shrinks with h.
 - **Too small**: E(q + h) and E(q) share nearly all 16 digits; the difference is rounding noise over a tiny h.
-- Forward: best near h = 1e-8, error 6e-7.
+- Forward: best near h = 1e-7, error 6e-8.
 
 #### [day3#partial-derivative] A partial derivative moves one input and holds the others still
 
@@ -138,7 +138,7 @@ Same rules, different question. From here to the end of the day, the data stay s
 
 *Checkpoint*
 
-**Question:** The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 7.0004 with h = 1e-11. Why is the smaller step worse?
+**Question:** The junior analyst checks a derivative whose exact value is 7. A forward difference gives 7.0000006 with h = 1e-8 and 6.9996 with h = 1e-11. Why is the smaller step worse?
 
 - A. The two function values agree in nearly all their digits, so their difference is mostly rounding
 - B. The curve bends more inside a smaller step
@@ -217,7 +217,7 @@ The model predicts 15.5 where 20 was measured.
 **dL/dL = 1** start → **dL/dr = -9** 1 × 2r → **dL/dp = -9** -9 × 1 → **dL/dv = -9** -9 × 1 → **dL/db = -81** -9 × u
 
 - At the box p = a + v the value -9 also goes to the leaf a: **dL/da = -9**.
-- b is nine times as large as a, because it is multiplied by u = 9 on its way to the loss.
+- dL/db is nine times dL/da, because b is multiplied by u = 9 on its way to the loss.
 
 #### [day3#tape] The bookkeeping is mechanical, so a program does it
 

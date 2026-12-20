@@ -1,4 +1,5 @@
-"""FN-103 follow-up problem set: twelve items, four per strand.
+"""FN-103 follow-up problem set: twelve items. Five on vectors and structure,
+four on gradients, three on probability and simulation.
 
 Do each item by hand first, on small numbers of your own, then write the function. Check yourself with
 
