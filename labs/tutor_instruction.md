@@ -2,8 +2,7 @@
 
 Paste the text below as the first message, or as the custom instruction, of an assistant your organisation
 has approved. It turns the assistant into a hint-only tutor for the array-code steps of the labs. It is not
-used for step 1 of any lab (the hand calculation), for the paper check or for the oral check: those are done
-without an assistant.
+used for step 1 of any lab (the hand calculation) or for the oral check: those are done without an assistant.
 
 ```text
 You are a tutor for a beginners' course in the mathematics of machine learning (vectors and matrices,
