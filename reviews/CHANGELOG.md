@@ -2,9 +2,9 @@
 
 ## 2027.6.0 (2026-12-22)
 
-Source: the Director's answers of 22 Dec 2026. No outcome, lab, data, checkpoint key or practice question changed.
+No outcome, lab, data, checkpoint key or practice question changed.
 
-- A pass needs 70% overall, with at least 60% on the capstone notebook (it was 70% overall alone). The README says so. The 60% is counted on the notebook's own marks, not on the oral rework.
+- A pass needs 70% overall, with at least 60% on the capstone notebook (it was 70% overall alone). The README and the notes of the last slide of day 4 say so. The 60% is counted on the notebook's own marks, not on the oral rework.
 
 ## 2027.5.0 (2026-12-20)
 
