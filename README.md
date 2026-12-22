@@ -88,7 +88,7 @@ A short analysis of a second synthetic desalination plant in three parts: the pr
 | Capstone notebook, by the rubric above | 65% |
 | Oral rework of one step with new numbers | 35% |
 
-A pass needs 70% overall. In the oral check the assessor supplies the new numbers; the notebook's run history stays in the participant's repository. The certificate records completion with assessed work.
+A pass needs 70% overall, with at least 60% on the capstone notebook. In the oral check the assessor supplies the new numbers; the notebook's run history stays in the participant's repository. The certificate records completion with assessed work.
 
 The practice questions on the course page (`assessments/bank.json`, 70 questions) are for self-study and do not count.
 
