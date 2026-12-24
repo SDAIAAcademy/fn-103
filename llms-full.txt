@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.6.0"
+version: "2027.6.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Compute the mathematics that machine learning rests on twice, by hand and in arr
 
 Participants learn the minimum mathematics both badges assume and compute every idea twice: by hand on a small case and in array code. The case is a fictional desalination plant with synthetic pump and sensor readings. Vectors and matrices describe the readings and their similarity; least squares and principal components find structure; derivatives, the chain rule and gradient descent fit an energy curve; conditional probability, distributions and seeded simulation explain alarm rates and the uncertainty of an estimate. The capstone ties the three strands into one short analysis.
 
-- **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
+- **Audience:** Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 - **Prerequisites:** FN-101 Python for Data and AI Work; Solves a linear equation and reads a function graph at secondary-school level; Pre-work: the algebra and functions refresher labs/P0_prework_refresher.ipynb, which ends in an entry quiz; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
 - **Case study:** A seawater desalination plant: The case organisation is a fictional seawater reverse-osmosis desalination plant with 40 pumps of three kinds. Its synthetic log holds a profile of eight sensor channels per pump, an hourly log of ten tags, 90 days of flow and energy with two flow meters, a year of fault alarms, a year of daily failure counts and 30 maintenance notes in Arabic and English with supplied embeddings. All of it is generated with a fixed seed and carries planted problems that the labs find: a sensor mounted at an angle, two derived tags, two flow meters that agree too well, one worn pump and an alarm that is wrong four times in five. The capstone repeats the analysis on a second synthetic plant.
 

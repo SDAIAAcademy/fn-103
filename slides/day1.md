@@ -1,7 +1,7 @@
 ---
 course: "Mathematics for Machine Learning: Vectors, Gradients and Probability"
 code: "FN-103"
-version: "2027.6.0"
+version: "2027.6.1"
 deck: "day1"
 day: 1
 language: "en"
